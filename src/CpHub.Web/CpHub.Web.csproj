@@ -1,5 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
+  <ItemGroup>
+    <ProjectReference Include="..\CpHub.SharedKernel\CpHub.SharedKernel.csproj" />
+    <ProjectReference Include="..\CpHub.Contracts\CpHub.Contracts.csproj" />
+    <ProjectReference Include="..\CpHub.Infrastructure.Shared\CpHub.Infrastructure.Shared.csproj" />
+    <ProjectReference Include="..\CpHub.UiKit\CpHub.UiKit.csproj" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
