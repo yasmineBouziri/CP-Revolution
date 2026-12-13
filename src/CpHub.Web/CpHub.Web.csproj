@@ -5,6 +5,19 @@
     <ProjectReference Include="..\CpHub.Contracts\CpHub.Contracts.csproj" />
     <ProjectReference Include="..\CpHub.Infrastructure.Shared\CpHub.Infrastructure.Shared.csproj" />
     <ProjectReference Include="..\CpHub.UiKit\CpHub.UiKit.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Identity\CpHub.Modules.Identity.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Placement\CpHub.Modules.Placement.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Curriculum\CpHub.Modules.Curriculum.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Notebook\CpHub.Modules.Notebook.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Resources\CpHub.Modules.Resources.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Judge\CpHub.Modules.Judge.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.KidsAdventure\CpHub.Modules.KidsAdventure.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Community\CpHub.Modules.Community.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Calendar\CpHub.Modules.Calendar.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Progress\CpHub.Modules.Progress.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Notifications\CpHub.Modules.Notifications.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Search\CpHub.Modules.Search.csproj" />
+    <ProjectReference Include="..\Modules\CpHub.Modules.Admin\CpHub.Modules.Admin.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
