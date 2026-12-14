@@ -1,3 +1,4 @@
+using CpHub.Contracts;
 using Microsoft.AspNetCore.Mvc.Razor;
 
 namespace CpHub.Web.Theming;
@@ -21,8 +22,7 @@ public class ThemeViewLocationExpander(string theme) : IViewLocationExpander
 // One decision, one place: which layout does this user get?
 public interface ILayoutSelector { string Layout { get; } }
 
-public class LayoutSelector : ILayoutSelector
+public class LayoutSelector(ICurrentUser user) : ILayoutSelector
 {
-    // TODO (Contracts step): inject ICurrentUser and return "_KidsLayout" when user.IsKid.
-    public string Layout => "_Layout";
+    public string Layout => user.IsKid ? "_KidsLayout" : "_Layout";
 }
