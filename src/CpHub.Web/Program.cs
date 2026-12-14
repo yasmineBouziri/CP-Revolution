@@ -2,12 +2,15 @@ using CpHub.Web.Theming;
 using Microsoft.Extensions.FileProviders;
 using CpHub.Contracts;
 using CpHub.Infrastructure.Shared.Fakes;
+using CpHub.Infrastructure.Shared.Modules;
+using CpHub.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 var theme = builder.Configuration["Ui:Theme"] ?? "Default";
 
 builder.Services.AddControllersWithViews()
-    .AddRazorOptions(o => o.ViewLocationExpanders.Add(new ThemeViewLocationExpander(theme)));
+    .AddRazorOptions(o => o.ViewLocationExpanders.Add(new ThemeViewLocationExpander(theme)))
+    .AddCpHubModules(builder.Configuration, ModuleList.All());
 builder.Services.AddScoped<ILayoutSelector, LayoutSelector>();
 builder.Services.AddScoped<ICurrentUser, FakeCurrentUser>(); // replaced by Identity later
 
