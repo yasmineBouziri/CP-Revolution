@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CP Hub explained like a mall</title>
+<style>
+:root{--green:#1E9E5A;--green-soft:#E3F4EA;--blue:#1A73C8;--blue-soft:#E8F0FB;--red:#D7263D;--red-soft:#FCE6E9;--gold:#F4B400;--gold-soft:#FFF4CC;--ink:#1E2430;--muted:#5E6878;--paper:#F1F7FB;--card:#fff;--line:#D5E0EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:1rem 1.2rem 4rem}
+h1{font-size:2.3rem;line-height:1.15;margin:1.5rem 0 .4rem}
+h2{font-size:1.5rem;margin:0 0 .5rem}
+p{margin:.4rem 0}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+section{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:1.2rem 1.3rem;margin:1.6rem 0;box-shadow:5px 5px 0 var(--ink)}
+section.a{border-color:var(--green);box-shadow:5px 5px 0 var(--green)}
+section.b{border-color:var(--blue);box-shadow:5px 5px 0 var(--blue)}
+section.c{border-color:var(--gold);box-shadow:5px 5px 0 var(--gold)}
+section.d{border-color:var(--red);box-shadow:5px 5px 0 var(--red)}
+.step{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:.05rem .8rem;font-size:.9rem;margin-bottom:.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}
+.tile{background:var(--paper);border-radius:16px;padding:.7rem .9rem;border:2px dashed var(--line)}
+.tile b{display:block}
+.tile .ico{font-size:2rem;line-height:1}
+.tile small{color:var(--muted);display:block}
+code{background:var(--gold-soft);padding:.05rem .35rem;border-radius:6px;font-size:.88em}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem;margin-top:.4rem}
+.dot{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;vertical-align:-2px;margin-right:.3rem}
+.stack{display:grid;gap:.5rem;margin-top:.8rem;text-align:center;font-weight:bold}
+.stack div{border-radius:14px;padding:.6rem;border:2px solid var(--ink)}
+.row4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem}
+.channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-top:.8rem}
+.channels div{border-radius:18px;padding:.9rem;text-align:center}
+.channels .ico{font-size:2.6rem}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.8rem 0}
+.rooms div{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:.5rem .7rem}
+.palette{display:flex;gap:.4rem;margin:.6rem 0}
+.palette span{width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--ink)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.empty{background:var(--red-soft)}.built{background:var(--green-soft)}
+.twocol div{border-radius:16px;padding:.8rem 1rem}
+ul{margin:.3rem 0;padding-left:1.2rem}
+svg{max-width:100%;height:auto;display:block;margin:.5rem auto}
+footer{text-align:center;color:var(--muted);margin-top:2rem}
+@media(max-width:620px){h1{font-size:1.8rem}.twocol,.rooms{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>🏬 CP Hub, explained like a shopping mall</h1>
+<p class="lead">Steps 1 to 9 built an <b>empty mall</b>: walls, electricity, rules and an inspector. No shop is open yet. Here is what every piece is, in plain words.</p>
+
+<section>
+<h2>The big idea: one building, 13 shops</h2>
+<p>The app is <b>one building</b> that starts with a single command. Inside, it is split into <b>13 shops</b> (modules). Each teammate fills their own shops. Shops never use private doors to each other.</p>
+<svg viewBox="0 0 640 270" role="img" aria-label="A mall with 13 shops and a lobby door">
+  <polygon points="25,88 320,18 615,88" fill="#F4B400" stroke="#1E2430" stroke-width="3"/>
+  <rect x="245" y="46" width="150" height="30" rx="8" fill="#fff" stroke="#1E2430" stroke-width="2"/>
+  <text x="320" y="67" text-anchor="middle" font-size="18" font-weight="bold" fill="#1E2430">CP Hub Mall</text>
+  <rect x="35" y="88" width="570" height="150" fill="#fff" stroke="#1E2430" stroke-width="3"/>
+  <g font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">
+    <!-- upper floor -->
+    <rect x="45" y="100" width="70" height="55" rx="6" fill="#1E9E5A"/><text x="80" y="132">Identity</text>
+    <rect x="125" y="100" width="70" height="55" rx="6" fill="#1E9E5A"/><text x="160" y="132">Placement</text>
+    <rect x="205" y="100" width="70" height="55" rx="6" fill="#1E9E5A"/><text x="240" y="132">Curriculum</text>
+    <rect x="285" y="100" width="70" height="55" rx="6" fill="#1E9E5A"/><text x="320" y="132">Notebook</text>
+    <rect x="365" y="100" width="70" height="55" rx="6" fill="#1E9E5A"/><text x="400" y="132">Resources</text>
+    <rect x="445" y="100" width="70" height="55" rx="6" fill="#1A73C8"/><text x="480" y="132">Judge</text>
+    <rect x="525" y="100" width="70" height="55" rx="6" fill="#1A73C8"/><text x="560" y="132">Kids</text>
+    <!-- ground floor -->
+    <rect x="45" y="172" width="70" height="60" rx="6" fill="#1A73C8"/><text x="80" y="206">Search</text>
+    <rect x="125" y="172" width="70" height="60" rx="6" fill="#1A73C8"/><text x="160" y="206">Admin</text>
+    <rect x="205" y="172" width="70" height="60" rx="6" fill="#F4B400"/><text x="240" y="206" fill="#1E2430">Community</text>
+    <rect x="285" y="172" width="70" height="60" rx="30 30 0 0" fill="#1E2430"/><text x="320" y="206">Lobby</text>
+    <rect x="365" y="172" width="70" height="60" rx="6" fill="#F4B400"/><text x="400" y="206" fill="#1E2430">Calendar</text>
+    <rect x="445" y="172" width="70" height="60" rx="6" fill="#F4B400"/><text x="480" y="206" fill="#1E2430">Progress</text>
+    <rect x="525" y="172" width="70" height="60" rx="6" fill="#F4B400"/><text x="560" y="206" fill="#1E2430">Notifs</text>
+  </g>
+  <line x1="10" y1="238" x2="630" y2="238" stroke="#1E2430" stroke-width="4"/>
+  <text x="320" y="260" text-anchor="middle" font-size="12" fill="#5E6878">The Lobby is CpHub.Web: the only part that actually starts the app.</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:var(--green)"></i>Member A: learning journey</span>
+  <span><i class="dot" style="background:var(--blue)"></i>Member B: code and play</span>
+  <span><i class="dot" style="background:var(--gold)"></i>Member C: community and events</span>
+</div>
+</section>
+
+<section class="a">
+<span class="step">Step 1</span>
+<h2>🧱 The foundation</h2>
+<p>Before any shop exists, we set up the tools and rules that keep everyone in sync.</p>
+<div class="grid">
+  <div class="tile"><span class="ico">📘</span><b>Git repo and <code>CpHub.sln</code></b><small>The blueprint folder kept safely on GitHub, plus the directory board at the entrance listing every project. It holds no code.</small></div>
+  <div class="tile"><span class="ico">🪧</span><b><code>global.json</code></b><small>A sign saying “use this exact brand of tools”: the same .NET SDK for everyone.</small></div>
+  <div class="tile"><span class="ico">🗑️</span><b><code>.gitignore</code></b><small>A list of trash that never enters the mall (<code>bin</code>, <code>obj</code>, personal files).</small></div>
+  <div class="tile"><span class="ico">✏️</span><b><code>.editorconfig</code></b><small>The writing style guide, so everyone’s code looks the same.</small></div>
+  <div class="tile"><span class="ico">🧰</span><b><code>dotnet-tools.json</code></b><small>A shared toolbox list. Teammates run <code>dotnet tool restore</code> and get the same <code>dotnet-ef</code>.</small></div>
+  <div class="tile"><span class="ico">📜</span><b><code>Directory.Build.props</code></b><small>The building code for every shop: net10.0, nullable, implicit usings. Written once.</small></div>
+  <div class="tile"><span class="ico">🛒</span><b><code>Directory.Packages.props</code></b><small>One supplier catalogue with fixed prices: every package version is chosen in a single place.</small></div>
+</div>
+</section>
+
+<section class="b">
+<span class="step">Steps 2 and 3</span>
+<h2>🚪 The lobby and the four utilities</h2>
+<p>The <b>lobby</b> (<code>CpHub.Web</code>) greets visitors and loads the shops. It is a lobby, not a shop, so no business logic lives there. Below it sit four shared <b>class libraries</b>: toolboxes that do not run on their own but get borrowed.</p>
+<div class="stack">
+  <div style="background:var(--ink);color:#fff">🚪 Lobby: CpHub.Web (starts the app)</div>
+  <div style="background:var(--gold-soft)">🏪 13 shops (modules)</div>
+  <div class="row4" style="border:0;padding:0">
+    <div style="background:var(--green-soft)">🔧 SharedKernel<br><small>basic tools</small></div>
+    <div style="background:var(--blue-soft)">📖 Contracts<br><small>phone book and rulebook</small></div>
+    <div style="background:var(--gold-soft)">💡 Infrastructure.Shared<br><small>water, power, mail room</small></div>
+    <div style="background:var(--red-soft)">🪑 UiKit<br><small>standard shop fixtures</small></div>
+  </div>
+</div>
+<p>Arrows only point <b>down</b>. SharedKernel knows nobody, Contracts knows only SharedKernel, and so on. That avoids two things needing each other to exist, like the chicken and the egg.</p>
+</section>
+
+<section class="c">
+<span class="step">Steps 4 and 5</span>
+<h2>🏪 The shops and the inspector</h2>
+<p>Each module is an empty shop with four rooms:</p>
+<div class="rooms">
+  <div>🧠 <b>Domain</b><br><small>the shop’s own rules</small></div>
+  <div>⚙️ <b>Application</b><br><small>what the shop does</small></div>
+  <div>🗄️ <b>Infrastructure</b><br><small>back office: database, files</small></div>
+  <div>🪟 <b>Web / ViewModels</b><br><small>the data for the shop window, no HTML</small></div>
+</div>
+<p>A file called <code>src/Modules/Directory.Build.props</code> gives <b>every shop the same four utility connections and nothing else</b>. It is the rule “no private doors between shops”, built into the walls.</p>
+<p>The <b>architecture test</b> is the building inspector 🕵️. It reads every shop’s blueprint and <b>fails the build</b> if one shop has a door to another. In step 5.7 you added a fake door on purpose to prove the inspector really works.</p>
+<p><small>Each shop also has its own test room (<code>CpHub.Modules.X.Tests</code>) for quality checks.</small></p>
+</section>
+
+<section class="d">
+<span class="step">Step 6</span>
+<h2>🎨 The theme: interior design</h2>
+<p>Shops decide <b>what</b> appears on a screen. The theme decides <b>how it looks</b>. Swap the theme folder and the whole mall looks new, with no shop touched.</p>
+<div class="palette" aria-label="Palette"><span style="background:var(--green)"></span><span style="background:var(--blue)"></span><span style="background:var(--red)"></span><span style="background:var(--gold)"></span></div>
+<ul>
+  <li><code>tokens.css</code> is the <b>paint palette</b>, the only place colour codes may live. Change <code>--color-brand</code> and everything repaints.</li>
+  <li><code>_Layout</code> and <code>_KidsLayout</code> are <b>two floor plans</b>: the adult mall and the kids’ playroom.</li>
+  <li>Bootstrap and the fonts are stored in our own warehouse (no CDN).</li>
+  <li><code>ThemeViewLocationExpander</code> tells Razor: “look in the Default theme folder first”.</li>
+</ul>
+</section>
+
+<section class="b">
+<span class="step">Step 7</span>
+<h2>📞 Contracts: how shops talk</h2>
+<p>Shops are never allowed to visit each other. They have exactly <b>three official channels</b>:</p>
+<div class="channels">
+  <div style="background:var(--blue-soft)"><div class="ico">🛎️</div><b>Interfaces</b><br>The service counter. “Judge, grade this code.” You ask, you get an answer now.<br><code>IJudgeService</code></div>
+  <div style="background:var(--gold-soft)"><div class="ico">📢</div><b>Events</b><br>The loudspeaker. “Problem solved!” Whoever cares reacts, and the sender does not know who.<br><code>ProblemSolved</code></div>
+  <div style="background:var(--green-soft)"><div class="ico">🪟</div><b>Widget slots</b><br>A display window. A shop shows a small block on another shop’s page without touching its walls.<br><code>IWidgetProvider</code></div>
+</div>
+<p>We also made small <b>forms</b> (DTOs) that carry info between shops, <b>fixed menus</b> (enums) for levels and roles, and a polite <b>“failed because…” slip</b> (<code>Result</code>) so we do not shout with exceptions for normal problems.</p>
+<p>A <b>mannequin</b> (<code>FakeCurrentUser</code>) stands in for the real login until Identity exists. Flip <code>FakeUserIsKid</code> and the mall switches to the kids’ floor plan.</p>
+<p><b>Careful:</b> changing Contracts needs all three teammates to agree, and changes must only <i>add</i> things.</p>
+</section>
+
+<section class="a">
+<span class="step">Step 8</span>
+<h2>🔌 Plugging the shops in</h2>
+<ul>
+  <li><code>IModule</code>: every shop gets a standard power plug.</li>
+  <li><code>XxxModule.cs</code>: the plug on each shop. Its <code>Register</code> method is where the owner connects their services.</li>
+  <li><code>ModuleList.cs</code>: the list of all shops.</li>
+  <li><code>AddCpHubModules(...)</code>: the electrician who walks the list and plugs everything in.</li>
+  <li><code>Modules:Judge:Enabled = false</code>: a light switch per shop. The rest of the mall keeps working.</li>
+</ul>
+<p>So nobody ever edits <code>Program.cs</code> to add their shop.</p>
+</section>
+
+<section class="c">
+<span class="step">Step 9</span>
+<h2>🎒 The welcome pack</h2>
+<div class="grid">
+  <div class="tile"><span class="ico">🪧</span><b><code>README.md</code></b><small>The welcome sign: what the mall is, where things are, the golden rules.</small></div>
+  <div class="tile"><span class="ico">📒</span><b><code>docs/SETUP.md</code></b><small>The manual for new staff: what to install and how to start.</small></div>
+  <div class="tile"><span class="ico">🎛️</span><b><code>appsettings.json</code></b><small>The control panel on the wall: theme, menus, shop switches. Safe to share.</small></div>
+  <div class="tile"><span class="ico">🔑</span><b><code>dotnet user-secrets</code></b><small>Your personal key in your pocket. Passwords stay on your computer, never in Git.</small></div>
+  <div class="tile"><span class="ico">✅</span><b><code>check-env.ps1</code></b><small>A checklist that tests whether your machine has all the tools.</small></div>
+</div>
+</section>
+
+<section class="b">
+<h2>🌳 Branches: who works where</h2>
+<svg viewBox="0 0 600 170" role="img" aria-label="Branches main, develop and feature">
+  <g stroke="#1E2430" stroke-width="3" fill="none">
+    <line x1="60" y1="30" x2="580" y2="30" stroke="#1E9E5A"/>
+    <line x1="60" y1="85" x2="580" y2="85" stroke="#1A73C8"/>
+    <path d="M170 85 C190 85 190 140 215 140 L395 140 C420 140 420 85 440 85" stroke="#F4B400"/>
+  </g>
+  <g fill="#fff" stroke="#1E2430" stroke-width="3">
+    <circle cx="90" cy="30" r="8"/><circle cx="530" cy="30" r="8"/>
+    <circle cx="110" cy="85" r="8"/><circle cx="170" cy="85" r="8"/><circle cx="440" cy="85" r="8"/><circle cx="500" cy="85" r="8"/>
+    <circle cx="260" cy="140" r="8"/><circle cx="340" cy="140" r="8"/>
+  </g>
+  <g font-size="13" font-weight="bold" fill="#1E2430">
+    <text x="60" y="16">main: the official, always-working mall</text>
+    <text x="60" y="72">develop: the construction zone</text>
+    <text x="225" y="162">feature/...: your own photocopy</text>
+    <text x="455" y="108">PR: “please review”</text>
+  </g>
+</svg>
+<p>Work on a <code>feature/...</code> branch made from <code>develop</code>, then open a <b>pull request</b>: “please check my copy before it joins the real blueprints.” Branch protection enforces this on GitHub, on a public repo or a paid plan.</p>
+</section>
+
+<section>
+<h2>📍 Where we are right now</h2>
+<div class="twocol">
+  <div class="built"><b>✅ Built</b>
+    <ul><li>Structure and 13 empty shops</li><li>The inspector (architecture test)</li><li>Theme basics and two layouts</li><li>Contracts v1 and the plug-in system</li><li>README, setup guide, settings</li></ul></div>
+  <div class="empty"><b>🚧 Still empty</b>
+    <ul><li>Every shop’s content</li><li>Database and login</li><li>The judge and kids’ quests</li><li>Real pages and widgets</li></ul></div>
+</div>
+<p>That is on purpose: a solid skeleton first, then everyone adds the flesh in their own branch.</p>
+</section>
+
+<footer>CP Hub base setup, steps 1 to 9</footer>
+</main>
+</body>
+</html>
