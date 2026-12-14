@@ -1,0 +1,38 @@
+/* One block per component. Semantic BEM names only. */
+.sticker {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    padding: .5rem .75rem;
+    transform: rotate(-1deg);
+}
+
+.sticker--done {
+    background: var(--color-success-soft);
+    border-color: var(--color-success);
+}
+
+.sticker--weak {
+    background: var(--color-highlight-soft);
+    border-color: var(--color-weak);
+}
+
+.sticker--progress {
+    border-color: var(--color-info);
+}
+
+.chip--online {
+    border-color: var(--color-online);
+}
+
+.chip--onsite {
+    border-color: var(--color-onsite);
+}
+
+.code-panel {
+    background: var(--surface-code);
+    color: var(--surface);
+    font-family: var(--font-mono);
+    border-radius: var(--radius);
+    padding: 1rem;
+}

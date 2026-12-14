@@ -1,0 +1,44 @@
+@font-face {
+    font-family: "Inter";
+    src: url("/theme/fonts/inter.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/theme/fonts/jetbrains-mono.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--surface-page);
+    color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-info);
+    outline-offset: 2px;
+}
+
+.card-surface {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+}
+
+.btn--brand {
+    background: var(--color-brand);
+    border: 1px solid var(--color-brand);
+    color: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: .5rem 1rem;
+}
+
+.btn--brand:hover {
+    background: var(--color-brand-strong);
+}

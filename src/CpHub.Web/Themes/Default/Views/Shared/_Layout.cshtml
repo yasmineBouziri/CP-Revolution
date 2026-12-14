@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@ViewData["Title"] - CP Hub</title>
+  <link rel="stylesheet" href="~/theme/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="~/theme/css/tokens.css" />
+  <link rel="stylesheet" href="~/theme/css/base.css" />
+  <link rel="stylesheet" href="~/theme/css/components.css" />
+</head>
+<body>
+  <nav class="navbar navbar--main bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="/">CP Hub</a>
+      <!-- the NavBar ViewComponent replaces this later -->
+    </div>
+  </nav>
+  <main class="container py-4">@RenderBody()</main>
+  <script src="~/theme/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

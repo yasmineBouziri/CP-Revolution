@@ -1,0 +1,55 @@
+:root {
+    /* roles */
+    --color-brand: #1E9E5A;
+    --color-brand-strong: #167A44;
+    --color-brand-soft: #E3F4EA;
+    --color-success: var(--color-brand);
+    --color-success-soft: var(--color-brand-soft);
+    --color-info: #1A73C8;
+    --color-info-soft: #E8F0FB;
+    --color-danger: #D7263D;
+    --color-danger-soft: #FCE6E9;
+    --color-highlight: #F4B400;
+    --color-highlight-soft: #FFF4CC;
+    --surface-page: #F6F8FA;
+    --surface: #FFFFFF;
+    --surface-code: #1E2430;
+    --ink: #1E2430;
+    --ink-muted: #5E6878;
+    --border: #E3E7EC;
+    --level-beginner: #6B6B6B;
+    --level-intermediate: #07A8A0;
+    --level-advanced: #1B4FD6;
+    --level-expert: #C14110;
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    /* meaning aliases: change a meaning without touching components */
+    --color-streak: var(--color-danger);
+    --color-xp: var(--color-highlight);
+    --color-online: var(--color-info);
+    --color-onsite: var(--color-danger);
+    --color-weak: var(--color-highlight);
+    --color-link: var(--color-info);
+    --color-progress: var(--color-brand);
+}
+
+/* Bootstrap 5.3 mapped to the tokens */
+:root {
+    --bs-primary: var(--color-brand);
+    --bs-primary-rgb: 30, 158, 90;
+    --bs-success: var(--color-success);
+    --bs-info: var(--color-info);
+    --bs-danger: var(--color-danger);
+    --bs-warning: var(--color-highlight);
+    --bs-body-bg: var(--surface-page);
+    --bs-body-color: var(--ink);
+    --bs-border-color: var(--border);
+    --bs-border-radius: var(--radius-sm);
+    --bs-link-color: var(--color-link);
+    --bs-body-font-family: var(--font-sans);
+    --bs-font-monospace: var(--font-mono);
+}

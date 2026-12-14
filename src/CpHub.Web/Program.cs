@@ -1,29 +1,33 @@
-var builder = WebApplication.CreateBuilder(args);
+using CpHub.Web.Theming;
+using Microsoft.Extensions.FileProviders;
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+var builder = WebApplication.CreateBuilder(args);
+var theme = builder.Configuration["Ui:Theme"] ?? "Default";
+
+builder.Services.AddControllersWithViews()
+    .AddRazorOptions(o => o.ViewLocationExpanders.Add(new ThemeViewLocationExpander(theme)));
+builder.Services.AddScoped<ILayoutSelector, LayoutSelector>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
-app.UseRouting();
+app.UseStaticFiles();                       // wwwroot
+app.UseStaticFiles(new StaticFileOptions    // the theme's css, fonts, svg at /theme/...
+{
+    FileProvider = new PhysicalFileProvider(
+        Path.Combine(builder.Environment.ContentRootPath, "Themes", theme)),
+    RequestPath = "/theme"
+});
 
+app.UseRouting();
 app.UseAuthorization();
 
-app.MapStaticAssets();
-
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
+app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
