@@ -10,14 +10,12 @@
   <link rel="stylesheet" href="~/theme/css/components.css" />
 </head>
 <body>
-  <nav class="navbar navbar--main bg-white border-bottom">
-    <div class="container">
-      <a class="navbar-brand" href="/">CP Hub</a>
-      <!-- the NavBar ViewComponent replaces this later -->
-    </div>
-  </nav>
+  @await Component.InvokeAsync("NavBar")
   <main class="container py-4">@RenderBody()</main>
+  <partial name="_FileDrawer" />
+  <div class="cphub-toast-host" data-toast-host aria-live="polite"></div>
   <script src="~/theme/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="~/theme/js/theme.js"></script>
   @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

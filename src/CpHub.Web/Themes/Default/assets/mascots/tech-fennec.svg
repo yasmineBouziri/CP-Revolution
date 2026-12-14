@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="The Tech Fennec mascot">
+  <ellipse cx="80" cy="146" rx="35" ry="6" fill="#1E2430" opacity="0.12" />
+  <path d="M68 20 Q80 12 92 20" stroke="#1A73C8" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M73 26 Q80 21 87 26" stroke="#1E9E5A" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M52 128 C30 126 22 103 34 90 C42 82 52 92 48 104 C46 112 52 117 60 119 Z" fill="#F4B400" stroke="#1E2430" stroke-width="2.4" stroke-linejoin="round" />
+  <path d="M33 93 C36 88 42 88 45 92 C41 96 36 97 33 93 Z" fill="#FFFFFF" />
+  <path d="M54 58 L20 20 C35 16 56 26 68 46 Z" fill="#F4B400" stroke="#1E2430" stroke-width="2.6" stroke-linejoin="round" />
+  <path d="M52 54 L27 25 C38 24 52 32 61 46 Z" fill="#FCE6E9" />
+  <path d="M106 58 L140 20 C125 16 104 26 92 46 Z" fill="#F4B400" stroke="#1E2430" stroke-width="2.6" stroke-linejoin="round" />
+  <path d="M108 54 L133 25 C122 24 108 32 99 46 Z" fill="#FCE6E9" />
+  <path d="M55 138 C53 116 57 90 68 85 L92 85 C103 90 107 116 105 138 Z" fill="#F4B400" stroke="#1E2430" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M62 87 Q80 96 98 87 L96 97 Q80 105 64 97 Z" fill="#1E9E5A" stroke="#1E2430" stroke-width="2.2" />
+  <ellipse cx="80" cy="65" rx="30" ry="24" fill="#F4B400" stroke="#1E2430" stroke-width="2.6" />
+  <path d="M52 67 C52 57 67 57 80 65 C93 57 108 57 108 67 C108 81 95 88 80 88 C65 88 52 81 52 67 Z" fill="#FFFFFF" />
+  <path d="M66 41 C70 25 99 27 101 44 Q84 48 66 41 Z" fill="#D7263D" stroke="#1E2430" stroke-width="2.3" stroke-linejoin="round" />
+  <path d="M98 36 Q105 40 106 49" stroke="#1E2430" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Expressive eyes (no glasses) -->
+  <circle cx="67" cy="64" r="6" fill="#1E2430" />
+  <circle cx="93" cy="64" r="6" fill="#1E2430" />
+  <circle cx="68.8" cy="61.8" r="2" fill="#FFFFFF" />
+  <circle cx="94.8" cy="61.8" r="2" fill="#FFFFFF" />
+  <ellipse cx="57" cy="72" rx="3.8" ry="2" fill="#FCE6E9" />
+  <ellipse cx="103" cy="72" rx="3.8" ry="2" fill="#FCE6E9" />
+  <ellipse cx="80" cy="73" rx="3.8" ry="2.6" fill="#1E2430" />
+  <path d="M74 79 Q80 84 86 79" stroke="#1E2430" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M60 112 L106 112 L114 136 L54 136 Z" fill="#1E2430" stroke="#1E2430" stroke-width="2" stroke-linejoin="round" />
+  <path d="M63 115 L103 115 L108 130 L59 130 Z" fill="#1A73C8" opacity="0.45" />
+  <ellipse cx="62" cy="111" rx="6" ry="4.5" fill="#FFFFFF" stroke="#1E2430" stroke-width="2" />
+  <ellipse cx="98" cy="111" rx="6" ry="4.5" fill="#FFFFFF" stroke="#1E2430" stroke-width="2" />
+</svg>

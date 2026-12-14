@@ -1,0 +1,73 @@
+@model CpHub.UiKit.ViewModels.IdeShellVm
+
+<div class="ide-shell" data-ide-shell data-ide-demo="@(Model.DemoMode ? "true" : "false")">
+  <div class="ide-shell__toolbar">
+    <div class="d-flex align-items-center gap-2">
+      <span class="lang-chip">@Model.Language</span>
+      <span class="small text-muted">Tab / Shift+Tab &middot; Auto-indent</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="btn--outline btn-sm" data-ide-zen aria-pressed="false">
+        <img src="~/theme/assets/icons/expand.svg" alt="" class="ide-icon" />
+        Zen
+      </button>
+      <button type="button" class="btn--outline btn-sm" data-ide-run data-run-url="@Model.RunActionUrl">Run</button>
+      @if (Model.DemoMode)
+      {
+        <button type="button" class="btn--brand btn-sm" data-console-tab="verdicts">Submit</button>
+      }
+      else
+      {
+        <button type="submit" class="btn--brand btn-sm">Submit</button>
+      }
+    </div>
+  </div>
+
+  <div class="ide-shell__body">
+    <div class="ide-shell__gutter" data-ide-gutter aria-hidden="true"></div>
+    <div class="ide-shell__editor-wrap">
+      <pre class="ide-shell__highlight" data-ide-highlight aria-hidden="true">@Model.InitialCode</pre>
+      <textarea name="sourceCode" class="ide-shell__textarea" data-ide-input
+                spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">@Model.InitialCode</textarea>
+    </div>
+  </div>
+
+  <div class="ide-console">
+    <div class="ide-console__tabs">
+      <div class="ide-console__tab-group" role="tablist">
+        <button type="button" class="ide-console__tab ide-console__tab--active" data-console-tab="input">Custom Input</button>
+        <button type="button" class="ide-console__tab" data-console-tab="output">Output</button>
+        <button type="button" class="ide-console__tab" data-console-tab="verdicts">Verdicts</button>
+      </div>
+      <span class="ide-console__cursor" data-ide-cursor>Ln 1, Col 1</span>
+    </div>
+
+    <div class="ide-console__pane" data-console-pane="input">
+      <textarea name="customInput" rows="2" class="ide-console__input" data-ide-custom-input spellcheck="false">@Model.CustomInput</textarea>
+    </div>
+
+    <div class="ide-console__pane d-none" data-console-pane="output">
+      <pre class="ide-console__output" data-ide-stdout>Click Run (or Ctrl+Enter) to preview output.</pre>
+    </div>
+
+    <div class="ide-console__pane d-none" data-console-pane="verdicts">
+      <div class="d-flex flex-column gap-2">
+        <div class="verdict-row">
+          <span>Test 1</span>
+          <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.Accepted)" />
+          <span class="cphub-table__mono">12 ms</span>
+        </div>
+        <div class="verdict-row">
+          <span>Test 2</span>
+          <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.WrongAnswer)" />
+          <span class="cphub-table__mono">11 ms</span>
+        </div>
+        <div class="verdict-row">
+          <span>Test 3 (hidden)</span>
+          <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.Pending)" />
+          <span class="cphub-table__mono">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

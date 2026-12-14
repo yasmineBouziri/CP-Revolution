@@ -1,0 +1,37 @@
+@model CpHub.UiKit.ViewModels.NavBarVm
+
+<nav class="cphub-navbar" aria-label="Primary navigation">
+  <div class="container cphub-navbar__inner">
+    <div class="cphub-navbar__left">
+      <a class="cphub-brand" href="/">
+        <img src="~/theme/assets/logo3bars.svg" alt="" class="cphub-brand__logo" />
+        <span class="cphub-brand__text">CP Hub</span>
+      </a>
+
+      <ul class="cphub-nav">
+        @foreach (var item in Model.Items)
+        {
+          <li>
+            <a href="@item.Url" class="cphub-nav__link @(item.IsActive ? "cphub-nav__link--active" : "")">
+              @item.Label
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="cphub-navbar__right">
+      <form method="get" action="/search" class="cphub-search" role="search">
+        <img src="~/theme/assets/icons/search.svg" alt="" class="cphub-search__icon" />
+        <input type="search" name="q" value="@Model.SearchQuery" class="cphub-search__input"
+               data-navbar-search placeholder="Search topics, problems" aria-label="Search topics, problems" />
+        <kbd class="cphub-search__kbd" aria-hidden="true">/</kbd>
+      </form>
+
+      @await Component.InvokeAsync("StreakChip", Model.Streak)
+      @await Component.InvokeAsync("XpChip", Model.Xp)
+      @await Component.InvokeAsync("NotificationBell", Model.Bell)
+      @await Component.InvokeAsync("ProfileMenu", Model.Profile)
+    </div>
+  </div>
+</nav>

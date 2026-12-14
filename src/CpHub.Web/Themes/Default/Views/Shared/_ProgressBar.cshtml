@@ -1,0 +1,5 @@
+@model CpHub.UiKit.ViewModels.ProgressBarVm
+@{
+    var clamped = Math.Clamp(Model.Percent, 0, 100);
+}
+<progress class="cphub-progress" value="@clamped" max="100" aria-label="@(Model.Label ?? $"{clamped}%")">@clamped%</progress>

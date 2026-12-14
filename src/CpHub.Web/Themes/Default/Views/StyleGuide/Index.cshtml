@@ -1,0 +1,451 @@
+@using CpHub.Contracts
+@using CpHub.UiKit.ViewModels
+@{
+    ViewData["Title"] = "Style Guide";
+
+    var heatmapIntensities = new[]
+    {
+        0, 1, 3, 2, 0, 4, 2, 1, 0, 2, 3, 4, 1, 0,
+        1, 2, 0, 3, 4, 2, 1, 0, 1, 3, 2, 4, 3, 2,
+        0, 1, 2, 4, 3, 0, 2, 3, 4, 1, 2, 0, 3, 4
+    };
+
+    var sampleCode =
+"""
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n = 10;
+    // Try typing, Tab / Shift+Tab, or Zen mode!
+    cout << "CP Hub" << endl;
+    return 0;
+}
+""";
+
+    var calDays = new List<CalendarDayVm>
+    {
+        new(30, false, false, false, false, false, false, "2026-11-30"),
+        new(1, true, false, false, false, false, false, "2026-12-01"),
+        new(2, true, false, false, false, false, false, "2026-12-02"),
+        new(3, true, false, false, false, false, false, "2026-12-03"),
+        new(4, true, false, false, false, false, false, "2026-12-04"),
+        new(5, true, false, false, true, false, false, "2026-12-05"),
+        new(6, true, false, false, false, false, false, "2026-12-06"),
+        new(7, true, false, false, false, false, false, "2026-12-07"),
+        new(8, true, false, false, false, false, false, "2026-12-08"),
+        new(9, true, false, false, false, true, false, "2026-12-09"),
+        new(10, true, false, false, false, false, false, "2026-12-10"),
+        new(11, true, true, false, false, false, false, "2026-12-11"),
+        new(12, true, false, true, true, true, true, "2026-12-12"),
+        new(13, true, false, false, false, false, false, "2026-12-13"),
+        new(14, true, false, false, false, false, false, "2026-12-14"),
+        new(15, true, false, false, false, false, false, "2026-12-15"),
+        new(16, true, false, false, true, false, false, "2026-12-16"),
+        new(17, true, false, false, false, false, false, "2026-12-17"),
+        new(18, true, false, false, false, false, false, "2026-12-18"),
+        new(19, true, false, false, false, true, true, "2026-12-19"),
+        new(20, true, false, false, false, false, false, "2026-12-20")
+    };
+
+    var calEvents = new List<CalendarEventCardVm>
+    {
+        new("2026-12-12", "14:35", "Codeforces Round, Div. 2", "Codeforces · 2h", null, EventMode.Online, true, "Reminder 1h"),
+        new("2026-12-12", "09:00", "ENSI Cup 2026", "ACM ENSI", "Manouba · ICPC format", EventMode.Onsite, false),
+        new("2026-12-05", "15:00", "AtCoder Beginner Contest", "AtCoder · 1h40", null, EventMode.Online, false),
+        new("2026-12-09", "13:00", "INSAT CP Club Training", "INSAT", "Tunis", EventMode.Onsite, false),
+        new("2026-12-16", "17:35", "Codeforces Educational Round", "Codeforces · 2h", null, EventMode.Online, false),
+        new("2026-12-19", "10:00", "TCPC Regional Warmup", "TCPC", "Sousse", EventMode.Onsite, true, "Reminder on")
+    };
+
+    var communityQuestionPost = new CommunityPostVm(
+        AuthorName: "Yassine B.",
+        AuthorInitials: "YB",
+        AuthorLevel: LevelKey.Intermediate,
+        AuthorStage: 3,
+        Category: "Help with a problem",
+        Age: "2h",
+        Title: "Why does my binary search never stop?",
+        Body: "Solving a Codeforces Edu problem and my loop runs forever. Code below.",
+        Tags: ["binary-search"],
+        Code: new CodePanelVm("C++17", "while (l < r) {\n    int m = (l + r) / 2;\n    if (ok(m)) l = m; else r = m - 1;\n}"),
+        PinnedAnswer: new PostAnswerVm(
+            "Amira K.",
+            LevelKey.Expert,
+            1,
+            "Use m = (l + r + 1) / 2 when you set l = m, or m never grows when r = l + 1.",
+            12,
+            IsMentor: true),
+        Comments:
+        [
+            new PostCommentVm("Sarra A.", "SA", LevelKey.Intermediate, 2, "1h", "Thank you! Adding + 1 fixed the TLE on test 4 right away."),
+            new PostCommentVm("Amira K.", "AK", LevelKey.Expert, 1, "45m", "Also check whether l == r could be out of bounds if ok() can be false everywhere.", IsMentor: true)
+        ],
+        HelpfulCount: 24,
+        AnswersCount: 6,
+        LessonTitle: "Binary search",
+        LessonUrl: "#");
+
+    var communityClubPost = new CommunityPostVm(
+        AuthorName: "INSAT CP Club",
+        AuthorInitials: "IC",
+        AuthorLevel: LevelKey.Beginner,
+        AuthorStage: 1,
+        Category: "Contests and events",
+        Age: "5h",
+        Title: "Saturday training: prefix sums from zero",
+        Body: "Bring a laptop. We start with three easy problems and finish with a mini contest.",
+        Tags: ["tcpc-2026", "cpp-basics"],
+        Comments:
+        [
+            new PostCommentVm("Mehdi T.", "MT", LevelKey.Advanced, 3, "3h", "Can beginners who just finished Variables & Loops join?"),
+            new PostCommentVm("INSAT CP Club", "IC", LevelKey.Intermediate, 1, "2h", "Yes! Kids and beginners are welcome — first hour covers C++ basics.", IsMentor: true)
+        ],
+        HelpfulCount: 41,
+        AnswersCount: 9,
+        KidsVisible: true,
+        IsClub: true,
+        CanAddToCalendar: true);
+}
+
+<section class="hero-banner mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <partial name="_TagChip" model='new TagChipVm("Approved Design v4", "kids")' />
+        <partial name="_TagChip" model='new TagChipVm("Interactive Style Guide", "online")' />
+      </div>
+      <h1 class="h3 mb-1">Default Theme Component Showcase</h1>
+      <p class="text-muted mb-0">
+        Inspect both mascot candidates, the Modern Split C++17 IDE, Slide-Over File Opener, Hybrid Notebook &amp; Margin Notes, Structured Card-Rows, and Split Calendar Workbench.
+      </p>
+    </div>
+    <a href="/" class="btn--outline">Back Home</a>
+  </div>
+</section>
+
+<!-- 1. Interactive Transparent Mascots -->
+<section class="card-surface mb-4" data-mascot-switcher>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h2 class="h5 mb-0">1. Interactive Transparent Mascots</h2>
+      <p class="small text-muted mb-0">Zero background — move your mouse to see their eyes track, hover to animate, or click to cheer.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn--outline btn-sm mascot-pick--active"
+              data-mascot-pick="sidi-bou-cat"
+              data-mascot-title="Sidi Bou Cat · The Bug Hunter"
+              data-mascot-caption="Calm, observant, and clever — ideal for debugging, QA, and clean frontend design.">
+        Sidi Bou Cat
+      </button>
+      <button type="button" class="btn--outline btn-sm"
+              data-mascot-pick="tech-fennec"
+              data-mascot-title="The Tech Fennec · Signal Catcher"
+              data-mascot-caption="Fast, curious, and resourceful — giant ears catching signals and solving problems.">
+        Tech Fennec
+      </button>
+      <button type="button" class="btn--outline btn-sm"
+              data-mascot-pick="zitouna"
+              data-mascot-title="Zitouna · The Olive Bot"
+              data-mascot-caption="Dark olive green, sturdy, and deeply rooted — solid architecture and sustainable code.">
+        Zitouna
+      </button>
+      <button type="button" class="btn--outline btn-sm"
+              data-mascot-pick="felfel"
+              data-mascot-title="Felfel · The Spicy Coder"
+              data-mascot-caption="Slim red Tunisian pepper with round glasses and leafy green crown.">
+        Felfel
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-3 text-center mb-3">
+    <div class="col-md-3 col-sm-6">
+      <partial name="_Mascot" model='"sidi-bou-cat"' />
+      <h3 class="h6 mt-2 mb-1">1. Sidi Bou Cat</h3>
+      <div class="mb-1"><partial name="_TagChip" model='new TagChipVm("The Bug Hunter", "online")' /></div>
+      <p class="small text-muted mb-0">White-and-blue coastal cat with chechia, round glasses, and swishing tail.</p>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <partial name="_Mascot" model='"tech-fennec"' />
+      <h3 class="h6 mt-2 mb-1">2. The Tech Fennec</h3>
+      <div class="mb-1"><partial name="_TagChip" model='new TagChipVm("The Signal Catcher", "xp")' /></div>
+      <p class="small text-muted mb-0">Saharan fennec with oversized ears, tilted chechia, and mini laptop.</p>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <partial name="_Mascot" model='"zitouna"' />
+      <h3 class="h6 mt-2 mb-1">3. Zitouna (Olive)</h3>
+      <div class="mb-1"><partial name="_TagChip" model='new TagChipVm("The Root & Core", "kids")' /></div>
+      <p class="small text-muted mb-0">Dark glossy Tunisian olive with chechia and circuit-node olive leaves.</p>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <partial name="_Mascot" model='"felfel"' />
+      <h3 class="h6 mt-2 mb-1">4. Felfel (Pepper)</h3>
+      <div class="mb-1"><partial name="_TagChip" model='new TagChipVm("Spicy Coder", "onsite")' /></div>
+      <p class="small text-muted mb-0">Skinny red Tunisian pepper with round glasses and leafy green crown.</p>
+    </div>
+  </div>
+
+  <div class="mascot-stage border-top pt-3">
+    <div class="mascot-slot--sm" data-mascot-slot="sidi-bou-cat">
+      <partial name="_Mascot" model='"sidi-bou-cat"' />
+    </div>
+    <div class="mascot-slot--sm d-none" data-mascot-slot="tech-fennec">
+      <partial name="_Mascot" model='"tech-fennec"' />
+    </div>
+    <div class="mascot-slot--sm d-none" data-mascot-slot="zitouna">
+      <partial name="_Mascot" model='"zitouna"' />
+    </div>
+    <div class="mascot-slot--sm d-none" data-mascot-slot="felfel">
+      <partial name="_Mascot" model='"felfel"' />
+    </div>
+    <div>
+      <div class="fw-bold small mb-1" data-mascot-name>Sidi Bou Cat · The Bug Hunter</div>
+      <div class="small text-muted" data-mascot-line>
+        Calm, observant, and clever — ideal for debugging, QA, and clean frontend design.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Modern Split C++17 IDE + File Opener -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <h2 class="h5 mb-2">2. Modern Split C++17 IDE (Live Syntax Highlighting + Zen + Tabs)</h2>
+    <partial name="_IdeShell" model='new IdeShellVm("C++17", sampleCode, "5\n1 2 3 4 5", DemoMode: true)' />
+  </div>
+
+  <div class="col-lg-5">
+    <h2 class="h5 mb-2">3. File Opener (Slide-Over Preview Drawer)</h2>
+    <div class="card-surface h-100 d-flex flex-column justify-content-between">
+      <div>
+        <p class="small text-muted mb-3">
+          Click any resource card below to open the slide-over preview drawer (with Image Zoom, PDF frame, External Link, and Save to Notebook).
+        </p>
+
+        <div class="card-list mb-3">
+          <div class="card-row level--intermediate">
+            <div class="card-row__main">
+              <a href="#" class="card-row__title"
+                 data-file-open
+                 data-file-title="Sidi Bou Cat Vector Mascot"
+                 data-file-kind="image"
+                 data-file-url="/theme/assets/mascots/sidi-bou-cat.svg"
+                 data-file-topic="Design"
+                 data-file-author="Mentor Amira">
+                Sidi Bou Cat (Image + Zoom)
+              </a>
+              <span class="card-row__sub">image/svg+xml &middot; Mentor Approved</span>
+            </div>
+            <button type="button" class="btn--outline btn-sm"
+                    data-file-open
+                    data-file-title="Sidi Bou Cat Vector Mascot"
+                    data-file-kind="image"
+                    data-file-url="/theme/assets/mascots/sidi-bou-cat.svg"
+                    data-file-topic="Design"
+                    data-file-author="Mentor Amira">
+              Preview
+            </button>
+          </div>
+
+          <div class="card-row level--advanced">
+            <div class="card-row__main">
+              <a href="#" class="card-row__title"
+                 data-file-open
+                 data-file-title="INSAT Club Prefix Sums Notes"
+                 data-file-kind="pdf"
+                 data-file-url="/theme/theme.json"
+                 data-file-topic="Prefix sums"
+                 data-file-author="INSAT CP Club">
+                INSAT Club Notes (PDF Frame)
+              </a>
+              <span class="card-row__sub">document &middot; Opens inline drawer</span>
+            </div>
+            <button type="button" class="btn--outline btn-sm"
+                    data-file-open
+                    data-file-title="INSAT Club Prefix Sums Notes"
+                    data-file-kind="pdf"
+                    data-file-url="/theme/theme.json"
+                    data-file-topic="Prefix sums"
+                    data-file-author="INSAT CP Club">
+              Open
+            </button>
+          </div>
+
+          <div class="card-row level--beginner">
+            <div class="card-row__main">
+              <a href="#" class="card-row__title"
+                 data-file-open
+                 data-file-title="Codeforces Binary Search EDU"
+                 data-file-kind="link"
+                 data-file-url="https://codeforces.com/edu/course/2"
+                 data-file-topic="Binary search"
+                 data-file-author="Sarra Ayari">
+                Codeforces EDU Lesson (External Link)
+              </a>
+              <span class="card-row__sub">external link &middot; Save to Notebook</span>
+            </div>
+            <button type="button" class="btn--outline btn-sm"
+                    data-file-open
+                    data-file-title="Codeforces Binary Search EDU"
+                    data-file-kind="link"
+                    data-file-url="https://codeforces.com/edu/course/2"
+                    data-file-topic="Binary search"
+                    data-file-author="Sarra Ayari">
+              Inspect
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <partial name="_StickyNotePad" model='new StickyNotePadVm("Prefix sums", "Remember: p has n + 1 cells.\np[0] = 0 avoids edge cases for l = 0.")' />
+    </div>
+  </div>
+</div>
+
+<!-- 4. Hybrid Tactile Notebook & Lessons -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <h2 class="h5 mb-2">4. Hybrid Notebook (Ruled Paper &amp; Topic Stickers)</h2>
+    <div class="notebook-sheet level--intermediate">
+      <div class="notebook-sheet__header">
+        <span class="notebook-sheet__tab">Intermediate 2 · Stage Page</span>
+        <span class="small text-muted">5 topic states</span>
+      </div>
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <partial name="_TopicSticker" model='new TopicStickerVm("Two pointers", StickerUiState.Done, "Done · 5 of 5", 100)' />
+        </div>
+        <div class="col-sm-6">
+          <partial name="_TopicSticker" model='new TopicStickerVm("Prefix sums", StickerUiState.WeakSpot, "Weak spot · moved up", 40)' />
+        </div>
+        <div class="col-sm-6">
+          <partial name="_TopicSticker" model='new TopicStickerVm("Binary search", StickerUiState.InProgress, "In progress · 2 of 5", 40)' />
+        </div>
+        <div class="col-sm-6">
+          <partial name="_TopicSticker" model='new TopicStickerVm("Sorting", StickerUiState.ReviewOnly, "Strong · review only")' />
+        </div>
+        <div class="col-sm-6">
+          <partial name="_TopicSticker" model='new TopicStickerVm("Greedy", StickerUiState.Locked, "Locked until checkpoint")' />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <h2 class="h5 mb-2">5. Lesson Section Cards &amp; Interactive Check</h2>
+    <div class="card-surface">
+      <div class="mb-3">
+        <partial name="_CodePanel" model='new CodePanelVm("C++17 · Lesson Snippet", "for (int i = 0; i < n; i++)\n    p[i + 1] = p[i] + a[i];\n// sum of a[l..r] = p[r + 1] - p[l]")' />
+      </div>
+      <div class="mb-3">
+        <partial name="_NoteCallout" model='new NoteVm("Note.", "The array p has n + 1 cells, so p[0] = 0 and nothing special is needed for l = 0.")' />
+      </div>
+      <partial name="_CheckQuestion" model='new CheckQuestionVm("For a = {2, 4, 6, 8}, what is p[3] - p[1]?", new[] { "6", "10", "14" }, 1)' />
+    </div>
+  </div>
+</div>
+
+<!-- 6. Split Calendar Workbench -->
+<div class="mb-4">
+  <h2 class="h5 mb-2">6. Split Calendar Workbench (Click Days &amp; Filter Tabs)</h2>
+  <partial name="_CalendarWorkbench" model='new CalendarWorkbenchVm("December 2026", calDays, calEvents, "2026-12-12")' />
+</div>
+
+<!-- 7. Community Overview (Composer, PostCards, Pinned Answer, Comments) -->
+<section class="mb-4">
+  <h2 class="h5 mb-3">7. Community Overview (Composer, Posts, Pinned Answers &amp; Comments)</h2>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="d-flex flex-column gap-3">
+        <partial name="_CommunityComposer" model='new CommunityComposerVm("SA", "Sarra", LevelKey.Intermediate, 2)' />
+        <partial name="_PostCard" model="communityQuestionPost" />
+        <partial name="_PostCard" model="communityClubPost" />
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card-surface mb-3">
+        <h3 class="h6 mb-2">Mentors online</h3>
+        <div class="d-flex flex-column gap-2 small">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Amira K.</span>
+            @await Component.InvokeAsync("LevelBadge", new LevelBadgeVm(LevelKey.Expert, 1))
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Mehdi T.</span>
+            @await Component.InvokeAsync("LevelBadge", new LevelBadgeVm(LevelKey.Advanced, 3))
+          </div>
+        </div>
+      </div>
+      <div class="card-surface">
+        <h3 class="h6 mb-2">Trending topics</h3>
+        <div class="d-flex flex-wrap gap-2">
+          <partial name="_TagChip" model='new TagChipVm("#binary-search", "online")' />
+          <partial name="_TagChip" model='new TagChipVm("#prefix-sums", "online")' />
+          <partial name="_TagChip" model='new TagChipVm("#tcpc-2026")' />
+          <partial name="_TagChip" model='new TagChipVm("#cpp-basics")' />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Structured Card-Rows, Profile & Kids -->
+<div class="row g-4">
+  <div class="col-lg-7">
+    <h2 class="h5 mb-2">8. Structured Card-Row Lists (Replacing Rigid Tables)</h2>
+    <div class="card-list mb-3">
+      <partial name="_CardRow" model='new CardRowVm("Sum of evens", "sum-of-evens", "#", "Prefix sums", LevelKey.Beginner, 1, "1.0 s · 256 MB", Verdict.Accepted, "Solved", "Solve")' />
+      <partial name="_CardRow" model='new CardRowVm("First Element >= X", "lower-bound-search", "#", "Binary search", LevelKey.Intermediate, 2, "1.5 s · 256 MB", Verdict.WrongAnswer, null, "Retry")' />
+      <partial name="_CardRow" model='new CardRowVm("0/1 Knapsack", "knapsack-01", "#", "Dynamic programming", LevelKey.Advanced, 3, "2.0 s · 256 MB", null, null, "Open")' />
+    </div>
+
+    <partial name="_EmptyState" model='new EmptyStateVm("No saved items yet", "Save lessons, community posts, or resources from the slide-over drawer to find them here.", "Browse Style Guide", "/dev/styleguide")' />
+  </div>
+
+  <div class="col-lg-5">
+    <h2 class="h5 mb-2">9. Profile Stats, Heatmap &amp; Kids Quests</h2>
+    <div class="card-surface mb-3">
+      <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+        @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm("BA", LevelKey.Beginner, 1, "md"))
+        @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm("SA", LevelKey.Intermediate, 2, "md"))
+        @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm("MT", LevelKey.Advanced, 3, "md"))
+        @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm("AK", LevelKey.Expert, 1, "md"))
+      </div>
+      <div class="row g-2 mb-3">
+        <div class="col-6"><partial name="_StatTile" model='new StatTileVm("Current streak", "12 days", "streak")' /></div>
+        <div class="col-6"><partial name="_StatTile" model='new StatTileVm("XP", "840", "xp")' /></div>
+      </div>
+      <div class="heatmap-grid" aria-label="Activity heatmap">
+        @foreach (var level in heatmapIntensities)
+        {
+          var cls = level > 0 ? $"heatmap-cell--{level}" : "";
+          <span class="heatmap-cell @cls"></span>
+        }
+      </div>
+    </div>
+
+    <div class="quest-track">
+      <div class="quest-node quest-node--done">
+        <span class="quest-node__circle">&#10003;</span>
+        <span class="quest-node__label">Gate</span>
+      </div>
+      <div class="quest-node quest-node--done">
+        <span class="quest-node__circle">&#10003;</span>
+        <span class="quest-node__label">Forest</span>
+      </div>
+      <div class="quest-node quest-node--current">
+        <span class="quest-node__circle">3</span>
+        <span class="quest-node__label">Lanterns</span>
+      </div>
+      <div class="quest-node">
+        <span class="quest-node__circle">4</span>
+        <span class="quest-node__label">Oasis</span>
+      </div>
+      <div class="quest-node">
+        <span class="quest-node__circle">5</span>
+        <span class="quest-node__label">Castle</span>
+      </div>
+    </div>
+  </div>
+</div>

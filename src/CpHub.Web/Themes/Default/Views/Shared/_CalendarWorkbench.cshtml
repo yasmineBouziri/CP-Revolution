@@ -1,0 +1,102 @@
+@using CpHub.Contracts
+@using CpHub.UiKit.ViewModels
+@model CalendarWorkbenchVm
+
+<div class="paper-calendar-wrap" data-calendar-wb data-cal-selected="@Model.SelectedDateIso">
+  <div class="paper-calendar">
+    <div class="paper-calendar__binding" aria-hidden="true">
+      @for (var i = 0; i < 9; i++)
+      {
+        <span class="paper-calendar__coil"></span>
+      }
+    </div>
+
+    <div class="paper-calendar__head">
+      <div>
+        <h2 class="paper-calendar__month">@Model.MonthTitle</h2>
+        <div class="d-flex align-items-center gap-3 small text-muted mt-1">
+          <span class="d-inline-flex align-items-center gap-1"><span class="calendar-dot calendar-dot--online"></span> Online</span>
+          <span class="d-inline-flex align-items-center gap-1"><span class="calendar-dot calendar-dot--onsite"></span> Onsite</span>
+        </div>
+      </div>
+
+      <div class="segmented-tabs" role="tablist">
+        <button type="button" class="segmented-tab segmented-tab--active" data-cal-tab="all">All</button>
+        <button type="button" class="segmented-tab" data-cal-tab="online">Online</button>
+        <button type="button" class="segmented-tab" data-cal-tab="onsite">Onsite</button>
+        <button type="button" class="segmented-tab" data-cal-tab="mine">My calendar</button>
+      </div>
+    </div>
+
+    <div class="paper-calendar__body">
+      <div class="calendar-grid">
+        <div class="calendar-grid__dow">Mon</div>
+        <div class="calendar-grid__dow">Tue</div>
+        <div class="calendar-grid__dow">Wed</div>
+        <div class="calendar-grid__dow">Thu</div>
+        <div class="calendar-grid__dow">Fri</div>
+        <div class="calendar-grid__dow">Sat</div>
+        <div class="calendar-grid__dow">Sun</div>
+
+        @foreach (var d in Model.Days)
+        {
+          var classes = "calendar-day";
+          if (!d.InMonth) classes += " calendar-day--muted";
+          if (d.IsToday) classes += " calendar-day--today";
+          if (d.IsSelected) classes += " calendar-day--selected";
+
+          <button type="button" class="@classes" data-cal-day="@d.IsoDate" data-cal-label="@d.IsoDate">
+            <span class="calendar-day__num">@d.Day</span>
+            <span class="calendar-day__dots">
+              @if (d.HasOnline)
+              {
+                <span class="calendar-dot calendar-dot--online" title="Online"></span>
+              }
+              @if (d.HasOnsite)
+              {
+                <span class="calendar-dot calendar-dot--onsite" title="Onsite"></span>
+              }
+              @if (d.IsGoing)
+              {
+                <span class="calendar-going-stamp">Going</span>
+              }
+            </span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="paper-agenda">
+    <div class="paper-agenda__head">
+      <span class="fw-bold small">Day Agenda &middot; <span data-cal-day-label>@Model.SelectedDateIso</span></span>
+      <span class="small text-muted">Tunis time (UTC+1)</span>
+    </div>
+
+    <div class="d-flex flex-column gap-2">
+      @foreach (var ev in Model.Events)
+      {
+        var isOnline = ev.Mode == EventMode.Online;
+        <div class="calendar-event @(isOnline ? "" : "calendar-event--onsite")"
+             data-cal-event
+             data-cal-event-date="@ev.DateIso"
+             data-cal-event-mode="@ev.Mode"
+             data-cal-event-going="@(ev.IsRegistered ? "true" : "false")">
+          <div>
+            <div class="calendar-event__time">@ev.Time</div>
+            <div class="fw-bold small">@ev.Title</div>
+            <div class="small text-muted">@ev.Source @(string.IsNullOrWhiteSpace(ev.Place) ? "" : $"· {ev.Place}")</div>
+          </div>
+          <div class="d-flex flex-column align-items-end gap-1">
+            <partial name="_TagChip" model='new TagChipVm(isOnline ? "Online" : "Onsite", isOnline ? "online" : "onsite")' />
+            @if (ev.IsRegistered)
+            {
+              <partial name="_VerdictTag" model='new VerdictTagVm(Verdict.Accepted, ev.ReminderText ?? "Going")' />
+            }
+          </div>
+        </div>
+      }
+      <p class="small text-muted d-none mb-0" data-cal-empty>No events match this day and filter.</p>
+    </div>
+  </div>
+</div>

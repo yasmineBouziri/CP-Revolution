@@ -1,0 +1,16 @@
+@using CpHub.Contracts
+@using CpHub.UiKit.ViewModels
+@model VerdictTagVm
+@{
+    var (css, label) = Model.Verdict switch
+    {
+        Verdict.Accepted => ("verdict-tag--accepted", "Accepted"),
+        Verdict.WrongAnswer => ("verdict-tag--wrong-answer", "Wrong answer"),
+        Verdict.TimeLimit => ("verdict-tag--time-limit", "Time limit"),
+        Verdict.RuntimeError => ("verdict-tag--runtime-error", "Runtime error"),
+        Verdict.CompilationError => ("verdict-tag--compilation-error", "Compilation error"),
+        _ => ("verdict-tag--pending", "Not run")
+    };
+    var display = Model.Text ?? label;
+}
+<span class="verdict-tag @css">@display</span>

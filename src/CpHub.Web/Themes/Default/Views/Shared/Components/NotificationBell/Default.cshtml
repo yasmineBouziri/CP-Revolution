@@ -1,0 +1,9 @@
+@model CpHub.UiKit.ViewModels.BellVm
+
+<a href="/notifications" class="notif-bell" aria-label="Notifications">
+  <img src="~/theme/assets/icons/bell.svg" alt="" class="notif-bell__icon" />
+  @if (Model.UnreadCount > 0)
+  {
+    <span class="notif-bell__dot">@Model.UnreadCount</span>
+  }
+</a>

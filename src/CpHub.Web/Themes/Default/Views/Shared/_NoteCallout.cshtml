@@ -1,0 +1,9 @@
+@model CpHub.UiKit.ViewModels.NoteVm
+
+<div class="note-callout" role="note">
+  @if (!string.IsNullOrWhiteSpace(Model.Title))
+  {
+    <strong class="note-callout__title">@Model.Title</strong>
+  }
+  <span class="note-callout__body">@Model.Body</span>
+</div>

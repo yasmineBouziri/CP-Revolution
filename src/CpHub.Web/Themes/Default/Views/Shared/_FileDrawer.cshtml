@@ -1,0 +1,50 @@
+<div class="file-drawer" data-file-drawer aria-hidden="true">
+  <div class="file-drawer__backdrop" data-file-close></div>
+  <aside class="file-drawer__panel" role="dialog" aria-modal="true" aria-label="Resource preview">
+    <div class="file-drawer__header">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="tag-chip chip--online" data-drawer-kind>FILE</span>
+          <span class="small text-muted" data-drawer-meta>Topic · Uploader</span>
+        </div>
+        <h2 class="h5 mb-0" data-drawer-title>Resource Preview</h2>
+      </div>
+      <button type="button" class="btn--outline btn-sm" data-file-close aria-label="Close preview">&times;</button>
+    </div>
+
+    <div class="file-drawer__body">
+      <div class="d-none" data-drawer-img-wrap>
+        <div class="d-flex justify-content-end gap-2 mb-2">
+          <button type="button" class="btn--outline btn-sm" data-drawer-zoom="out">-</button>
+          <button type="button" class="btn--outline btn-sm" data-drawer-zoom="reset">100%</button>
+          <button type="button" class="btn--outline btn-sm" data-drawer-zoom="in">+</button>
+        </div>
+        <div class="file-drawer__img-stage">
+          <img src="" alt="" class="file-drawer__img" data-drawer-img />
+        </div>
+      </div>
+
+      <div class="d-none" data-drawer-pdf-wrap>
+        <iframe title="PDF preview" class="file-drawer__pdf" data-drawer-pdf></iframe>
+      </div>
+
+      <div class="d-none" data-drawer-link-wrap>
+        <div class="card-surface">
+          <div class="small text-muted mb-1">External Resource URL</div>
+          <div class="cphub-table__mono mb-3" data-drawer-link-url></div>
+          <p class="small text-muted mb-0">
+            Mentor-approved external link. Open it in a new tab or save it directly to your notebook.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="file-drawer__footer">
+      <button type="button" class="btn--brand btn-sm" data-drawer-save>Save to Notebook</button>
+      <div class="d-flex gap-2">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn--outline btn-sm" data-drawer-external>Open External</a>
+        <button type="button" class="btn--outline btn-sm" data-file-close>Close</button>
+      </div>
+    </div>
+  </aside>
+</div>

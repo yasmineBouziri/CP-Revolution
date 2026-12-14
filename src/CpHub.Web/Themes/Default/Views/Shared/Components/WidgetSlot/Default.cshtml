@@ -1,0 +1,8 @@
+@model IReadOnlyList<(string ViewComponent, object Model)>
+
+@foreach (var entry in Model)
+{
+  <div class="widget-slot__item">
+    @await Component.InvokeAsync(entry.ViewComponent, entry.Model)
+  </div>
+}

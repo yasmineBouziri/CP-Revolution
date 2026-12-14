@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Zitouna the dark olive mascot">
+  <ellipse cx="80" cy="146" rx="33" ry="6" fill="#1E2430" opacity="0.12" />
+  <!-- Circuit-board olive branch -->
+  <path d="M74 44 C66 31 53 26 42 23" stroke="#115C33" stroke-width="3" stroke-linecap="round" />
+  <path d="M56 31 C45 20 33 21 29 29 C38 33 47 35 56 31 Z" fill="#167A44" stroke="#1E2430" stroke-width="2" />
+  <path d="M66 36 C59 23 65 13 73 12 C75 21 72 29 66 36 Z" fill="#167A44" stroke="#1E2430" stroke-width="2" />
+  <circle cx="38" cy="27" r="2.8" fill="#F4B400" />
+  <circle cx="69" cy="20" r="2.8" fill="#F4B400" />
+  <!-- Friendly arms & feet -->
+  <path d="M46 92 C34 89 29 98 36 105 C40 109 45 106 48 101" fill="#115C33" stroke="#1E2430" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M114 92 C126 89 131 98 124 105 C120 109 115 106 112 101" fill="#115C33" stroke="#1E2430" stroke-width="2.5" stroke-linecap="round" />
+  <ellipse cx="67" cy="138" rx="9" ry="5.5" fill="#0D4728" stroke="#1E2430" stroke-width="2.4" />
+  <ellipse cx="93" cy="138" rx="9" ry="5.5" fill="#0D4728" stroke="#1E2430" stroke-width="2.4" />
+  <!-- Darker glossy olive body (no scarf) -->
+  <path d="M80 42 C55 42 42 66 43 96 C44 123 60 135 80 135 C100 135 116 123 117 96 C118 66 105 42 80 42 Z" fill="#115C33" stroke="#1E2430" stroke-width="2.8" />
+  <path d="M55 62 C51 73 51 87 54 98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.34" />
+  <!-- Crimson chechia -->
+  <path d="M62 47 C64 26 102 25 105 46 Q84 53 62 47 Z" fill="#D7263D" stroke="#1E2430" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Expressive eyes, blush & smile -->
+  <circle cx="67" cy="76" r="6.8" fill="#FFFFFF" />
+  <circle cx="93" cy="76" r="6.8" fill="#FFFFFF" />
+  <circle cx="68.5" cy="76.5" r="3.6" fill="#1E2430" />
+  <circle cx="94.5" cy="76.5" r="3.6" fill="#1E2430" />
+  <circle cx="69.8" cy="74.5" r="1.3" fill="#FFFFFF" />
+  <circle cx="95.8" cy="74.5" r="1.3" fill="#FFFFFF" />
+  <ellipse cx="56" cy="85" rx="4.2" ry="2.2" fill="#FFF4CC" opacity="0.55" />
+  <ellipse cx="104" cy="85" rx="4.2" ry="2.2" fill="#FFF4CC" opacity="0.55" />
+  <path d="M71 89 Q80 97 89 89" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" />
+</svg>

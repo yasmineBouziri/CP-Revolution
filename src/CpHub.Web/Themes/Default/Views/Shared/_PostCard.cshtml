@@ -1,0 +1,136 @@
+@using CpHub.UiKit.ViewModels
+@model CommunityPostVm
+@{
+    var levelClass = Model.AuthorLevel switch
+    {
+        CpHub.Contracts.LevelKey.Intermediate => "level--intermediate",
+        CpHub.Contracts.LevelKey.Advanced => "level--advanced",
+        CpHub.Contracts.LevelKey.Expert => "level--expert",
+        _ => "level--beginner"
+    };
+    var comments = Model.Comments ?? [];
+}
+
+<article class="card-surface post-card" data-post-card>
+  <header class="post-card__author">
+    @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm(Model.AuthorInitials, Model.AuthorLevel, Model.AuthorStage, "sm"))
+    <div class="flex-grow-1">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="fw-bold small">@Model.AuthorName</span>
+        @if (Model.IsClub)
+        {
+          <partial name="_TagChip" model='new TagChipVm("Club")' />
+        }
+        else
+        {
+          <span class="post-card__level @levelClass">@Model.AuthorLevel @Model.AuthorStage</span>
+        }
+      </div>
+      <div class="post-card__meta">
+        <span>@Model.Category</span>
+        <span>&middot;</span>
+        <span>@Model.Age</span>
+        @foreach (var tag in Model.Tags)
+        {
+          <span>#@tag</span>
+        }
+      </div>
+    </div>
+  </header>
+
+  <h3 class="h5 mb-2">@Model.Title</h3>
+  <p class="small text-muted mb-3">@Model.Body</p>
+
+  @if (Model.Code is not null)
+  {
+    <div class="mb-3">
+      <partial name="_CodePanel" model="Model.Code" />
+    </div>
+  }
+
+  @if (Model.PinnedAnswer is not null)
+  {
+    var ans = Model.PinnedAnswer;
+    var ansLevelClass = ans.AuthorLevel switch
+    {
+        CpHub.Contracts.LevelKey.Intermediate => "level--intermediate",
+        CpHub.Contracts.LevelKey.Advanced => "level--advanced",
+        CpHub.Contracts.LevelKey.Expert => "level--expert",
+        _ => "level--beginner"
+    };
+    <div class="pinned-answer mb-3">
+      <div class="pinned-answer__head">
+        <span>Accepted answer &middot; @(ans.IsMentor ? "Mentor " : "")@ans.AuthorName</span>
+        <span class="post-card__level @ansLevelClass">@ans.AuthorLevel @ans.AuthorStage</span>
+      </div>
+      <p class="small mb-0">@ans.Body</p>
+    </div>
+  }
+
+  @if (Model.KidsVisible || Model.CanAddToCalendar)
+  {
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      @if (Model.KidsVisible)
+      {
+        <partial name="_TagChip" model='new TagChipVm("Visible to kids", "kids")' />
+      }
+      @if (Model.CanAddToCalendar)
+      {
+        <button type="button" class="btn--outline btn-sm" data-toast-trigger
+                data-toast-title="Added to My calendar"
+                data-toast-msg="@Model.Title added with 1h reminder.">
+          Add to my calendar
+        </button>
+      }
+    </div>
+  }
+
+  <footer class="post-card__actions">
+    <button type="button" class="post-action" data-helpful-btn data-helpful-count="@Model.HelpfulCount" aria-pressed="false">
+      Helpful <strong data-helpful-num>@Model.HelpfulCount</strong>
+    </button>
+
+    <button type="button" class="post-action" data-comments-toggle aria-expanded="false">
+      @Model.AnswersCount @(Model.IsClub ? "comments" : "answers")
+    </button>
+
+    <button type="button" class="post-action" data-toast-trigger
+            data-toast-title="Saved to my notebook"
+            data-toast-msg="Saved &quot;@Model.Title&quot; to your personal notebook.">
+      Save to my notebook
+    </button>
+
+    @if (!string.IsNullOrWhiteSpace(Model.LessonTitle))
+    {
+      <a href="@(Model.LessonUrl ?? "#")" class="post-action post-action--link">
+        Link to lesson: @Model.LessonTitle
+      </a>
+    }
+  </footer>
+
+  @if (comments.Count > 0)
+  {
+    <div class="post-comments" data-comments-panel>
+      <div class="small fw-bold text-muted mb-2">Recent comments (@comments.Count)</div>
+      <div class="d-flex flex-column gap-2">
+        @foreach (var c in comments)
+        {
+          <div class="post-comment">
+            @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm(c.AuthorInitials, c.AuthorLevel, c.AuthorStage, "sm"))
+            <div class="post-comment__body">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <span class="fw-bold small">@c.AuthorName</span>
+                @if (c.IsMentor)
+                {
+                  <partial name="_TagChip" model='new TagChipVm("Mentor", "kids")' />
+                }
+                <span class="small text-muted">@c.Age</span>
+              </div>
+              <p class="small mb-0">@c.Text</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</article>

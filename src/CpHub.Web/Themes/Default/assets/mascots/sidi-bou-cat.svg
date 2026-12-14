@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Sidi Bou Cat mascot">
+  <!-- Soft floating ground shadow only (transparent bg) -->
+  <ellipse cx="80" cy="146" rx="34" ry="6" fill="#1E2430" opacity="0.12" />
+  <!-- Curved swishing tail -->
+  <path d="M108 124 C132 124 142 103 130 90 C123 82 117 90 121 97 C126 104 121 114 106 114 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M124 91 C129 94 131 99 128 104" stroke="#1A73C8" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+  <!-- Sitting cat body -->
+  <path d="M51 138 C46 116 51 89 65 82 L95 82 C109 89 114 116 109 138 C108 142 101 143 96 142 L93 125 L88 142 L72 142 L67 125 L64 142 C59 143 52 142 51 138 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.6" stroke-linejoin="round" />
+  <!-- Sidi Bou Said blue chest scarf/collar -->
+  <path d="M59 86 Q80 96 101 86 L99 95 Q80 105 61 95 Z" fill="#1A73C8" stroke="#1E2430" stroke-width="2.2" stroke-linejoin="round" />
+  <circle cx="80" cy="98" r="4" fill="#F4B400" stroke="#1E2430" stroke-width="1.8" />
+  <!-- Cat ears -->
+  <path d="M47 54 L41 25 C49 25 60 33 65 44 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.6" stroke-linejoin="round" />
+  <path d="M48 49 L45 31 C51 32 57 37 60 44 Z" fill="#FCE6E9" />
+  <path d="M113 54 L119 25 C111 25 100 33 95 44 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.6" stroke-linejoin="round" />
+  <path d="M112 49 L115 31 C109 32 103 37 100 44 Z" fill="#FCE6E9" />
+  <!-- Cat head -->
+  <ellipse cx="80" cy="64" rx="34" ry="27" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.6" />
+  <!-- Blue tabby forehead markings -->
+  <path d="M74 39 Q80 45 86 39" stroke="#1A73C8" stroke-width="2.8" stroke-linecap="round" opacity="0.75" />
+  <path d="M49 62 L57 60 M49 68 L57 67 M111 62 L103 60 M111 68 L103 67" stroke="#1A73C8" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+  <!-- Crimson Tunisian chechia + swinging tassel -->
+  <path d="M58 42 C60 22 98 20 102 40 Q80 47 58 42 Z" fill="#D7263D" stroke="#1E2430" stroke-width="2.4" stroke-linejoin="round" />
+  <path d="M59 38 C53 40 48 49 48 59" stroke="#1E2430" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M45 59 L51 59 L52 67 L44 67 Z" fill="#1E2430" />
+  <!-- Eyes & round glasses -->
+  <circle cx="67" cy="63" r="6.5" fill="#FFFFFF" />
+  <circle cx="93" cy="63" r="6.5" fill="#FFFFFF" />
+  <circle cx="68" cy="63" r="4" fill="#1E2430" />
+  <circle cx="94" cy="63" r="4" fill="#1E2430" />
+  <circle cx="69.5" cy="61.2" r="1.4" fill="#FFFFFF" />
+  <circle cx="95.5" cy="61.2" r="1.4" fill="#FFFFFF" />
+  <circle cx="67" cy="63" r="10.5" fill="#E8F0FB" fill-opacity="0.25" stroke="#1E2430" stroke-width="2.4" />
+  <circle cx="93" cy="63" r="10.5" fill="#E8F0FB" fill-opacity="0.25" stroke="#1E2430" stroke-width="2.4" />
+  <path d="M77.5 63 Q80 61 82.5 63" stroke="#1E2430" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Cute nose, blush & cat smile -->
+  <ellipse cx="56" cy="72" rx="4" ry="2.2" fill="#FCE6E9" />
+  <ellipse cx="104" cy="72" rx="4" ry="2.2" fill="#FCE6E9" />
+  <path d="M77 71 L83 71 L80 75 Z" fill="#D7263D" />
+  <path d="M73 77 Q77 81 80 76 Q83 81 87 77" stroke="#1E2430" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

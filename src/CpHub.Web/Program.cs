@@ -10,6 +10,7 @@ var theme = builder.Configuration["Ui:Theme"] ?? "Default";
 
 builder.Services.AddControllersWithViews()
     .AddRazorOptions(o => o.ViewLocationExpanders.Add(new ThemeViewLocationExpander(theme)))
+    .AddApplicationPart(typeof(CpHub.UiKit.Components.NavBarViewComponent).Assembly)
     .AddCpHubModules(builder.Configuration, ModuleList.All());
 builder.Services.AddScoped<ILayoutSelector, LayoutSelector>();
 builder.Services.AddScoped<ICurrentUser, FakeCurrentUser>(); // replaced by Identity later

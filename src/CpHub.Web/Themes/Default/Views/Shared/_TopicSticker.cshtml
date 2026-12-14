@@ -1,0 +1,21 @@
+@using CpHub.UiKit.ViewModels
+@model TopicStickerVm
+@{
+    var stateClass = Model.State switch
+    {
+        StickerUiState.Done => "sticker--done",
+        StickerUiState.WeakSpot => "sticker--weak",
+        StickerUiState.InProgress => "sticker--progress",
+        StickerUiState.ReviewOnly => "sticker--review",
+        _ => "sticker--locked"
+    };
+}
+
+<div class="sticker @stateClass">
+  <div class="sticker__title">@Model.Title</div>
+  <div class="sticker__sub">@Model.Subtitle</div>
+  @if (Model.ProgressPercent is int pct)
+  {
+    <partial name="_ProgressBar" model="new ProgressBarVm(pct)" />
+  }
+</div>

@@ -1,0 +1,15 @@
+@model CpHub.UiKit.ViewModels.StatTileVm
+@{
+    var valueClass = Model.Tone switch
+    {
+        "streak" => "stat-tile__value--streak",
+        "xp" => "stat-tile__value--xp",
+        "success" => "stat-tile__value--success",
+        _ => ""
+    };
+}
+
+<div class="stat-tile">
+  <div class="stat-tile__label">@Model.Label</div>
+  <div class="stat-tile__value @valueClass">@Model.Value</div>
+</div>

@@ -1,0 +1,11 @@
+@model CpHub.UiKit.ViewModels.LevelAvatarVm
+@{
+    var sizeClass = Model.Size switch
+    {
+        "lg" => "level-avatar--lg",
+        "sm" => "level-avatar--sm",
+        _ => "level-avatar--md"
+    };
+}
+
+<span class="level-avatar @sizeClass @Model.LevelModifier">@Model.Initials</span>

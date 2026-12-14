@@ -1,0 +1,16 @@
+@model CpHub.UiKit.ViewModels.CheckQuestionVm
+
+<div class="check-question" data-check-question>
+  <div class="check-question__heading">Check yourself</div>
+  <p class="check-question__prompt">@Model.Prompt</p>
+  <div class="check-question__options">
+    @for (var i = 0; i < Model.Options.Count; i++)
+    {
+      var selected = Model.SelectedIndex == i;
+      <button type="button" data-check-option
+              class="check-question__option @(selected ? "check-question__option--selected" : "")">
+        @Model.Options[i]
+      </button>
+    }
+  </div>
+</div>

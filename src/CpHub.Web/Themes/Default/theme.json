@@ -1,0 +1,14 @@
+{
+  "name": "Default",
+  "layouts": {
+    "default": "_Layout",
+    "kids": "_KidsLayout"
+  },
+  "assets": {
+    "logo.main": "/theme/assets/logo3bars.svg",
+    "mascot.sidi-bou-cat": "/theme/assets/mascots/sidi-bou-cat.svg",
+    "mascot.tech-fennec": "/theme/assets/mascots/tech-fennec.svg",
+    "mascot.zitouna": "/theme/assets/mascots/zitouna-bot.svg",
+    "mascot.felfel": "/theme/assets/mascots/felfel.svg"
+  }
+}

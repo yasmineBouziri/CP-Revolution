@@ -1,0 +1,13 @@
+@model CpHub.UiKit.ViewModels.TagChipVm
+@{
+    var toneClass = Model.Tone switch
+    {
+        "online" => "chip--online",
+        "onsite" => "chip--onsite",
+        "kids" => "chip--kids",
+        "xp" => "chip--xp",
+        _ => ""
+    };
+}
+
+<span class="tag-chip @toneClass">@Model.Text</span>

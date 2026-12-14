@@ -1,0 +1,33 @@
+@using CpHub.UiKit.ViewModels
+@model CommunityComposerVm
+
+<div class="card-surface composer" data-community-composer>
+  <div class="composer__row">
+    @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm(Model.AuthorInitials, Model.AuthorLevel, Model.AuthorStage, "sm"))
+    <input type="text" class="composer__input" data-composer-input
+           placeholder="What are you stuck on, @Model.AuthorName?" aria-label="Compose a community post" />
+  </div>
+
+  <div class="composer__actions">
+    <button type="button" class="composer__kind composer__kind--active"
+            data-composer-kind="question"
+            data-composer-placeholder="What are you stuck on, @Model.AuthorName?">
+      Ask a question
+    </button>
+    <button type="button" class="composer__kind"
+            data-composer-kind="problem"
+            data-composer-placeholder="Paste a problem link and share why it is great practice...">
+      Share a problem
+    </button>
+    <button type="button" class="composer__kind"
+            data-composer-kind="resource"
+            data-composer-placeholder="Share a PDF, video, or cheat-sheet for mentor review...">
+      Share a resource
+    </button>
+    <button type="button" class="composer__kind"
+            data-composer-kind="tip"
+            data-composer-placeholder="Share a debugging tip or C++ trick with the community...">
+      Post a tip
+    </button>
+  </div>
+</div>

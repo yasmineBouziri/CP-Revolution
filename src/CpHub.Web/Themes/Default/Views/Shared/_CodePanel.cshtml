@@ -1,0 +1,30 @@
+@model CpHub.UiKit.ViewModels.CodePanelVm
+@{
+    var lines = (Model.Code ?? string.Empty).Replace("\r\n", "\n").Split('\n');
+}
+
+<div class="code-panel">
+  <div class="code-panel__header">
+    <div class="code-panel__dots" aria-hidden="true">
+      <span class="code-panel__dot code-panel__dot--danger"></span>
+      <span class="code-panel__dot code-panel__dot--warn"></span>
+      <span class="code-panel__dot code-panel__dot--ok"></span>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.Language))
+    {
+      <span class="code-panel__meta">@Model.Language</span>
+    }
+  </div>
+  <div class="code-panel__body">
+    @if (Model.ShowLineNumbers)
+    {
+      <div class="code-panel__lines" aria-hidden="true">
+        @for (var i = 1; i <= lines.Length; i++)
+        {
+          <span>@i</span>
+        }
+      </div>
+    }
+    <pre class="code-panel__pre"><code data-code-highlight>@Model.Code</code></pre>
+  </div>
+</div>

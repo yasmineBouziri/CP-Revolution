@@ -1,0 +1,13 @@
+@model CpHub.UiKit.ViewModels.EmptyStateVm
+
+<div class="empty-state">
+  <div class="empty-state__mascot">
+    <partial name="_Mascot" model='"sidi-bou-cat"' />
+  </div>
+  <h3 class="h6 mb-1">@Model.Title</h3>
+  <p class="small text-muted mb-3">@Model.Description</p>
+  @if (!string.IsNullOrWhiteSpace(Model.ActionText) && !string.IsNullOrWhiteSpace(Model.ActionUrl))
+  {
+    <a href="@Model.ActionUrl" class="btn--brand btn-sm">@Model.ActionText</a>
+  }
+</div>

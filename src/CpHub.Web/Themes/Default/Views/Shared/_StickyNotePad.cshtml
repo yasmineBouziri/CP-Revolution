@@ -1,0 +1,10 @@
+@model CpHub.UiKit.ViewModels.StickyNotePadVm
+
+<div class="sticky-note-pad" data-sticky-note>
+  <div class="sticky-note-pad__header">
+    <span class="fw-bold small">My notes &middot; @Model.LessonTitle</span>
+    <span class="sticky-note-pad__status" data-sticky-status>@Model.StatusText</span>
+  </div>
+  <textarea rows="4" class="sticky-note-pad__textarea" data-sticky-input
+            placeholder="Write a quick reminder for this lesson...">@Model.Text</textarea>
+</div>

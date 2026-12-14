@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CP Hub — Le Thème expliqué simplement</title>
+<style>
+:root{--green:#1E9E5A;--green-soft:#E3F4EA;--blue:#1A73C8;--blue-soft:#E8F0FB;--red:#D7263D;--red-soft:#FCE6E9;--gold:#F4B400;--gold-soft:#FFF4CC;--ink:#1E2430;--muted:#5E6878;--paper:#F1F7FB;--card:#fff;--line:#D5E0EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:1rem 1.2rem 4rem}
+h1{font-size:2.2rem;line-height:1.15;margin:1.4rem 0 .4rem}
+h2{font-size:1.45rem;margin:0 0 .45rem}
+p{margin:.35rem 0}
+.lead{font-size:1.12rem;color:var(--muted);max-width:58ch}
+section{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:1.25rem 1.35rem;margin:1.5rem 0;box-shadow:5px 5px 0 var(--ink)}
+section.g{border-color:var(--green);box-shadow:5px 5px 0 var(--green)}
+section.b{border-color:var(--blue);box-shadow:5px 5px 0 var(--blue)}
+section.y{border-color:var(--gold);box-shadow:5px 5px 0 var(--gold)}
+section.r{border-color:var(--red);box-shadow:5px 5px 0 var(--red)}
+.pill{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:.1rem .8rem;font-size:.86rem;font-weight:bold;margin-bottom:.45rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem;margin-top:.85rem}
+.tile{background:var(--paper);border-radius:16px;padding:.8rem .95rem;border:2px dashed var(--line)}
+.tile .ico{font-size:1.9rem;line-height:1;display:block;margin-bottom:.2rem}
+.tile b{display:block;font-size:1.02rem}
+.tile small{color:var(--muted);display:block;margin-top:.15rem}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.75rem;margin-top:.9rem;text-align:center}
+.flow div{border-radius:16px;padding:.85rem .7rem;border:2px solid var(--ink)}
+.flow .ico{font-size:2.1rem;line-height:1.1}
+.flow small{display:block;color:var(--muted);margin-top:.2rem}
+.bg-g{background:var(--green-soft)}.bg-b{background:var(--blue-soft)}.bg-y{background:var(--gold-soft)}.bg-r{background:var(--red-soft)}
+code{background:var(--gold-soft);padding:.05rem .35rem;border-radius:6px;font-size:.86em}
+svg{max-width:100%;height:auto;display:block;margin:.6rem auto}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.85rem;margin-top:.85rem}
+.track{border-radius:16px;padding:.9rem 1rem;border:2px solid var(--ink)}
+.track ul{margin:.4rem 0 0;padding-left:1.1rem}
+.track li{margin:.2rem 0}
+footer{text-align:center;color:var(--muted);margin-top:2rem;font-size:.95rem}
+@media(max-width:620px){h1{font-size:1.75rem}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>🎭 CP Hub : le design expliqué comme un Théâtre</h1>
+<p class="lead">Avant, on avait les murs vides du centre commercial. Maintenant, on a mis <b>toute la peinture, les meubles et les costumes</b> pour les 3 coéquipiers.</p>
+
+<!-- 1. L'IDÉE PRINCIPALE EN UN DESSIN -->
+<section>
+  <span class="pill">L'idée en 10 secondes</span>
+  <h2>🎬 Qui fait quoi sur le plateau ?</h2>
+  <p>Les <b>modules</b> décident <b>quoi</b> raconter. Le <b>thème</b> décide <b>à quoi ça ressemble</b>. Ils ne se mélangent jamais.</p>
+
+  <svg viewBox="0 0 680 250" role="img" aria-label="Analogie du théâtre : Scénariste, Accessoires, Décor et Scène">
+    <!-- Rideaux / Scène -->
+    <rect x="20" y="15" width="640" height="220" rx="18" fill="#F6F8FA" stroke="#1E2430" stroke-width="3"/>
+    <!-- 1. Scénariste -->
+    <rect x="42" y="45" width="165" height="105" rx="14" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="3"/>
+    <text x="124" y="78" text-anchor="middle" font-size="24">✍️</text>
+    <text x="124" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E2430">1. Le Module</text>
+    <text x="124" y="126" text-anchor="middle" font-size="11" fill="#5E6878">Envoie juste les infos</text>
+    <text x="124" y="140" text-anchor="middle" font-size="10.5" fill="#167A44">(ViewModel)</text>
+
+    <!-- Flèche 1 -->
+    <path d="M210 97 L252 97" stroke="#1E2430" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="250,90 262,97 250,104" fill="#1E2430"/>
+
+    <!-- 2. Atelier d'accessoires -->
+    <rect x="265" y="45" width="165" height="105" rx="14" fill="#E8F0FB" stroke="#1A73C8" stroke-width="3"/>
+    <text x="347" y="78" text-anchor="middle" font-size="24">🧰</text>
+    <text x="347" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E2430">2. CpHub.UiKit</text>
+    <text x="347" y="126" text-anchor="middle" font-size="11" fill="#5E6878">Accessoires prêts</text>
+    <text x="347" y="140" text-anchor="middle" font-size="10.5" fill="#1A73C8">(NavBar, Post, IDE...)</text>
+
+    <!-- Flèche 2 -->
+    <path d="M433 97 L475 97" stroke="#1E2430" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="473,90 485,97 473,104" fill="#1E2430"/>
+
+    <!-- 3. Décorateur -->
+    <rect x="488" y="45" width="150" height="105" rx="14" fill="#FFF4CC" stroke="#F4B400" stroke-width="3"/>
+    <text x="563" y="78" text-anchor="middle" font-size="24">🎨</text>
+    <text x="563" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E2430">3. Themes/Default</text>
+    <text x="563" y="126" text-anchor="middle" font-size="11" fill="#5E6878">Dessine la page</text>
+    <text x="563" y="140" text-anchor="middle" font-size="10.5" fill="#1E2430">(HTML, CSS, JS)</text>
+
+    <!-- Barre du bas : Régisseur -->
+    <rect x="42" y="172" width="596" height="44" rx="12" fill="#1E2430"/>
+    <text x="340" y="199" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#FFFFFF">🎭 Program.cs + ThemeViewLocationExpander : assemblent le tout sans effort !</text>
+  </svg>
+</section>
+
+<!-- 2. LES 4 DOSSIERS -->
+<section class="b">
+  <span class="pill">Où sont rangées les choses ?</span>
+  <h2>📦 Les 4 boîtes de cette branche</h2>
+  <div class="grid">
+    <div class="tile">
+      <span class="ico">🧰</span>
+      <b><code>CpHub.UiKit/</code></b>
+      <small>Le catalogue d'accessoires communs : <code>NavBar</code>, <code>PostCard</code>, <code>IdeShell</code>, <code>Calendar</code>, <code>WidgetSlot</code>. Zéro HTML dedans.</small>
+    </div>
+    <div class="tile">
+      <span class="ico">🎨</span>
+      <b><code>Themes/Default/css/</code></b>
+      <small><code>tokens.css</code> a les 4 couleurs. <code>base.css</code> et <code>components.css</code> utilisent uniquement ces noms de couleurs.</small>
+    </div>
+    <div class="tile">
+      <span class="ico">🖼️</span>
+      <b><code>Themes/Default/Views/</code></b>
+      <small>Les vrais fichiers <code>.cshtml</code> (<code>_Layout</code>, <code>_PostCard</code>, <code>_Mascot</code>, <code>StyleGuide</code>...) rangés au même endroit.</small>
+    </div>
+    <div class="tile">
+      <span class="ico">⚡</span>
+      <b><code>Themes/Default/js/</code> &amp; <code>assets/</code></b>
+      <small><code>theme.js</code> anime l'IDE, les notes, le tiroir PDF et les 4 mascottes SVG transparentes.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LES NOUVELLES PIÈCES -->
+<section class="y">
+  <span class="pill">Ce qui est déjà prêt</span>
+  <h2>✨ Tous les meubles déjà fabriqués</h2>
+  <div class="flow">
+    <div class="bg-g"><div class="ico">💻</div><b>IDE C++17</b><small>Couleurs en direct, touche Tab, mode Zen et console</small></div>
+    <div class="bg-b"><div class="ico">📂</div><b>Tiroir Fichiers</b><small>Ouvre PDF, images (zoom) et liens sans quitter la page</small></div>
+    <div class="bg-y"><div class="ico">📓</div><b>Cahier &amp; Notes</b><small>Feuilles lignées, stickers inclinés et post-it jaune</small></div>
+    <div class="bg-r"><div class="ico">📅</div><b>Calendrier Papier</b><small>Spirales en haut, papier blanc et agenda du jour à droite</small></div>
+  </div>
+  <div class="flow">
+    <div class="bg-b"><div class="ico">💬</div><b>Communauté</b><small>Composer, posts avec code, réponse mentor et commentaires</small></div>
+    <div class="bg-g"><div class="ico">🃏</div><b>Cartes-listes</b><small>Remplacent les tableaux tristes partout sur le site</small></div>
+    <div class="bg-y"><div class="ico">🐾</div><b>4 Mascottes</b><small>Sidi Bou Cat, Tech Fennec, Zitouna et Felfel interactifs</small></div>
+    <div class="bg-r"><div class="ico">🎪</div><b><code>/dev/styleguide</code></b><small>Une page vitrine pour tout voir et tout tester d'un coup</small></div>
+  </div>
+</section>
+
+<!-- 4. COMMENT CHACUN L'UTILISE -->
+<section class="g">
+  <span class="pill">Zéro prise de tête</span>
+  <h2>🤝 Pourquoi les 3 coéquipiers sont sûrs d'avoir tout ce qu'il faut ?</h2>
+
+  <svg viewBox="0 0 680 175" role="img" aria-label="Un module envoie un modèle et reçoit le composant stylé">
+    <rect x="20" y="25" width="185" height="120" rx="16" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="2.5"/>
+    <text x="112" y="60" text-anchor="middle" font-size="22">🧑‍💻</text>
+    <text x="112" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E2430">Ton Module</text>
+    <text x="112" y="108" text-anchor="middle" font-size="11" fill="#5E6878">Remplit juste les données</text>
+    <text x="112" y="126" text-anchor="middle" font-size="10.5" fill="#167A44">ex: new CommunityPostVm(...)</text>
+
+    <path d="M210 85 L260 85" stroke="#1E2430" stroke-width="3"/>
+    <polygon points="258,78 270,85 258,92" fill="#1E2430"/>
+
+    <rect x="275" y="45" width="140" height="80" rx="14" fill="#FFF4CC" stroke="#F4B400" stroke-width="2.5"/>
+    <text x="345" y="78" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E2430">1 seule ligne</text>
+    <text x="345" y="98" text-anchor="middle" font-size="11" fill="#1E2430">&lt;partial name="_PostCard" /&gt;</text>
+
+    <path d="M420 85 L470 85" stroke="#1E2430" stroke-width="3"/>
+    <polygon points="468,78 480,85 468,92" fill="#1E2430"/>
+
+    <rect x="485" y="25" width="175" height="120" rx="16" fill="#E8F0FB" stroke="#1A73C8" stroke-width="2.5"/>
+    <text x="572" y="60" text-anchor="middle" font-size="22">✨</text>
+    <text x="572" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E2430">Résultat fini !</text>
+    <text x="572" y="108" text-anchor="middle" font-size="11" fill="#5E6878">Design, couleurs, clics,</text>
+    <text x="572" y="126" text-anchor="middle" font-size="11" fill="#1A73C8">votes et tiroir déjà actifs</text>
+  </svg>
+
+  <div class="tracks">
+    <div class="track bg-g">
+      <b>🌱 Piste A (Apprentissage)</b>
+      <ul>
+        <li>Menu + Profil déjà prêts</li>
+        <li>Cahier ligné + Stickers</li>
+        <li>Notes jaunes + Tiroir PDF</li>
+      </ul>
+    </div>
+    <div class="track bg-b">
+      <b>🎮 Piste B (Code &amp; Jeu)</b>
+      <ul>
+        <li>IDE C++17 coloré déjà prêt</li>
+        <li>4 Mascottes + parcours Kids</li>
+        <li>Cartes-listes pour Admin &amp; Search</li>
+      </ul>
+    </div>
+    <div class="track bg-y">
+      <b>📣 Piste C (Communauté)</b>
+      <ul>
+        <li>Posts, réponses et commentaires prêts</li>
+        <li>Calendrier papier blanc prêt</li>
+        <li>Heatmap + Streak + Cloche prêts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. L'INSPECTEUR -->
+<section class="r">
+  <span class="pill">Le contrôle qualité</span>
+  <h2>🕵️ L'Inspecteur qui empêche de tout casser</h2>
+  <div class="grid">
+    <div class="tile">
+      <span class="ico">🚫</span>
+      <b>Zéro couleur cachée</b>
+      <small>Les tests refusent tout <code>#hex</code> ou <code>style="..."</code> dans les vues. Tout passe par <code>tokens.css</code>.</small>
+    </div>
+    <div class="tile">
+      <span class="ico">🔌</span>
+      <b>Incrustations propres</b>
+      <small>Pour mettre un bloc sur la page d'un ami, on utilise <code>&lt;widget-slot&gt;</code> sans toucher son fichier.</small>
+    </div>
+    <div class="tile">
+      <span class="ico">🎭</span>
+      <b>Nouveau thème en 1 dossier</b>
+      <small>Pour changer tout le site demain, on crée juste un nouveau dossier dans <code>Themes/</code> sans toucher au C#.</small>
+    </div>
+  </div>
+</section>
+
+<footer>CP Hub — Guide visuel de la branche <code>feature/theme-components</code></footer>
+</main>
+</body>
+</html>

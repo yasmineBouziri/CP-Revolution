@@ -1,0 +1,35 @@
+@using CpHub.UiKit.ViewModels
+@model CardRowVm
+@{
+    var levelClass = Model.Level switch
+    {
+        CpHub.Contracts.LevelKey.Intermediate => "level--intermediate",
+        CpHub.Contracts.LevelKey.Advanced => "level--advanced",
+        CpHub.Contracts.LevelKey.Expert => "level--expert",
+        _ => "level--beginner"
+    };
+}
+
+<div class="card-row @levelClass">
+  <div class="card-row__main">
+    <a href="@Model.Url" class="card-row__title">@Model.Title</a>
+    <span class="card-row__sub">@Model.Subtitle</span>
+  </div>
+
+  <div class="card-row__meta">
+    <partial name="_TagChip" model="new TagChipVm(Model.Topic)" />
+    @await Component.InvokeAsync("LevelBadge", new LevelBadgeVm(Model.Level, Model.Stage))
+    <span class="cphub-table__mono">@Model.MetaText</span>
+  </div>
+
+  <div class="card-row__actions">
+    @if (Model.Verdict is CpHub.Contracts.Verdict v)
+    {
+      <partial name="_VerdictTag" model="new VerdictTagVm(v, Model.StatusLabel)" />
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.ActionText))
+    {
+      <a href="@Model.Url" class="btn--outline btn-sm">@Model.ActionText</a>
+    }
+  </div>
+</div>

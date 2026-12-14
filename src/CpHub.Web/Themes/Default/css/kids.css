@@ -1,1 +1,31 @@
-/* Kids layout: same palette, bigger shapes, warm and friendly. Filled when the Kids module starts. */
+/* Kids layout: same palette, bigger shapes, warm and friendly. */
+.kids-body {
+    background: var(--surface-page);
+}
+
+.cphub-navbar--kids {
+    min-height: 4.5rem;
+}
+
+.kids-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+}
+
+.kids-guide {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+}
+
+.kids-guide__mascot {
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+}

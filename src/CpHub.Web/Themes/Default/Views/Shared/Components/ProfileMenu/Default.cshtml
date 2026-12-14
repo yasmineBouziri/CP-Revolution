@@ -1,0 +1,37 @@
+@using CpHub.UiKit.ViewModels
+@model ProfileMenuVm
+@{
+    var levelClass = Model.Level switch
+    {
+        CpHub.Contracts.LevelKey.Intermediate => "level--intermediate",
+        CpHub.Contracts.LevelKey.Advanced => "level--advanced",
+        CpHub.Contracts.LevelKey.Expert => "level--expert",
+        _ => "level--beginner"
+    };
+    var levelText = Model.Level.HasValue ? $"{Model.Level} {Model.Stage}" : "Beginner";
+}
+
+<div class="dropdown profile-dropdown">
+  <button class="profile-trigger dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm(Model.Initials, Model.Level, Model.Stage, "sm"))
+    <span class="profile-trigger__meta">
+      <span class="profile-trigger__name">@Model.DisplayName</span>
+      <span class="profile-trigger__level @levelClass">@levelText</span>
+    </span>
+  </button>
+
+  <div class="dropdown-menu dropdown-menu-end profile-menu">
+    <div class="profile-menu__header">
+      <div class="profile-menu__name">@Model.DisplayName</div>
+      <div class="profile-menu__sub">@Model.University</div>
+      <div class="profile-menu__stage">Stage @Model.Stage of 3 &middot; @Model.StageProgressPercent%</div>
+      <partial name="_ProgressBar" model="new ProgressBarVm(Model.StageProgressPercent)" />
+    </div>
+    <a class="dropdown-item profile-menu__item" href="/profile/@Model.DisplayName">My profile and heatmap</a>
+    <a class="dropdown-item profile-menu__item" href="/learn">My notebook</a>
+    <a class="dropdown-item profile-menu__item" href="/progress/accounts">Linked accounts</a>
+    <a class="dropdown-item profile-menu__item" href="/settings">Settings</a>
+    <div class="dropdown-divider"></div>
+    <a class="dropdown-item profile-menu__item profile-menu__item--danger" href="/account/logout">Log out</a>
+  </div>
+</div>
