@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
     <ProjectReference Include="..\CpHub.SharedKernel\CpHub.SharedKernel.csproj" />
@@ -24,6 +24,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>6effff89-615f-4dd3-a8d1-2ea63274daeb</UserSecretsId>
   </PropertyGroup>
 
 </Project>
