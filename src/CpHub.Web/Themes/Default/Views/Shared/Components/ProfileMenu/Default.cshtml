@@ -1,13 +1,7 @@
 @using CpHub.UiKit.ViewModels
 @model ProfileMenuVm
 @{
-    var levelClass = Model.Level switch
-    {
-        CpHub.Contracts.LevelKey.Intermediate => "level--intermediate",
-        CpHub.Contracts.LevelKey.Advanced => "level--advanced",
-        CpHub.Contracts.LevelKey.Expert => "level--expert",
-        _ => "level--beginner"
-    };
+    var levelClass = LevelStyle.Modifier(Model.Level);
     var levelText = Model.Level.HasValue ? $"{Model.Level} {Model.Stage}" : "Beginner";
 }
 

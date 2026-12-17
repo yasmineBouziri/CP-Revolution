@@ -439,6 +439,7 @@
 .sticker--review { background: var(--surface); border-color: var(--border); transform: rotate(0.6deg); }
 .sticker--locked { background: var(--surface-page); border-color: var(--border); border-style: dashed; opacity: .72; transform: none; box-shadow: none; }
 .sticker--locked:hover { transform: none; box-shadow: none; }
+.sticker--link { display: block; text-decoration: none; color: inherit; }
 
 /* Chips & Tags */
 .tag-chip {
@@ -829,6 +830,13 @@
 .card-row__sub { font-family: var(--font-mono); font-size: .76rem; color: var(--ink-muted); }
 .card-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .card-row__actions { display: flex; align-items: center; gap: .5rem; }
+
+.cphub-table__mono {
+    font-family: var(--font-mono);
+    font-size: .78rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+}
 
 /* Slide-Over File Opener Drawer */
 .file-drawer {
@@ -1555,4 +1563,13 @@
 
 .post-comment__body {
     flex: 1;
+}
+
+/* Widget Slot */
+.widget-slot__item {
+    margin-bottom: 1rem;
+}
+
+.widget-slot__item:last-child {
+    margin-bottom: 0;
 }

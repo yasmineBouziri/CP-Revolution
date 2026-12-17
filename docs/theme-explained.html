@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The CP Hub theme and components, explained</title>
+  <style>
+    :root {
+      --green: #1E9E5A;
+      --green-soft: #E3F4EA;
+      --blue: #1A73C8;
+      --blue-soft: #E8F0FB;
+      --red: #D7263D;
+      --red-soft: #FCE6E9;
+      --gold: #F4B400;
+      --gold-soft: #FFF4CC;
+      --ink: #1E2430;
+      --muted: #5E6878;
+      --paper: #F1F7FB;
+      --card: #fff;
+      --line: #D5E0EA
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.6 "Trebuchet MS", "Segoe UI", system-ui, sans-serif
+    }
+
+    main {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 1rem 1.2rem 4rem
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      line-height: 1.15;
+      margin: 1.5rem 0 .4rem
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin: 0 0 .5rem
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 0
+    }
+
+    p {
+      margin: .4rem 0
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 64ch
+    }
+
+    section {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      padding: 1.2rem 1.3rem;
+      margin: 1.6rem 0;
+      box-shadow: 5px 5px 0 var(--ink)
+    }
+
+    section.a {
+      border-color: var(--green);
+      box-shadow: 5px 5px 0 var(--green)
+    }
+
+    section.b {
+      border-color: var(--blue);
+      box-shadow: 5px 5px 0 var(--blue)
+    }
+
+    section.c {
+      border-color: var(--gold);
+      box-shadow: 5px 5px 0 var(--gold)
+    }
+
+    section.d {
+      border-color: var(--red);
+      box-shadow: 5px 5px 0 var(--red)
+    }
+
+    .step {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      padding: .05rem .8rem;
+      font-size: .9rem;
+      margin-bottom: .4rem
+    }
+
+    code {
+      background: var(--gold-soft);
+      padding: .05rem .35rem;
+      border-radius: 6px;
+      font-size: .86em;
+      word-break: break-word
+    }
+
+    pre {
+      background: #1E2430;
+      color: #E8EEF5;
+      border-radius: 14px;
+      padding: .8rem 1rem;
+      overflow-x: auto;
+      margin: .4rem 0;
+      font-size: .82rem;
+      line-height: 1.5
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      word-break: normal
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: .6rem 0;
+      font-size: .92rem
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: .4rem .55rem;
+      border-bottom: 2px solid var(--line);
+      vertical-align: top
+    }
+
+    th {
+      background: var(--paper)
+    }
+
+    .tablewrap {
+      overflow-x: auto
+    }
+
+    .sw {
+      display: inline-block;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      vertical-align: middle
+    }
+
+    ul,
+    ol {
+      margin: .3rem 0;
+      padding-left: 1.3rem
+    }
+
+    li {
+      margin: .2rem 0
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: .5rem auto
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin: 1rem 0
+    }
+
+    .toc a {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: .1rem .8rem;
+      font-size: .9rem;
+      text-decoration: none;
+      color: var(--ink)
+    }
+
+    .toc a:hover {
+      background: var(--gold-soft)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: .8rem;
+      margin-top: .8rem
+    }
+
+    .tile {
+      background: var(--paper);
+      border-radius: 16px;
+      padding: .7rem .9rem;
+      border: 2px dashed var(--line)
+    }
+
+    .tile b {
+      display: block
+    }
+
+    .tile .ico {
+      font-size: 2rem;
+      line-height: 1
+    }
+
+    .tile small {
+      color: var(--muted);
+      display: block
+    }
+
+    ol.journey {
+      list-style: none;
+      counter-reset: s;
+      margin: .8rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: .55rem
+    }
+
+    ol.journey li {
+      counter-increment: s;
+      position: relative;
+      background: var(--paper);
+      border-radius: 16px;
+      padding: .6rem .9rem .6rem 3.2rem;
+      border: 2px solid var(--line)
+    }
+
+    ol.journey li::before {
+      content: counter(s);
+      position: absolute;
+      left: .8rem;
+      top: .55rem;
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.8rem
+    }
+
+    .comp {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: .8rem 1rem;
+      margin: 1rem 0
+    }
+
+    .comp__head {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      flex-wrap: wrap
+    }
+
+    .comp__head .ico {
+      font-size: 1.7rem;
+      line-height: 1
+    }
+
+    .kind {
+      font-size: .75rem;
+      font-weight: bold;
+      border-radius: 999px;
+      padding: .05rem .65rem;
+      border: 2px solid var(--ink);
+      background: #fff
+    }
+
+    .kind--partial {
+      background: var(--green-soft)
+    }
+
+    .kind--viewcomponent {
+      background: var(--blue-soft)
+    }
+
+    .kind--css {
+      background: var(--gold-soft)
+    }
+
+    .kind--js {
+      background: var(--red-soft)
+    }
+
+    .lbl {
+      font-size: .8rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin-top: .6rem
+    }
+
+    .why {
+      background: #fff;
+      border-left: 5px solid var(--green);
+      border-radius: 8px;
+      padding: .3rem .7rem
+    }
+
+    .watch {
+      background: var(--red-soft);
+      border-radius: 12px;
+      padding: .4rem .7rem;
+      margin-top: .6rem;
+      font-size: .92rem
+    }
+
+    .tr {
+      display: inline-block;
+      width: 1.7rem;
+      text-align: center;
+      border-radius: 50%;
+      font-weight: bold;
+      color: #fff
+    }
+
+    .tr--a {
+      background: var(--green)
+    }
+
+    .tr--b {
+      background: var(--blue)
+    }
+
+    .tr--c {
+      background: var(--gold);
+      color: var(--ink)
+    }
+
+    .rules {
+      display: grid;
+      gap: .6rem;
+      margin-top: .7rem
+    }
+
+    .rule {
+      background: var(--paper);
+      border-radius: 16px;
+      padding: .6rem .9rem;
+      border: 2px solid var(--line)
+    }
+
+    .rule b {
+      display: block
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem
+    }
+
+    .split>div {
+      border-radius: 16px;
+      padding: .8rem 1rem
+    }
+
+    .ok {
+      background: var(--green-soft)
+    }
+
+    .no {
+      background: var(--red-soft)
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 2rem
+    }
+
+    @media(max-width:640px) {
+      h1 {
+        font-size: 1.8rem
+      }
+
+      .split {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <h1>🎭 The CP Hub theme, explained like a theatre</h1>
+    <p class="lead">In a theatre, the <b>script</b> decides what is said and the <b>set, costumes and lights</b> decide
+      how it looks. In CP Hub the modules are the script and the <b>theme</b> is everything you see. This guide goes
+      through <b>every piece</b>: what it is, what data it needs, how to use it, why it exists, and where it is not
+      finished yet.</p>
+
+    <div class="toc">
+      <a href="#idea">1 The idea</a><a href="#map">2 Where things live</a><a href="#build">3 How a page is built</a><a
+        href="#colours">4 Colours</a><a href="#how">5 Partial or component?</a><a href="#cat">6 Catalogue</a><a
+        href="#js">7 JavaScript</a><a href="#who">8 Who uses what</a><a href="#recipes">9 Recipes</a><a
+        href="#decide">10 Reuse or create?</a>
+    </div>
+
+    <section id="idea">
+      <span class="step">1</span>
+      <h2>The idea in one minute</h2>
+      <p>The spec says: <b>modules decide what a screen contains, the theme decides how it looks</b> (spec chapter 5). A
+        module only builds a small data object (a <b>ViewModel</b>). The theme turns it into HTML and paint. That is why
+        a module has no <code>.cshtml</code>, no CSS and no images.</p>
+      <p>Four rules keep this true. They look strict, but each one has a reason:</p>
+      <div class="rules">
+        <div class="rule"><b>🎨 Colours only through tokens</b>Colour values exist only in <code>tokens.css</code>, and
+          have role names (<code>--color-brand</code>), never “green”. <i>Why:</i> change one file and the whole site
+          changes, and a new theme is a new folder.</div>
+        <div class="rule"><b>🚫 No hex colours, no <code>style="..."</code>, no layout logic in views</b>An architecture
+          test fails the build if it finds one. <i>Why:</i> a hidden colour in a view would survive a redesign and look
+          wrong forever.</div>
+        <div class="rule"><b>🧩 Every reusable piece takes a ViewModel and lives in one place</b>A partial or a view
+          component, with its markup written once. <i>Why:</i> fixing or restyling a card is one edit, not twelve, and
+          three people cannot drift apart.</div>
+        <div class="rule"><b>🔌 Pages that mix modules use widget slots</b>A page has a named window and each module
+          fills it. <i>Why:</i> nobody edits another person’s view, so there are no merge conflicts.</div>
+      </div>
+    </section>
+
+    <section class="b" id="map">
+      <span class="step">2</span>
+      <h2>🗺️ Where things live</h2>
+      <div class="grid">
+        <div class="tile"><span class="ico">🧰</span><b><code>CpHub.UiKit/</code></b><small>C# only: the ViewModels
+            (<code>UiKitViewModels.cs</code>), the view-component classes (<code>NavBar</code>,
+            <code>LevelBadge</code>…), the widget slot and the navigation table. <b>No HTML.</b></small></div>
+        <div class="tile"><span class="ico">🖼️</span><b><code>Themes/Default/Views/</code></b><small>The HTML.
+            <code>Shared/_*.cshtml</code> are partials, <code>Shared/Components/&lt;Name&gt;/Default.cshtml</code> are
+            view-component views, plus <code>_Layout</code>, <code>_KidsLayout</code> and the style guide.</small></div>
+        <div class="tile"><span
+            class="ico">🎨</span><b><code>Themes/Default/css/</code></b><small><code>tokens.css</code> (colours, sizes,
+            fonts), <code>base.css</code> (body, buttons, card-surface), <code>components.css</code> (about 1,500 lines
+            for every component), <code>kids.css</code>.</small></div>
+        <div class="tile"><span class="ico">⚡</span><b><code>Themes/Default/js/theme.js</code></b><small>One script that
+            brings pieces to life using <code>data-*</code> attributes: editor, drawer, calendar, mascots,
+            toasts.</small></div>
+        <div class="tile"><span class="ico">🐾</span><b><code>Themes/Default/assets/</code></b><small>The logo, icons
+            and four SVG mascots. <code>theme.json</code> maps logical names (<code>mascot.felfel</code>) to
+            files.</small></div>
+        <div class="tile"><span class="ico">🔍</span><b><code>CpHub.Web/Theming/</code></b><small>The two small C#
+            helpers: the view-location rule and the layout selector.</small></div>
+      </div>
+      <p>Bootstrap 5 and the fonts (Inter and JetBrains Mono) are stored locally in the theme, so nothing is loaded from
+        the internet.</p>
+    </section>
+
+    <section class="c" id="build">
+      <span class="step">3</span>
+      <h2>🧱 How one page gets built</h2>
+      <ol class="journey">
+        <li>A controller (in a module) returns <code>View(viewModel)</code>. It does not say where the view is.</li>
+        <li><b>Finding the view.</b> <code>ThemeViewLocationExpander</code> tells Razor to look in
+          <code>Themes/&lt;theme&gt;/Views/</code> first. The theme name comes from
+          <code>appsettings.json → Ui:Theme</code>.
+        </li>
+        <li><b>Choosing the layout.</b> <code>_ViewStart</code> asks <code>ILayoutSelector</code>: a kid gets
+          <code>_KidsLayout</code>, everyone else gets <code>_Layout</code>.
+        </li>
+        <li><b>The frame.</b> The layout loads CSS in this order: Bootstrap, <code>tokens.css</code>,
+          <code>base.css</code>, <code>components.css</code> (and <code>kids.css</code> for kids). Later files may use
+          earlier ones, never the reverse. It then draws the NavBar component.
+        </li>
+        <li><b>The page.</b> <code>@RenderBody()</code> shows your view. It draws partials and components with your
+          data, and slots with <code>&lt;widget-slot name="..." /&gt;</code>.</li>
+        <li><b>Life.</b> At the end <code>theme.js</code> scans the page for <code>data-*</code> attributes and switches
+          things on. Your page may add its own script in <code>@section Scripts</code>.</li>
+      </ol>
+      <p><code>_ViewImports</code> gives every theme view the UiKit ViewModels namespace and the tag helpers
+        (<code>&lt;partial&gt;</code> and <code>&lt;widget-slot&gt;</code>), so you rarely need <code>@using</code>.</p>
+    </section>
+
+    <section class="d" id="colours">
+      <span class="step">4</span>
+      <h2>🎨 Colours and tokens</h2>
+      <p>These are the real values in <code>tokens.css</code>. Every component reads them through
+        <code>var(--name)</code>.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <tr>
+            <th></th>
+            <th>Token</th>
+            <th>Value</th>
+            <th>Its one job</th>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#1E9E5A"></span></td>
+            <td><code>--color-brand</code></td>
+            <td><code>#1E9E5A</code></td>
+            <td>Brand and success: main buttons, active nav, done, progress, heatmap</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#1E9E5A"></span></td>
+            <td><code>--color-brand-rgb</code></td>
+            <td><code>30, 158, 90</code></td>
+            <td>The brand colour as three numbers (<code>30, 158, 90</code>) for Bootstrap’s
+              <code>--bs-primary-rgb</code>. Keep it in sync with <code>--color-brand</code>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#167A44"></span></td>
+            <td><code>--color-brand-strong</code></td>
+            <td><code>#167A44</code></td>
+            <td>Hover and pressed brand</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#E3F4EA"></span></td>
+            <td><code>--color-brand-soft</code></td>
+            <td><code>#E3F4EA</code></td>
+            <td>Tinted backgrounds for success</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#1A73C8"></span></td>
+            <td><code>--color-info</code></td>
+            <td><code>#1A73C8</code></td>
+            <td>Information: links, in progress, online events</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#E8F0FB"></span></td>
+            <td><code>--color-info-soft</code></td>
+            <td><code>#E8F0FB</code></td>
+            <td>Tinted info backgrounds</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#D7263D"></span></td>
+            <td><code>--color-danger</code></td>
+            <td><code>#D7263D</code></td>
+            <td>Alerts and heat: streak, errors, wrong answer, onsite</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#FCE6E9"></span></td>
+            <td><code>--color-danger-soft</code></td>
+            <td><code>#FCE6E9</code></td>
+            <td>Tinted error backgrounds</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#F4B400"></span></td>
+            <td><code>--color-highlight</code></td>
+            <td><code>#F4B400</code></td>
+            <td>Reward and attention: XP, weak spot, stars</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#FFF4CC"></span></td>
+            <td><code>--color-highlight-soft</code></td>
+            <td><code>#FFF4CC</code></td>
+            <td>Tinted highlight backgrounds</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#F6F8FA"></span></td>
+            <td><code>--surface-page</code></td>
+            <td><code>#F6F8FA</code></td>
+            <td>Page background</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#FFFFFF"></span></td>
+            <td><code>--surface</code></td>
+            <td><code>#FFFFFF</code></td>
+            <td>Cards</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#1E2430"></span></td>
+            <td><code>--surface-code</code></td>
+            <td><code>#1E2430</code></td>
+            <td>Code panels (always dark)</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#1E2430"></span></td>
+            <td><code>--ink</code></td>
+            <td><code>#1E2430</code></td>
+            <td>Text</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#5E6878"></span></td>
+            <td><code>--ink-muted</code></td>
+            <td><code>#5E6878</code></td>
+            <td>Secondary text</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#E3E7EC"></span></td>
+            <td><code>--border</code></td>
+            <td><code>#E3E7EC</code></td>
+            <td>Thin borders</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#6B6B6B"></span></td>
+            <td><code>--level-beginner</code></td>
+            <td><code>#6B6B6B</code></td>
+            <td>Level colour</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#07A8A0"></span></td>
+            <td><code>--level-intermediate</code></td>
+            <td><code>#07A8A0</code></td>
+            <td>Level colour</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#1B4FD6"></span></td>
+            <td><code>--level-advanced</code></td>
+            <td><code>#1B4FD6</code></td>
+            <td>Level colour</td>
+          </tr>
+          <tr>
+            <td><span class="sw" style="background:#C14110"></span></td>
+            <td><code>--level-expert</code></td>
+            <td><code>#C14110</code></td>
+            <td>Level colour</td>
+          </tr>
+        </table>
+      </div>
+      <p><b>Meaning aliases.</b> Components do not use the colour tokens directly for special meanings. They use a
+        second set of names, so you can change a <i>meaning</i> without touching any component (for example, make
+        streaks orange).</p>
+      <div class="tablewrap">
+        <table>
+          <tr>
+            <th>Alias</th>
+            <th>Points to</th>
+            <th>Used for</th>
+          </tr>
+          <tr>
+            <td><code>--color-streak</code></td>
+            <td>→ <code>--color-danger</code></td>
+            <td>the streak chip and flame</td>
+          </tr>
+          <tr>
+            <td><code>--color-xp</code></td>
+            <td>→ <code>--color-highlight</code></td>
+            <td>XP chip and stat</td>
+          </tr>
+          <tr>
+            <td><code>--color-online</code></td>
+            <td>→ <code>--color-info</code></td>
+            <td>online events</td>
+          </tr>
+          <tr>
+            <td><code>--color-onsite</code></td>
+            <td>→ <code>--color-danger</code></td>
+            <td>onsite events</td>
+          </tr>
+          <tr>
+            <td><code>--color-weak</code></td>
+            <td>→ <code>--color-highlight</code></td>
+            <td>weak-spot sticker</td>
+          </tr>
+          <tr>
+            <td><code>--color-link</code></td>
+            <td>→ <code>--color-info</code></td>
+            <td>links</td>
+          </tr>
+          <tr>
+            <td><code>--color-progress</code></td>
+            <td>→ <code>--color-brand</code></td>
+            <td>progress bars</td>
+          </tr>
+        </table>
+      </div>
+      <p><b>Class names</b> follow BEM: <code>block</code>, <code>block__part</code>, <code>block--modifier</code> (for
+        example <code>sticker</code>, <code>sticker__title</code>, <code>sticker--weak</code>). They describe meaning,
+        never colour: you will never see <code>.green-box</code>. The level classes (<code>level--beginner</code> to
+        <code>level--expert</code>) are produced by one C# helper, <code>LevelStyle</code>.
+      </p>
+      <p><b>Soft tints</b> (backgrounds of chips, heatmap steps) are computed with <code>color-mix(...)</code> from the
+        same tokens, so they follow the palette automatically.</p>
+      <p><b>Shapes:</b> cards use a 12 px radius, controls 8 px. <b>Accessibility rules</b> in the spec: contrast of at
+        least 4.5, a visible focus ring (already in <code>base.css</code>), and state never shown by colour alone, which
+        is why stickers and tags always carry text.</p>
+    </section>
+
+    <section class="a" id="how">
+      <span class="step">5</span>
+      <h2>🧩 Partial or view component?</h2>
+      <p>The theme has two kinds of reusable pieces. Both take one ViewModel and own their HTML. They differ in <b>who
+          prepares the data</b>.</p>
+      <div class="split">
+        <div class="ok"><b>Partial</b> (<code>_Name.cshtml</code>)<br>Pure display. <i>You</i> already have the
+          ViewModel. Use for chips, tags, cards, panels.
+          <pre><code>&lt;partial name="_TagChip"
+  model='new TagChipVm("Greedy")' /&gt;</code></pre>
+        </div>
+        <div class="no"><b>View component</b> (class + <code>Components/Name/Default.cshtml</code>)<br>A C# class can
+          run code and get its own data first (read config, ask a contract). Use for the navbar, widgets and anything
+          with logic.
+          <pre><code>@await Component.InvokeAsync(
+  "LevelBadge",
+  new LevelBadgeVm(LevelKey.Expert, 1))</code></pre>
+        </div>
+      </div>
+      <p><b>Rule of thumb:</b> if the piece only prints a ViewModel, make it a partial. If it must fetch or compute
+        something that you do not want every page to repeat, make it a view component. You will also see small pieces
+        such as LevelBadge built as view components even though they only print data. You do not need to care: both are
+        called with one ViewModel, so copy the call shown in the catalogue.</p>
+    </section>
+
+    <section id="cat">
+      <span class="step">6</span>
+      <h2>📦 The catalogue: every component</h2>
+      <p>Each card says what the piece is, the <b>ViewModel</b> it needs, a copy-paste example, <b>why</b> it exists,
+        its variants, the JavaScript hooks, who should use it, and anything to watch out for. The coloured label shows
+        its kind:
+        <span class="kind kind--partial">partial</span> a Razor partial, <span
+          class="kind kind--viewcomponent">viewcomponent</span> a C# class plus a view, <span
+          class="kind kind--css">css</span> only CSS classes, <span class="kind kind--js">js</span> behaviour from
+        <code>theme.js</code>.
+      </p>
+    </section>
+    <section class="a" id="g1"><span class="step">Group 1</span>
+      <h2>🧱 Tiny building blocks</h2>
+      <p>Small pieces you will use on almost every screen.</p>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🔘</span>
+          <h3>Buttons and card surface</h3><span class="kind kind--css">css</span>
+        </div>
+        <p>Three button looks and the white “paper card” that almost every block sits on. They live in
+          <code>base.css</code>.
+        </p>
+        <p class="why"><b>Why it exists:</b> One job per colour (spec 4.1): green is the main action, blue is
+          informational, outline is the quiet secondary action. Because they are classes, not components, any element
+          can wear them.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>(no ViewModel: plain CSS classes)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;a href=&quot;/practice&quot; class=&quot;btn--brand&quot;&gt;Start&lt;/a&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn--outline btn-sm&quot;&gt;Cancel&lt;/button&gt;
+&lt;a href=&quot;#&quot; class=&quot;btn--info btn-sm&quot;&gt;Details&lt;/a&gt;
+
+&lt;div class=&quot;card-surface&quot;&gt; ... anything ... &lt;/div&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p><code>btn--brand</code> (green, main), <code>btn--info</code> (blue), <code>btn--outline</code> (white with
+          border). Add Bootstrap’s <code>btn-sm</code> for a small size.</p>
+        <div class="lbl">Good for</div>
+        <p>Everywhere. <code>card-surface</code> is the default container for forms, panels and side widgets.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> <code>ButtonVm</code> is marked “Reserved” in UiKit: no partial uses it.
+          Do not build a Button partial; use the classes.</div>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🏷️</span>
+          <h3>TagChip</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>A small pill of text: a topic, a hashtag, a mode, a label.</p>
+        <p class="why"><b>Why it exists:</b> It is the one place that decides what a “tag” looks like, so topics, event
+          modes and kids labels are consistent.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>TagChipVm(string Text, string Tone = &quot;default&quot;)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_TagChip&quot; model=&#x27;new TagChipVm(&quot;Binary search&quot;)&#x27; /&gt;
+&lt;partial name=&quot;_TagChip&quot; model=&#x27;new TagChipVm(&quot;Online&quot;, &quot;online&quot;)&#x27; /&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Tones: <code>default</code> (grey), <code>online</code> (blue), <code>onsite</code> (red), <code>kids</code>,
+          <code>xp</code> (yellow).
+        </p>
+        <div class="lbl">Good for</div>
+        <p>Topics on lists (CardRow already uses it), Calendar mode labels, Community tags, badges in Progress, the
+          “Simulated runner” style hints.</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">✅</span>
+          <h3>VerdictTag</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>A coloured pill for a judge result. It turns the shared <code>Verdict</code> enum into the right colour and
+          default label.</p>
+        <p class="why"><b>Why it exists:</b> So “Accepted” is green and “Wrong answer” is red in every module. The
+          colour is never the only signal: the text is always there.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>VerdictTagVm(Verdict Verdict, string? Text = null)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_VerdictTag&quot; model=&quot;new VerdictTagVm(Verdict.Accepted)&quot; /&gt;
+&lt;partial name=&quot;_VerdictTag&quot; model=&#x27;new VerdictTagVm(Verdict.WrongAnswer, &quot;Wrong answer on test 3&quot;)&#x27; /&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Accepted, WrongAnswer, TimeLimit, RuntimeError, CompilationError, and anything else shows “Not run”. Pass
+          <code>Text</code> to replace the label (for example a summary sentence).
+        </p>
+        <div class="lbl">Good for</div>
+        <p>Judge pages, Kids quest tests, CardRow “Solved” status, Admin queue results.</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">📊</span>
+          <h3>ProgressBar</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>A thin green bar built on the native <code>&lt;progress&gt;</code> element.</p>
+        <p class="why"><b>Why it exists:</b> Native element means screen readers understand it for free, and the value
+          is clamped to 0–100 so bad data cannot break the layout.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>ProgressBarVm(int Percent, string? Label = null)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_ProgressBar&quot; model=&quot;new ProgressBarVm(40)&quot; /&gt;</code></pre>
+        <div class="lbl">Good for</div>
+        <p>Stage progress, lesson progress, TopicSticker progress, the profile menu header.</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🔢</span>
+          <h3>StatTile</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>A small label-and-big-number tile.</p>
+        <p class="why"><b>Why it exists:</b> Profile numbers should all look the same. The tone colours the number using
+          the meaning aliases (<code>--color-streak</code>, <code>--color-xp</code>).</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>StatTileVm(string Label, string Value, string Tone = &quot;default&quot;)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_StatTile&quot; model=&#x27;new StatTileVm(&quot;Current streak&quot;, &quot;12 days&quot;, &quot;streak&quot;)&#x27; /&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Tones: <code>streak</code> (red), <code>xp</code> (yellow), <code>success</code> (green), default (ink).</p>
+        <div class="lbl">Good for</div>
+        <p>Profile tiles (Progress), Admin counters (users, pending items, judge queue).</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🎖️</span>
+          <h3>LevelBadge</h3><span class="kind kind--viewcomponent">viewcomponent</span>
+        </div>
+        <p>A coloured pill like “Intermediate 2”. The colour follows the Codeforces-style level colours.</p>
+        <p class="why"><b>Why it exists:</b> Level colour must be identical in avatars, badges, lists and notebook tabs.
+          All of them read one CSS variable, <code>--level</code>, set by a class such as <code>level--advanced</code>.
+          That class name now comes from one helper, <code>LevelStyle.Modifier(level)</code> in UiKit, used by
+          LevelBadge, LevelAvatar, CardRow, ProfileMenu and PostCard.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>LevelBadgeVm(LevelKey Level, int Stage, string? Text = null)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>@await Component.InvokeAsync(&quot;LevelBadge&quot;, new LevelBadgeVm(LevelKey.Intermediate, 2))
+@await Component.InvokeAsync(&quot;LevelBadge&quot;, new LevelBadgeVm(LevelKey.Beginner, 1, &quot;Level 1&quot;))</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Four levels: Beginner (grey), Intermediate (cyan), Advanced (blue), Expert (orange). Default text is “{Level}
+          {Stage}”; pass <code>Text</code> to override.</p>
+        <div class="lbl">Good for</div>
+        <p>Problem lists, lessons, posts, mentor lists.</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🧑</span>
+          <h3>LevelAvatar</h3><span class="kind kind--viewcomponent">viewcomponent</span>
+        </div>
+        <p>A round avatar with initials, ringed in the user’s level colour.</p>
+        <p class="why"><b>Why it exists:</b> The ring is how everyone sees someone’s level at a glance (spec 4.1). No
+          photos are needed in the first release.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>LevelAvatarVm(string Initials, LevelKey? Level, int Stage = 1, string Size = &quot;md&quot;)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>@await Component.InvokeAsync(&quot;LevelAvatar&quot;, new LevelAvatarVm(&quot;SA&quot;, LevelKey.Intermediate, 2, &quot;sm&quot;))</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Sizes: <code>sm</code>, <code>md</code> (default), <code>lg</code>.</p>
+        <div class="lbl">Good for</div>
+        <p>Navbar, post authors, comments, composer, profile header.</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🔥</span>
+          <h3>StreakChip, XpChip, NotificationBell</h3><span class="kind kind--viewcomponent">viewcomponent</span>
+        </div>
+        <p>The three small status chips in the navbar: red streak, yellow XP, bell with unread count.</p>
+        <p class="why"><b>Why it exists:</b> They are separate components so Progress and Notifications can later feed
+          real numbers without touching the navbar markup.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>StreakChipVm(int Days)  ·  XpChipVm(int Xp)  ·  BellVm(int UnreadCount)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>@await Component.InvokeAsync(&quot;StreakChip&quot;, new StreakChipVm(12))
+@await Component.InvokeAsync(&quot;XpChip&quot;, new XpChipVm(840))
+@await Component.InvokeAsync(&quot;NotificationBell&quot;, new BellVm(3))</code></pre>
+        <div class="lbl">Good for</div>
+        <p>Mostly inside NavBar. Reuse StreakChip/XpChip on a profile header if you need them.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> Today the NavBar passes zeros. Real values will arrive when Progress and
+          Notifications exist.</div>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">📝</span>
+          <h3>NoteCallout</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>A highlighted aside. If the title is empty only the body is shown.</p>
+        <p class="why"><b>Why it exists:</b> Lessons mix explanation with side remarks; this keeps every “note” or
+          “hint” looking the same.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>NoteVm(string Title, string Body)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_NoteCallout&quot; model=&#x27;new NoteVm(&quot;Note.&quot;, &quot;p has n + 1 cells.&quot;)&#x27; /&gt;</code></pre>
+        <div class="lbl">Good for</div>
+        <p>Lesson sections, hints on problem pages (the Judge page wraps it in a <code>&lt;details&gt;</code>),
+          warnings.</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🪹</span>
+          <h3>EmptyState</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>A friendly “nothing here” card with the Sidi Bou Cat mascot and an optional button.</p>
+        <p class="why"><b>Why it exists:</b> A list with zero rows should never be a blank gap. Using one component
+          keeps the tone consistent, and it is kind to beginners.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>EmptyStateVm(string Title, string Description, string? ActionText = null, string? ActionUrl = null)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_EmptyState&quot; model=&#x27;new EmptyStateVm(&quot;No submissions yet&quot;, &quot;Solve a problem to see it here.&quot;, &quot;Browse problems&quot;, &quot;/practice&quot;)&#x27; /&gt;</code></pre>
+        <div class="lbl">Good for</div>
+        <p>Any list: submissions, saved items, search results, notifications, moderation queue.</p>
+      </div>
+    </section>
+    <section class="b" id="g2"><span class="step">Group 2</span>
+      <h2>📚 Learning pieces</h2>
+      <p>What a lesson and the notebook are made of.</p>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">💻</span>
+          <h3>CodePanel</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>A dark, read-only code block with a title bar and colour-highlighted C++ (keywords, numbers, strings).</p>
+        <p class="why"><b>Why it exists:</b> Code is always dark (<code>--surface-code</code>) in every context (spec
+          4.2). The highlighting is done by one small script, so there is no external library and no CDN.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>CodePanelVm(string Language, string Code, bool ShowLineNumbers = true)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_CodePanel&quot; model=&#x27;new CodePanelVm(&quot;C++17&quot;, &quot;int main() { }&quot;, false)&#x27; /&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Set <code>ShowLineNumbers</code> to false for samples, input/output examples and compiler logs.</p>
+        <div class="lbl">JavaScript hooks</div>
+        <p><code>data-code-highlight</code> on the inner <code>&lt;code&gt;</code>; <code>theme.js</code> colours it on
+          page load.</p>
+        <div class="lbl">Good for</div>
+        <p>Lessons, problem examples, community posts, kids “spell scroll”, compiler logs.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> It highlights as C++ always, so plain text (like “5 3”) gets numbers
+          coloured. That is cosmetic.</div>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">❓</span>
+          <h3>CheckQuestion</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>A small “check yourself” question with clickable options.</p>
+        <p class="why"><b>Why it exists:</b> It gives a lesson an interactive moment without a page reload. Clicking
+          marks the chosen option.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>CheckQuestionVm(string Prompt, IReadOnlyList&lt;string&gt; Options, int? SelectedIndex = null)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_CheckQuestion&quot; model=&#x27;new CheckQuestionVm(&quot;What is p[3] - p[1]?&quot;, new[] { &quot;6&quot;, &quot;10&quot;, &quot;14&quot; })&#x27; /&gt;</code></pre>
+        <div class="lbl">JavaScript hooks</div>
+        <p><code>data-check-question</code> on the box, <code>data-check-option</code> on each button.</p>
+        <div class="lbl">Good for</div>
+        <p>Lesson sections (spec Board 3), possibly Placement preview.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> Today it only highlights the choice. It does not know the right answer,
+          so the module has to add checking logic.</div>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🗒️</span>
+          <h3>StickyNotePad</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>A yellow sticky-note textarea for “My notes”.</p>
+        <p class="why"><b>Why it exists:</b> It is the visual for the Notebook module’s lesson-margin widget. The pad
+          shows “Saving...” then “Saved” while you type.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>StickyNotePadVm(string LessonTitle, string Text, string StatusText = &quot;Saved&quot;)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_StickyNotePad&quot; model=&#x27;new StickyNotePadVm(&quot;Prefix sums&quot;, &quot;my note&quot;, &quot;Saved&quot;)&#x27; /&gt;</code></pre>
+        <div class="lbl">JavaScript hooks</div>
+        <p><code>data-sticky-note</code>, <code>data-sticky-input</code>, <code>data-sticky-status</code>.</p>
+        <div class="lbl">Good for</div>
+        <p>Notebook (<code>lesson.margin</code> slot).</p>
+        <div class="watch">⚠️ <b>Watch out:</b> The “autosave” is only the feedback text. Persisting the note is the
+          Notebook module’s job (a POST on change).</div>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">📌</span>
+          <h3>TopicSticker (and the notebook page)</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>A topic card slightly rotated like a sticker, drawn on a ruled notebook page whose tab uses the level colour.
+        </p>
+        <p class="why"><b>Why it exists:</b> This is the main picture of the product: Done is green, WeakSpot yellow,
+          InProgress white with blue edge, ReviewOnly white, Locked grey (spec Board 2). The subtitle text repeats the
+          state, so colour is never the only signal.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>TopicStickerVm(string Title, StickerUiState State, string Subtitle, int? ProgressPercent = null, string? Url = null)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;div class=&quot;notebook-sheet level--intermediate&quot;&gt;
+  &lt;div class=&quot;notebook-sheet__header&quot;&gt;
+    &lt;span class=&quot;notebook-sheet__tab&quot;&gt;Intermediate 2 · Stage Page&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row g-3&quot;&gt;
+    &lt;div class=&quot;col-sm-6&quot;&gt;
+      &lt;partial name=&quot;_TopicSticker&quot; model=&#x27;new TopicStickerVm(&quot;Prefix sums&quot;, StickerUiState.WeakSpot, &quot;Weak spot · moved up&quot;, 40, &quot;/learn/lesson/12/1&quot;)&#x27; /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p><code>StickerUiState</code>: Done, WeakSpot, InProgress, ReviewOnly, Locked. Optional progress bar under the
+          text. <b>With a <code>Url</code>, the sticker becomes a link</b> (class <code>sticker--link</code>) so a click
+          opens the lesson. A <code>Locked</code> sticker is never a link, even if you pass a Url.</p>
+        <div class="lbl">Good for</div>
+        <p>Curriculum (the notebook board), Notebook saved items.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> <code>notebook-sheet</code> (the ruled page with the level tab) has no
+          partial: it is a CSS recipe, copy the markup above. Pass the lesson <code>Url</code> yourself; nothing builds
+          it for you.</div>
+      </div>
+    </section>
+    <section class="c" id="g3"><span class="step">Group 3</span>
+      <h2>🗂️ Lists and previews</h2>
+      <p>How to show many items, and how to open a file.</p>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">📋</span>
+          <h3>CardRow (replaces tables)</h3><span class="kind kind--partial">partial</span>
+        </div>
+        <p>One list item as a card: title link and subtitle on the left, topic chip + level badge + meta text in the
+          middle, status tag and action button on the right.</p>
+        <p class="why"><b>Why it exists:</b> The design replaces rigid HTML tables everywhere. Cards wrap nicely on
+          phones, and the same row works for problems, resources, saved items and search hits.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>CardRowVm(string Title, string Subtitle, string Url, string Topic, LevelKey Level, int Stage, string MetaText, Verdict? Verdict = null, string? StatusLabel = null, string? ActionText = null)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;div class=&quot;card-list&quot;&gt;
+  @foreach (var p in Model.Problems)
+  {
+    Verdict? solved = p.IsSolved ? Verdict.Accepted : null;
+    &lt;partial name=&quot;_CardRow&quot;
+             model=&#x27;new CardRowVm(p.Title, p.Slug, p.Url, p.Topic, p.Level, p.Stage, p.LimitsText, solved, &quot;Solved&quot;, &quot;Open&quot;)&#x27; /&gt;
+  }
+&lt;/div&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Leave <code>Verdict</code> null for no status tag; set it for a tag (<code>StatusLabel</code> replaces its
+          text). Leave <code>ActionText</code> null for no button.</p>
+        <div class="lbl">Good for</div>
+        <p>Judge problem list (already used), Resources, Notebook saved items, Search results, Admin moderation queue,
+          Notifications.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> It always shows a topic chip and a level badge. If your items have no
+          topic, pass a short word (like the item kind). If you need many columns, this is the wrong component. The
+          small monospace meta text uses <code>cphub-table__mono</code>, now defined in <code>components.css</code>.
+        </div>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">📂</span>
+          <h3>FileDrawer (slide-over preview)</h3><span class="kind kind--partial">partial + js</span>
+        </div>
+        <p>A panel that slides in from the right and previews a PDF, an image (with zoom) or an external link without
+          leaving the page.</p>
+        <p class="why"><b>Why it exists:</b> Resources are the “extras” beside the lesson. Reading them in a drawer
+          keeps the learner’s place in the lesson.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>(no ViewModel: it is filled from data attributes on the trigger)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;a href=&quot;#&quot; class=&quot;card-row__title&quot;
+   data-file-open
+   data-file-title=&quot;Prefix Sums Notes&quot;
+   data-file-kind=&quot;pdf&quot;
+   data-file-url=&quot;/files/prefix-sums.pdf&quot;
+   data-file-topic=&quot;Prefix sums&quot;
+   data-file-author=&quot;Mentor Amira&quot;&gt;Prefix Sums Notes&lt;/a&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p><code>data-file-kind</code> is <code>pdf</code>, <code>image</code> or <code>link</code>. The drawer has Save
+          to Notebook, Open External and Close buttons.</p>
+        <div class="lbl">JavaScript hooks</div>
+        <p><code>data-file-open</code> on the trigger plus <code>data-file-title / kind / url / topic / author</code>.
+          The drawer itself is already in <code>_Layout</code>.</p>
+        <div class="lbl">Good for</div>
+        <p>Resources, lesson margin, community resource posts.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> <code>ResourceCardVm</code> is marked “Reserved”: no partial renders it,
+          the trigger attributes do the work. The “Save to Notebook” button is only visual for now. The kids layout does
+          not include the drawer.</div>
+      </div>
+    </section>
+    <section class="d" id="g4"><span class="step">Group 4</span>
+      <h2>🛠️ Workbenches</h2>
+      <p>Big interactive panels.</p>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">⌨️</span>
+          <h3>IdeShell (the C++ editor)</h3><span class="kind kind--partial">partial + js</span>
+        </div>
+        <p>A split editor: live colour highlighting, line numbers and cursor position, a console with Custom Input,
+          Output and Verdicts tabs, and a Zen (full screen) mode.</p>
+        <p class="why"><b>Why it exists:</b> It is a real <code>&lt;textarea&gt;</code> with a colour layer behind it,
+          so there is no heavy editor library, and it works inside a normal HTML form. The two text areas are named
+          <code>sourceCode</code> and <code>customInput</code>.
+        </p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>IdeShellVm(string Language, string InitialCode, string CustomInput, string? RunActionUrl = null, string? SubmitActionUrl = null, bool DemoMode = false)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;form method=&quot;post&quot; asp-controller=&quot;Practice&quot; asp-action=&quot;Submit&quot; asp-route-slug=&quot;@Model.Slug&quot;&gt;
+  &lt;partial name=&quot;_IdeShell&quot;
+           model=&#x27;new IdeShellVm(&quot;C++17&quot;, Model.SourceCode, Model.CustomInput, Url.Action(&quot;Run&quot;, &quot;Practice&quot;, new { slug = Model.Slug }))&#x27; /&gt;
+&lt;/form&gt;
+@section Scripts { &lt;script src=&quot;~/theme/js/practice/practice.js&quot;&gt;&lt;/script&gt; }</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p><code>DemoMode: true</code> fakes the Run output and the Verdicts tab (the style guide uses it). Real mode
+          makes Submit a form submit button.</p>
+        <div class="lbl">JavaScript hooks</div>
+        <p><code>data-ide-shell</code>, <code>data-ide-run</code>, <code>data-ide-zen</code>,
+          <code>data-console-tab</code>, <code>data-ide-stdout</code>. Keyboard: Tab and Shift+Tab indent, Enter
+          auto-indents, Ctrl+Enter clicks Run, Esc leaves Zen.
+        </p>
+        <div class="lbl">Good for</div>
+        <p>Judge (practice page and lesson practice), Kids spell editor (with a different panel), Placement code
+          questions later.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> In real mode <code>theme.js</code> does not run anything: your module
+          supplies a small script for Run (see the Judge’s <code>practice.js</code>). <code>SubmitActionUrl</code> is
+          marked “Reserved”: Submit posts to the surrounding form. On this branch the Verdicts tab still shows three
+          fake rows; the Judge branch hides them outside demo mode, and that fix reaches <code>develop</code> when the
+          Judge merges.</div>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">📅</span>
+          <h3>CalendarWorkbench</h3><span class="kind kind--partial">partial + js</span>
+        </div>
+        <p>A paper calendar with spiral binding: the month grid on the left with blue (online) and red (onsite) dots,
+          and the day’s agenda on the right.</p>
+        <p class="why"><b>Why it exists:</b> It is the whole calendar screen (spec Board 5) as one piece. Clicking a day
+          or switching All / Online / Onsite re-filters the list instantly.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>CalendarWorkbenchVm(string MonthTitle, IReadOnlyList&lt;CalendarDayVm&gt; Days, IReadOnlyList&lt;CalendarEventCardVm&gt; Events, string SelectedDateIso)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_CalendarWorkbench&quot;
+         model=&#x27;new CalendarWorkbenchVm(&quot;December 2026&quot;, days, events, &quot;2026-12-12&quot;)&#x27; /&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Each day shows today, selected, online, onsite and “going” markers. Each event card shows time, source,
+          place, mode and registration/reminder state.</p>
+        <div class="lbl">JavaScript hooks</div>
+        <p><code>data-calendar-wb</code>, <code>data-cal-day</code> (the ISO date), <code>data-cal-event</code>,
+          <code>data-cal-tab</code> (<code>all</code>, <code>online</code>, <code>onsite</code>).
+        </p>
+        <div class="lbl">Good for</div>
+        <p>Calendar module only; the “Next contest” card on other pages is a separate widget.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> The tab filter works on events already on the page (client side). The
+          source filter (Websites vs Clubs) and “My calendar” tab are not in this partial yet.</div>
+      </div>
+    </section>
+    <section class="a" id="g5"><span class="step">Group 5</span>
+      <h2>💬 Community</h2>
+      <p>The feed pieces.</p>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">✍️</span>
+          <h3>CommunityComposer</h3><span class="kind kind--partial">partial + js</span>
+        </div>
+        <p>The “What are you stuck on?” bar with four post kinds: question, problem, resource, tip.</p>
+        <p class="why"><b>Why it exists:</b> It switches the placeholder text per kind, so one box covers every post
+          type (spec 6.3).</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>CommunityComposerVm(string AuthorInitials, string AuthorName, LevelKey AuthorLevel, int AuthorStage)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_CommunityComposer&quot; model=&#x27;new CommunityComposerVm(&quot;SA&quot;, &quot;Sarra&quot;, LevelKey.Intermediate, 2)&#x27; /&gt;</code></pre>
+        <div class="lbl">JavaScript hooks</div>
+        <p><code>data-community-composer</code>, <code>data-composer-kind</code>,
+          <code>data-composer-placeholder</code>.
+        </p>
+        <div class="lbl">Good for</div>
+        <p>Community feed.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> It is the visual shell: sending the post and opening the full editor
+          belong to the Community module.</div>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">💬</span>
+          <h3>PostCard</h3><span class="kind kind--partial">partial + js</span>
+        </div>
+        <p>A feed post: author line with level ring, text, optional code panel, a pinned mentor answer, a “Helpful”
+          button, a comments panel, save-to-notebook and “visible to kids” tags.</p>
+        <p class="why"><b>Why it exists:</b> This is the community screen’s core unit (spec Board 6). It reuses
+          LevelAvatar, TagChip and CodePanel, so it automatically follows the palette.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>CommunityPostVm(AuthorName, AuthorInitials, AuthorLevel, AuthorStage, Category, Age, Title, Body, Tags, Code?, PinnedAnswer?, Comments?, HelpfulCount, AnswersCount, LessonTitle?, LessonUrl?, KidsVisible, IsClub, CanAddToCalendar)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_PostCard&quot; model=&quot;post&quot; /&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Club posts (<code>IsClub</code>) show a Club chip instead of a level. <code>CanAddToCalendar</code> shows an
+          add-to-calendar button.</p>
+        <div class="lbl">JavaScript hooks</div>
+        <p><code>data-post-card</code>, <code>data-helpful-btn</code>, <code>data-comments-toggle</code>,
+          <code>data-comments-panel</code>, <code>data-toast-trigger</code>.
+        </p>
+        <div class="lbl">Good for</div>
+        <p>Community feed, search results for posts, mentor corner for kids (read only).</p>
+        <div class="watch">⚠️ <b>Watch out:</b> The Helpful count and the “Saved to my notebook” toast are client-side
+          demos with fixed text. The Community module must replace them with real requests.</div>
+      </div>
+    </section>
+    <section class="b" id="g6"><span class="step">Group 6</span>
+      <h2>🐾 Characters</h2>
+      <p>Personality.</p>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🐱</span>
+          <h3>Mascots</h3><span class="kind kind--partial">partial + js</span>
+        </div>
+        <p>Four animated SVG characters that follow the mouse with their eyes and cheer with a speech bubble when
+          clicked.</p>
+        <p class="why"><b>Why it exists:</b> They give the product a Tunisian personality. Because they are SVG inside
+          the theme, a redesign can redraw them without touching C#.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>(a string: &quot;sidi-bou-cat&quot;, &quot;tech-fennec&quot;, &quot;zitouna&quot; or &quot;felfel&quot;)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;partial name=&quot;_Mascot&quot; model=&#x27;&quot;tech-fennec&quot;&#x27; /&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Unknown names fall back to Sidi Bou Cat (also used by EmptyState).</p>
+        <div class="lbl">JavaScript hooks</div>
+        <p><code>data-mascot-interactive</code>; the style guide’s switcher uses <code>data-mascot-switcher</code>,
+          <code>data-mascot-pick</code>, <code>data-mascot-slot</code>.
+        </p>
+        <div class="lbl">Good for</div>
+        <p>Empty states, kids pages, success messages, error pages.</p>
+      </div>
+    </section>
+    <section class="c" id="g7"><span class="step">Group 7</span>
+      <h2>🧭 Navigation and plumbing</h2>
+      <p>Pieces that belong to layouts and slots.</p>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🧭</span>
+          <h3>NavBar, KidsNavBar, ProfileMenu</h3><span class="kind kind--viewcomponent">viewcomponent</span>
+        </div>
+        <p>The top bar. The adult version has links, a search box (press <b>/</b> to focus), streak, XP, bell and a
+          profile dropdown. The kids version has three links, stars, lives and an avatar.</p>
+        <p class="why"><b>Why it exists:</b> The links are not written in the view: they come from
+          <code>appsettings.json → Navigation:&lt;Role&gt;</code>, so changing the menu is a config edit, and a sidebar
+          redesign only changes this one view.
+        </p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>NavBarVm(Items, SearchQuery, Streak, Xp, Bell, Profile)  ·  KidsNavBarVm(Items, Stars, Lives, Initials)  ·  ProfileMenuVm(...)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>@await Component.InvokeAsync(&quot;NavBar&quot;)        @* inside _Layout only *@
+@await Component.InvokeAsync(&quot;KidsNavBar&quot;)    @* inside _KidsLayout only *@</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>The role (Member, Mentor, Admin, Kid) decides which list is read. The active link is chosen by comparing the
+          URL.</p>
+        <div class="lbl">JavaScript hooks</div>
+        <p><code>data-navbar-search</code> and the global “/” shortcut.</p>
+        <div class="lbl">Good for</div>
+        <p>Only the layouts use them. You never put the navbar in your own page.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> The name→URL table (<code>NavigationCatalog</code>) is a fixed
+          dictionary in UiKit, so a brand-new navigation target currently needs a UiKit change (3 approvals), not just a
+          module registration as the spec describes.</div>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🪟</span>
+          <h3>WidgetSlot</h3><span class="kind kind--viewcomponent">viewcomponent + taghelper</span>
+        </div>
+        <p>A named empty window on a page. Every module can put a block into it without editing the page.</p>
+        <p class="why"><b>Why it exists:</b> It is how pages mix modules (spec 3.4): the Calendar module adds “Next
+          contest” to the notebook page without the Curriculum view knowing.</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>(slot name: a string)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;widget-slot name=&quot;learn.side&quot; /&gt;</code></pre>
+        <div class="lbl">Variants and states</div>
+        <p>Providers are sorted by <code>Order</code>. A provider that fails is logged and skipped, so one broken widget
+          never breaks the page. Each widget is wrapped in <code>widget-slot__item</code> (1 rem space below, none after
+          the last).</p>
+        <div class="lbl">Good for</div>
+        <p>Pages like My notebook (<code>learn.side</code>), Lesson (<code>lesson.margin</code>), Profile, Community
+          (<code>community.side</code>), Admin (<code>admin.cards</code>).</p>
+      </div>
+    </section>
+    <section class="d" id="g8"><span class="step">Group 8</span>
+      <h2>✏️ CSS-only recipes</h2>
+      <p>Styled in <code>components.css</code> but with no partial yet. Copy the markup and, when you own the module,
+        wrap it in a component.</p>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🔥</span>
+          <h3>Heatmap</h3><span class="kind kind--css">css</span>
+        </div>
+        <p>Small squares with five green intensities (0 none to 4 strongest), mixed from the brand colour.</p>
+        <p class="why"><b>Why it exists:</b> Progress will draw 26 weeks of activity. The colours come from
+          <code>color-mix</code> on <code>--color-brand</code>, so changing the brand repaints the heatmap.
+        </p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>(CSS recipe: no partial yet)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;div class=&quot;heatmap-grid&quot; aria-label=&quot;Activity heatmap&quot;&gt;
+  @foreach (var level in intensities)   @* 0 to 4 *@
+  {
+    &lt;span class=&quot;heatmap-cell @(level &gt; 0 ? $&quot;heatmap-cell--{level}&quot; : &quot;&quot;)&quot;&gt;&lt;/span&gt;
+  }
+&lt;/div&gt;</code></pre>
+        <div class="lbl">Good for</div>
+        <p>Progress (profile page).</p>
+        <div class="watch">⚠️ <b>Watch out:</b> Whoever builds Progress should wrap it into a <code>Heatmap</code> view
+          component fed by <code>HeatmapVm</code> (spec 4.6).</div>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🗺️</span>
+          <h3>Quest track and nodes</h3><span class="kind kind--css">css</span>
+        </div>
+        <p>A row of circles joined by a line: done (green tick), current (highlighted), locked (grey).</p>
+        <p class="why"><b>Why it exists:</b> It is the small version of the Kids map’s quest path (spec Board 7).</p>
+        <div class="lbl">Data it needs (ViewModel)</div>
+        <pre><code>(CSS recipe: no partial yet)</code></pre>
+        <div class="lbl">How to use it</div>
+        <pre><code>&lt;div class=&quot;quest-track&quot;&gt;
+  &lt;div class=&quot;quest-node quest-node--done&quot;&gt;
+    &lt;span class=&quot;quest-node__circle&quot;&gt;&amp;#10003;&lt;/span&gt;&lt;span class=&quot;quest-node__label&quot;&gt;Gate&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;quest-node quest-node--current&quot;&gt;
+    &lt;span class=&quot;quest-node__circle&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;quest-node__label&quot;&gt;Lanterns&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;quest-node&quot;&gt; ...locked... &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="lbl">Good for</div>
+        <p>Kids adventure map and chapter cards.</p>
+        <div class="watch">⚠️ <b>Watch out:</b> The real map is an SVG scene with keyboard walking. This recipe is only
+          the simple list version.</div>
+      </div>
+    </section>
+
+    <section class="b" id="js">
+      <span class="step">7</span>
+      <h2>⚡ The JavaScript hooks</h2>
+      <p><code>theme.js</code> never looks for styling classes. It looks for <code>data-*</code> attributes (spec rule:
+        “JavaScript hooks use data-*”), so a redesign can rename any CSS class without breaking behaviour. Rule for you:
+        <b>if you copy markup, keep its <code>data-*</code> attributes</b>.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <tr>
+            <th>Attribute(s)</th>
+            <th>Component</th>
+            <th>What it does</th>
+          </tr>
+          <tr>
+            <td><code>data-code-highlight</code></td>
+            <td>CodePanel</td>
+            <td>Colours the C++ inside this element once, on page load.</td>
+          </tr>
+          <tr>
+            <td><code>data-ide-shell + data-ide-*</code></td>
+            <td>IdeShell</td>
+            <td>Turns the editor on: highlight layer, line numbers, cursor, Tab, auto-indent, Zen, console tabs.
+              Ctrl+Enter clicks the Run button.</td>
+          </tr>
+          <tr>
+            <td><code>data-file-open + data-file-*</code></td>
+            <td>FileDrawer</td>
+            <td>Click opens the slide-over with the title, kind, url, topic and author you give.</td>
+          </tr>
+          <tr>
+            <td><code>data-sticky-note, -input, -status</code></td>
+            <td>StickyNotePad</td>
+            <td>Shows “Saving...” then “Saved” while you type.</td>
+          </tr>
+          <tr>
+            <td><code>data-calendar-wb, data-cal-day, data-cal-event, data-cal-tab</code></td>
+            <td>CalendarWorkbench</td>
+            <td>Select a day, filter All / Online / Onsite.</td>
+          </tr>
+          <tr>
+            <td><code>data-check-question, data-check-option</code></td>
+            <td>CheckQuestion</td>
+            <td>Marks the clicked option.</td>
+          </tr>
+          <tr>
+            <td><code>data-mascot-interactive, data-mascot-switcher</code></td>
+            <td>Mascots</td>
+            <td>Eye tracking, cheer on click, character picker.</td>
+          </tr>
+          <tr>
+            <td><code>data-community-composer, data-composer-kind</code></td>
+            <td>CommunityComposer</td>
+            <td>Changes the placeholder by post kind.</td>
+          </tr>
+          <tr>
+            <td><code>data-post-card, data-helpful-btn, data-comments-toggle</code></td>
+            <td>PostCard</td>
+            <td>Helpful +1, show and hide comments.</td>
+          </tr>
+          <tr>
+            <td><code>data-toast-trigger + data-toast-title / -msg</code></td>
+            <td>any button</td>
+            <td>Click shows a small toast in the corner. The toast host is in <code>_Layout</code>.</td>
+          </tr>
+          <tr>
+            <td><code>data-navbar-search</code></td>
+            <td>NavBar</td>
+            <td>Pressing “/” anywhere focuses the search box.</td>
+          </tr>
+        </table>
+      </div>
+      <p>There is no public JavaScript function for toasts yet: from markup, use <code>data-toast-trigger</code> with a
+        title and a message.</p>
+    </section>
+
+    <section class="c" id="who">
+      <span class="step">8</span>
+      <h2>👥 Which module uses which piece</h2>
+      <div class="tablewrap">
+        <table>
+          <tr>
+            <th>Track</th>
+            <th>Module</th>
+            <th>Reuse these</th>
+            <th>Notes</th>
+          </tr>
+          <tr>
+            <td><span class="tr tr--a">A</span></td>
+            <td><b>Identity</b></td>
+            <td>LevelAvatar, ProfileMenu (already in the navbar), StatTile, card-surface forms, Heatmap recipe via slot
+            </td>
+            <td>Login and settings pages are plain Bootstrap forms inside <code>card-surface</code></td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--a">A</span></td>
+            <td><b>Placement</b></td>
+            <td>CodePanel for code in questions, ProgressBar (question n of 20), TagChip, buttons</td>
+            <td>The topic picker has no component: compose chips with <code>card-surface</code> + Bootstrap
+              <code>form-check</code>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--a">A</span></td>
+            <td><b>Curriculum</b></td>
+            <td>notebook-sheet + TopicSticker, LevelBadge, ProgressBar, CodePanel, NoteCallout, CheckQuestion,
+              JudgePanel, WidgetSlot</td>
+            <td>The notebook board is the show-case piece</td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--a">A</span></td>
+            <td><b>Notebook</b></td>
+            <td>StickyNotePad (lesson margin), CardRow (saved list), EmptyState</td>
+            <td>Widget for <code>lesson.margin</code></td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--a">A</span></td>
+            <td><b>Resources</b></td>
+            <td>CardRow + FileDrawer, TagChip (also for the status)</td>
+            <td>Pending, Approved and Rejected map to chip tones</td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--b">B</span></td>
+            <td><b>Judge</b></td>
+            <td>IdeShell, CardRow, VerdictTag, CodePanel, NoteCallout, TagChip, segmented-tabs, EmptyState</td>
+            <td>Already built this way</td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--b">B</span></td>
+            <td><b>Kids adventure</b></td>
+            <td>_KidsLayout, KidsNavBar, quest-track, Mascots, CodePanel (dark spell), kids.css, EmptyState</td>
+            <td>kids.css is only 31 lines: expect to grow it. Never show red error screens</td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--b">B</span></td>
+            <td><b>Search</b></td>
+            <td>CardRow grouped by kind, EmptyState, TagChip for the kind</td>
+            <td>The navbar already has the search box</td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--b">B</span></td>
+            <td><b>Admin</b></td>
+            <td>StatTile counters, CardRow for queue items, WidgetSlot <code>admin.cards</code></td>
+            <td>Moderation cards come from other modules’ widgets</td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--c">C</span></td>
+            <td><b>Community</b></td>
+            <td>CommunityComposer, PostCard, TagChip, LevelAvatar, WidgetSlot <code>community.side</code></td>
+            <td>Replace the demo toasts with real actions</td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--c">C</span></td>
+            <td><b>Calendar</b></td>
+            <td>CalendarWorkbench, TagChip online/onsite, segmented-tabs</td>
+            <td>Source filter and My calendar tab still need markup</td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--c">C</span></td>
+            <td><b>Progress</b></td>
+            <td>StatTile, Heatmap recipe, StreakChip, XpChip, TagChip for badges</td>
+            <td>Wrap the heatmap into a component</td>
+          </tr>
+          <tr>
+            <td><span class="tr tr--c">C</span></td>
+            <td><b>Notifications</b></td>
+            <td>NotificationBell, CardRow, EmptyState, toast</td>
+            <td>Toasts are triggered by <code>data-toast-trigger</code></td>
+          </tr>
+        </table>
+      </div>
+      <p><span class="tr tr--a">A</span> Learning journey &nbsp; <span class="tr tr--b">B</span> Code and play &nbsp;
+        <span class="tr tr--c">C</span> Community and events
+      </p>
+    </section>
+
+    <section class="d" id="recipes">
+      <span class="step">9</span>
+      <h2>🍳 Recipes</h2>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">📃</span>
+          <h3>A list page (like /practice)</h3>
+        </div>
+        <p><i>You have a list of things and want rows.</i></p>
+        <pre><code>@if (Model.Items.Count == 0)
+{
+  &lt;partial name=&quot;_EmptyState&quot; model=&#x27;new EmptyStateVm(&quot;Nothing yet&quot;, &quot;Items will appear here.&quot;)&#x27; /&gt;
+}
+else
+{
+  &lt;div class=&quot;card-list&quot;&gt;
+    @foreach (var i in Model.Items)
+    {
+      &lt;partial name=&quot;_CardRow&quot; model=&#x27;new CardRowVm(i.Title, i.Slug, i.Url, i.Topic, i.Level, i.Stage, i.Meta)&#x27; /&gt;
+    }
+  &lt;/div&gt;
+}</code></pre>
+        <p class="why">Compute everything (level, meta text) in the ViewModel. The view only loops.</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🪟</span>
+          <h3>Add a block to someone else’s page</h3>
+        </div>
+        <p><i>Your module should show a card on another page.</i></p>
+        <pre><code>// in YOUR module (no change to their view)
+public sealed class NextContestWidget(ICalendarQueries calendar) : IWidgetProvider
+{
+    public string Slot =&gt; &quot;learn.side&quot;;
+    public string ViewComponent =&gt; &quot;NextContestCard&quot;;
+    public int Order =&gt; 30;
+    public object? Model(WidgetContext ctx) =&gt; calendar.NextForUser(ctx.UserId);
+}
+// plus one ViewComponent class and one view:
+// Themes/Default/Views/Shared/Components/NextContestCard/Default.cshtml</code></pre>
+        <p class="why">The page already contains <code>&lt;widget-slot name="learn.side" /&gt;</code>. You never edit
+          it.</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🧩</span>
+          <h3>Create a brand-new component</h3>
+        </div>
+        <p><i>Nothing in the catalogue fits.</i></p>
+        <pre><code>1. ViewModel: add a small immutable record (XxxVm) to the module (or UiKit if shared).
+2. View: Themes/Default/Views/Shared/_Xxx.cshtml  (a partial)
+         or Shared/Components/Xxx/Default.cshtml (a view component + class XxxViewComponent).
+3. Style: add .xxx and .xxx--modifier to components.css using ONLY var(--tokens).
+4. Show it in /dev/styleguide in every state.
+5. Document the ViewModel in the module README (an architecture test checks this).</code></pre>
+        <p class="why">Shared components and tokens need all three approvals. Module-only components do not.</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🏅</span>
+          <h3>Add or rename a level</h3>
+        </div>
+        <p><i>The product gets a new level, or a level changes name.</i></p>
+        <pre><code>1. Contracts: add the value to the LevelKey enum (3 approvals, additive).
+2. UiKit: add one line to LevelStyle.Modifier(...)  -&gt; &quot;level--master&quot;.
+3. tokens.css: add --level-master.
+4. components.css: add  .level--master { --level: var(--level-master); }</code></pre>
+        <p class="why">Before the <code>LevelStyle</code> helper this meant editing five views. Now it is one C# line
+          plus two CSS lines.</p>
+      </div>
+      <div class="comp">
+        <div class="comp__head"><span class="ico">🎨</span>
+          <h3>Change the brand colour (or the whole look)</h3>
+        </div>
+        <p><i>You want a different green, or a new theme.</i></p>
+        <pre><code>/* tokens.css: the ONLY file with colours */
+--color-brand: #1E9E5A;        /* change this */
+--color-brand-rgb: 30, 158, 90; /* the same colour as 3 numbers: change it too */
+--color-brand-strong: #167A44; /* and its darker and softer friends */
+--color-brand-soft: #E3F4EA;
+/* --bs-primary-rgb already points to --color-brand-rgb: nothing else to edit */
+
+/* new theme: copy Themes/Default to Themes/Alternative
+   and set &quot;Ui&quot;: { &quot;Theme&quot;: &quot;Alternative&quot; } in appsettings.json */</code></pre>
+        <p class="why">No C# changes. That is the point of the design. Only <code>tokens.css</code> is edited.</p>
+      </div>
+    </section>
+
+    <section class="a" id="decide">
+      <span class="step">10</span>
+      <h2>🧭 Reuse, compose or create?</h2>
+      <ol class="journey">
+        <li><b>Look in <code>/dev/styleguide</code> first</b> (run in Development). If your piece is there, reuse it as
+          is.</li>
+        <li><b>Almost fits?</b> Compose. Put it inside <code>card-surface</code>, wrap pieces in Bootstrap’s grid
+          (<code>row</code>, <code>col-*</code>, <code>d-flex gap-2</code>) and combine components. Bootstrap utilities
+          for spacing and layout are allowed; only <i>colours</i> of your own are not.</li>
+        <li><b>Needs a small tweak?</b> Prefer a new modifier class (<code>sticker--special</code>) over changing the
+          shared one.</li>
+        <li><b>Truly new?</b> Create it in your module’s ViewModel and the theme, and add it to the style guide (recipe
+          above).</li>
+        <li><b>Only change a shared component, <code>tokens.css</code> or a layout when it is really needed.</b> Those
+          need all three approvals because they affect every screen. When you do, make the change additive and show a
+          before and after screenshot.</li>
+      </ol>
+    </section>
+
+  </main>
+</body>
+
+</html>
