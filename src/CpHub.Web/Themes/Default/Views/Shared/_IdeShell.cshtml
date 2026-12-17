@@ -37,7 +37,10 @@
       <div class="ide-console__tab-group" role="tablist">
         <button type="button" class="ide-console__tab ide-console__tab--active" data-console-tab="input">Custom Input</button>
         <button type="button" class="ide-console__tab" data-console-tab="output">Output</button>
-        <button type="button" class="ide-console__tab" data-console-tab="verdicts">Verdicts</button>
+        @if (Model.DemoMode)
+        {
+          <button type="button" class="ide-console__tab" data-console-tab="verdicts">Verdicts</button>
+        }
       </div>
       <span class="ide-console__cursor" data-ide-cursor>Ln 1, Col 1</span>
     </div>
@@ -50,24 +53,27 @@
       <pre class="ide-console__output" data-ide-stdout>Click Run (or Ctrl+Enter) to preview output.</pre>
     </div>
 
-    <div class="ide-console__pane d-none" data-console-pane="verdicts">
-      <div class="d-flex flex-column gap-2">
-        <div class="verdict-row">
-          <span>Test 1</span>
-          <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.Accepted)" />
-          <span class="cphub-table__mono">12 ms</span>
-        </div>
-        <div class="verdict-row">
-          <span>Test 2</span>
-          <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.WrongAnswer)" />
-          <span class="cphub-table__mono">11 ms</span>
-        </div>
-        <div class="verdict-row">
-          <span>Test 3 (hidden)</span>
-          <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.Pending)" />
-          <span class="cphub-table__mono">—</span>
+    @if (Model.DemoMode)
+    {
+      <div class="ide-console__pane d-none" data-console-pane="verdicts">
+        <div class="d-flex flex-column gap-2">
+          <div class="verdict-row">
+            <span>Test 1</span>
+            <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.Accepted)" />
+            <span class="cphub-table__mono">12 ms</span>
+          </div>
+          <div class="verdict-row">
+            <span>Test 2</span>
+            <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.WrongAnswer)" />
+            <span class="cphub-table__mono">11 ms</span>
+          </div>
+          <div class="verdict-row">
+            <span>Test 3 (hidden)</span>
+            <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.Pending)" />
+            <span class="cphub-table__mono">—</span>
+          </div>
         </div>
       </div>
-    </div>
+    }
   </div>
 </div>

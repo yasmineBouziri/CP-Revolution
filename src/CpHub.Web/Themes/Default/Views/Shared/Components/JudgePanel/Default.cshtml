@@ -1,0 +1,12 @@
+@model CpHub.Modules.Judge.Web.ViewModels.JudgePanelVm
+
+<div class="card-surface">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h3 class="h6 mb-0">@Model.ProblemTitle</h3>
+    <partial name="_TagChip" model="new TagChipVm(Model.LimitsText)" />
+  </div>
+  <form method="post" asp-controller="Practice" asp-action="Submit" asp-route-slug="@Model.ProblemSlug">
+    <partial name="_IdeShell" model='new IdeShellVm("C++17", Model.StarterCode, "", Url.Action("Run", "Practice", new { slug = Model.ProblemSlug }))' />
+  </form>
+</div>
+<script src="~/theme/js/practice/practice.js"></script>
