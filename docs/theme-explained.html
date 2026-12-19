@@ -460,8 +460,8 @@
             view-component views, plus <code>_Layout</code>, <code>_KidsLayout</code> and the style guide.</small></div>
         <div class="tile"><span
             class="ico">🎨</span><b><code>Themes/Default/css/</code></b><small><code>tokens.css</code> (colours, sizes,
-            fonts), <code>base.css</code> (body, buttons, card-surface), <code>components.css</code> (about 1,500 lines
-            for every component), <code>kids.css</code>.</small></div>
+            fonts), <code>base.css</code> (body, buttons, card-surface), <code>components.css</code> (about 1,900 lines
+            for every component and responsive breakpoints), <code>kids.css</code>.</small></div>
         <div class="tile"><span class="ico">⚡</span><b><code>Themes/Default/js/theme.js</code></b><small>One script that
             brings pieces to life using <code>data-*</code> attributes: editor, drawer, calendar, mascots,
             toasts.</small></div>
@@ -488,8 +488,9 @@
           <code>_KidsLayout</code>, everyone else gets <code>_Layout</code>.
         </li>
         <li><b>The frame.</b> The layout loads CSS in this order: Bootstrap, <code>tokens.css</code>,
-          <code>base.css</code>, <code>components.css</code> (and <code>kids.css</code> for kids). Later files may use
-          earlier ones, never the reverse. It then draws the NavBar component.
+          <code>base.css</code>, <code>components.css</code> (and <code>kids.css</code> for kids), using a version
+          query string on <code>base.css</code>, <code>components.css</code> and <code>theme.js</code> so browsers drop
+          stale cached copies. Later files may use earlier ones, never the reverse. It then draws the NavBar component.
         </li>
         <li><b>The page.</b> <code>@RenderBody()</code> shows your view. It draws partials and components with your
           data, and slots with <code>&lt;widget-slot name="..." /&gt;</code>.</li>
@@ -692,9 +693,13 @@
       </p>
       <p><b>Soft tints</b> (backgrounds of chips, heatmap steps) are computed with <code>color-mix(...)</code> from the
         same tokens, so they follow the palette automatically.</p>
-      <p><b>Shapes:</b> cards use a 12 px radius, controls 8 px. <b>Accessibility rules</b> in the spec: contrast of at
-        least 4.5, a visible focus ring (already in <code>base.css</code>), and state never shown by colour alone, which
-        is why stickers and tags always carry text.</p>
+      <p><b>Shapes and layout safety:</b> cards use a 12 px radius, controls 8 px. <code>body</code> uses
+        <code>overflow-x: clip</code> and flex/grid containers use <code>min-width: 0</code> so sticky navigation stays
+        intact and long code or links never cause horizontal page scroll. Media queries at <code>991.98px</code> and
+        <code>575.98px</code> adapt spacing, navigation, calendars, drawers, toasts and the editor for tablets and
+        phones. <b>Accessibility rules</b> in the spec: contrast of at least 4.5, a visible focus ring (already in
+        <code>base.css</code>), and state never shown by colour alone, which is why stickers and tags always carry text.
+      </p>
     </section>
 
     <section class="a" id="how">
@@ -1034,7 +1039,8 @@
 &lt;/div&gt;</code></pre>
         <div class="lbl">Variants and states</div>
         <p>Leave <code>Verdict</code> null for no status tag; set it for a tag (<code>StatusLabel</code> replaces its
-          text). Leave <code>ActionText</code> null for no button.</p>
+          text). Leave <code>ActionText</code> null for no button. On phones (<code>&lt;= 575.98px</code>), the main
+          title block takes full width so meta chips and actions wrap cleanly underneath.</p>
         <div class="lbl">Good for</div>
         <p>Judge problem list (already used), Resources, Notebook saved items, Search results, Admin moderation queue,
           Notifications.</p>
@@ -1063,7 +1069,8 @@
    data-file-author=&quot;Mentor Amira&quot;&gt;Prefix Sums Notes&lt;/a&gt;</code></pre>
         <div class="lbl">Variants and states</div>
         <p><code>data-file-kind</code> is <code>pdf</code>, <code>image</code> or <code>link</code>. The drawer has Save
-          to Notebook, Open External and Close buttons.</p>
+          to Notebook, Open External and Close buttons. Long external URLs wrap inside the card, and on phones the drawer
+          expands to full viewport width with a viewport-capped PDF frame.</p>
         <div class="lbl">JavaScript hooks</div>
         <p><code>data-file-open</code> on the trigger plus <code>data-file-title / kind / url / topic / author</code>.
           The drawer itself is already in <code>_Layout</code>.</p>
@@ -1097,7 +1104,8 @@
 @section Scripts { &lt;script src=&quot;~/theme/js/practice/practice.js&quot;&gt;&lt;/script&gt; }</code></pre>
         <div class="lbl">Variants and states</div>
         <p><code>DemoMode: true</code> fakes the Run output and the Verdicts tab (the style guide uses it). Real mode
-          makes Submit a form submit button.</p>
+          makes Submit a form submit button. The toolbar, console tabs and verdict rows wrap on narrow screens, output
+          scrolls horizontally, and phones use a narrower gutter, shorter editor body and tighter Zen inset.</p>
         <div class="lbl">JavaScript hooks</div>
         <p><code>data-ide-shell</code>, <code>data-ide-run</code>, <code>data-ide-zen</code>,
           <code>data-console-tab</code>, <code>data-ide-stdout</code>. Keyboard: Tab and Shift+Tab indent, Enter
@@ -1127,7 +1135,9 @@
          model=&#x27;new CalendarWorkbenchVm(&quot;December 2026&quot;, days, events, &quot;2026-12-12&quot;)&#x27; /&gt;</code></pre>
         <div class="lbl">Variants and states</div>
         <p>Each day shows today, selected, online, onsite and “going” markers. Each event card shows time, source,
-          place, mode and registration/reminder state.</p>
+          place, mode and registration/reminder state. The 7-column grid uses <code>minmax(0, 1fr)</code> tracks and
+          stacks above the agenda below <code>992px</code>, with compact cells, wrapping tabs and full text labels on
+          phones.</p>
         <div class="lbl">JavaScript hooks</div>
         <p><code>data-calendar-wb</code>, <code>data-cal-day</code> (the ISO date), <code>data-cal-event</code>,
           <code>data-cal-tab</code> (<code>all</code>, <code>online</code>, <code>onsite</code>).
@@ -1218,8 +1228,13 @@
         <div class="comp__head"><span class="ico">🧭</span>
           <h3>NavBar, KidsNavBar, ProfileMenu</h3><span class="kind kind--viewcomponent">viewcomponent</span>
         </div>
-        <p>The top bar. The adult version has links, a search box (press <b>/</b> to focus), streak, XP, bell and a
-          profile dropdown. The kids version has three links, stars, lives and an avatar.</p>
+        <p>The top bar. On desktop (<code>&gt;= 992px</code>), the adult version shows links inline alongside a search
+          pill (press <b>/</b> to focus), streak, XP, bell and a profile dropdown. On tablets and phones
+          (<code>&lt; 992px</code>), the brand, a magnifying-glass search toggle, bell, profile menu (avatar only below
+          <code>576px</code>) and menu toggle stay visible in the top row; clicking the magnifying glass expands the
+          full-width search bar below via Bootstrap Collapse, and the menu toggle opens the navigation links stacked
+          vertically one under the other (streak and XP chips hide below <code>768px</code>). The kids version has three
+          links, stars, lives and an avatar.</p>
         <p class="why"><b>Why it exists:</b> The links are not written in the view: they come from
           <code>appsettings.json → Navigation:&lt;Role&gt;</code>, so changing the menu is a config edit, and a sidebar
           redesign only changes this one view.
@@ -1231,9 +1246,12 @@
 @await Component.InvokeAsync(&quot;KidsNavBar&quot;)    @* inside _KidsLayout only *@</code></pre>
         <div class="lbl">Variants and states</div>
         <p>The role (Member, Mentor, Admin, Kid) decides which list is read. The active link is chosen by comparing the
-          URL.</p>
+          URL. Inside the search bar, the magnifying-glass button submits the form, and pressing <b>Escape</b> closes the
+          collapsed search bar on smaller screens.</p>
         <div class="lbl">JavaScript hooks</div>
-        <p><code>data-navbar-search</code> and the global “/” shortcut.</p>
+        <p><code>data-navbar-search</code>, <code>data-navbar-search-form</code>,
+          <code>data-navbar-search-collapse</code>, <code>data-navbar-search-toggle</code>, plus Bootstrap’s
+          <code>data-bs-toggle=&quot;collapse&quot;</code> and the global “/” and “Escape” shortcuts.</p>
         <div class="lbl">Good for</div>
         <p>Only the layouts use them. You never put the navbar in your own page.</p>
         <div class="watch">⚠️ <b>Watch out:</b> The name→URL table (<code>NavigationCatalog</code>) is a fixed
@@ -1377,9 +1395,10 @@
             <td>Click shows a small toast in the corner. The toast host is in <code>_Layout</code>.</td>
           </tr>
           <tr>
-            <td><code>data-navbar-search</code></td>
+            <td><code>data-navbar-search, -form, -collapse, -toggle</code></td>
             <td>NavBar</td>
-            <td>Pressing “/” anywhere focuses the search box.</td>
+            <td>Expanding the search collapse focuses the input (via <code>requestAnimationFrame</code> for cross-browser
+              reliability), “Escape” closes it, and pressing “/” anywhere opens and focuses search.</td>
           </tr>
         </table>
       </div>
