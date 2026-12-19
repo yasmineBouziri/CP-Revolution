@@ -19,6 +19,7 @@ body {
     background-size: 22px 22px;
     color: var(--ink);
     margin: 0;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -45,6 +46,7 @@ textarea:focus-visible {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 1.25rem 1.35rem;
+    min-width: 0;
     box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent),
                 0 8px 24px color-mix(in srgb, var(--ink) 3%, transparent);
     transition: box-shadow .18s ease, border-color .18s ease;
@@ -118,4 +120,16 @@ textarea:focus-visible {
     background: var(--surface-page);
     color: var(--ink);
     transform: translateY(-1px);
+}
+
+@media (max-width: 575.98px) {
+    .card-surface {
+        padding: 1rem;
+    }
+
+    .btn--brand,
+    .btn--info,
+    .btn--outline {
+        padding: .45rem .9rem;
+    }
 }

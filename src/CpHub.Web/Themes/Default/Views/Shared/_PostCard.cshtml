@@ -1,13 +1,7 @@
 @using CpHub.UiKit.ViewModels
 @model CommunityPostVm
 @{
-    var levelClass = Model.AuthorLevel switch
-    {
-        CpHub.Contracts.LevelKey.Intermediate => "level--intermediate",
-        CpHub.Contracts.LevelKey.Advanced => "level--advanced",
-        CpHub.Contracts.LevelKey.Expert => "level--expert",
-        _ => "level--beginner"
-    };
+    var levelClass = LevelStyle.Modifier(Model.AuthorLevel);
     var comments = Model.Comments ?? [];
 }
 
@@ -51,13 +45,7 @@
   @if (Model.PinnedAnswer is not null)
   {
     var ans = Model.PinnedAnswer;
-    var ansLevelClass = ans.AuthorLevel switch
-    {
-        CpHub.Contracts.LevelKey.Intermediate => "level--intermediate",
-        CpHub.Contracts.LevelKey.Advanced => "level--advanced",
-        CpHub.Contracts.LevelKey.Expert => "level--expert",
-        _ => "level--beginner"
-    };
+    var ansLevelClass = LevelStyle.Modifier(ans.AuthorLevel);
     <div class="pinned-answer mb-3">
       <div class="pinned-answer__head">
         <span>Accepted answer &middot; @(ans.IsMentor ? "Mentor " : "")@ans.AuthorName</span>

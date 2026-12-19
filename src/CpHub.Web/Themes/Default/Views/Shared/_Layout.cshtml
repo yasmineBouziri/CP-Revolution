@@ -6,8 +6,8 @@
   <title>@ViewData["Title"] - CP Hub</title>
   <link rel="stylesheet" href="~/theme/vendor/bootstrap/bootstrap.min.css" />
   <link rel="stylesheet" href="~/theme/css/tokens.css" />
-  <link rel="stylesheet" href="~/theme/css/base.css" />
-  <link rel="stylesheet" href="~/theme/css/components.css" />
+  <link rel="stylesheet" href="~/theme/css/base.css?v=2" />
+  <link rel="stylesheet" href="~/theme/css/components.css?v=2" />
 </head>
 <body>
   @await Component.InvokeAsync("NavBar")
@@ -15,7 +15,7 @@
   <partial name="_FileDrawer" />
   <div class="cphub-toast-host" data-toast-host aria-live="polite"></div>
   <script src="~/theme/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script src="~/theme/js/theme.js"></script>
+  <script src="~/theme/js/theme.js?v=2"></script>
   @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

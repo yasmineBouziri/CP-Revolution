@@ -215,9 +215,9 @@ int main() {
     <partial name="_IdeShell" model='new IdeShellVm("C++17", sampleCode, "5\n1 2 3 4 5", DemoMode: true)' />
   </div>
 
-  <div class="col-lg-5">
+  <div class="col-lg-5 d-flex flex-column">
     <h2 class="h5 mb-2">3. File Opener (Slide-Over Preview Drawer)</h2>
-    <div class="card-surface h-100 d-flex flex-column justify-content-between">
+    <div class="card-surface flex-grow-1 d-flex flex-column justify-content-between">
       <div>
         <p class="small text-muted mb-3">
           Click any resource card below to open the slide-over preview drawer (with Image Zoom, PDF frame, External Link, and Save to Notebook).
@@ -327,6 +327,9 @@ int main() {
         </div>
         <div class="col-sm-6">
           <partial name="_TopicSticker" model='new TopicStickerVm("Greedy", StickerUiState.Locked, "Locked until checkpoint")' />
+        </div>
+        <div class="col-sm-6">
+          <partial name="_TopicSticker" model='new TopicStickerVm("Graphs", StickerUiState.InProgress, "Linked lesson · 3 of 5", 60, "#")' />
         </div>
       </div>
     </div>

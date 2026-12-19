@@ -513,15 +513,45 @@
     });
   });
 
-  // --- Global '/' shortcut for Navbar Search ---
+  // --- Navbar Expandable Search & Global '/' shortcut ---
+  const searchCollapse = document.querySelector("[data-navbar-search-collapse]");
+  const searchToggle = document.querySelector("[data-navbar-search-toggle]");
   const searchInput = document.querySelector("[data-navbar-search]");
-  if (searchInput) {
+
+  const focusSearchInput = () => {
+    if (!searchInput) return;
+    requestAnimationFrame(() => searchInput.focus());
+  };
+
+  if (searchCollapse && searchInput) {
+    searchCollapse.addEventListener("shown.bs.collapse", focusSearchInput);
+
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-      const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      e.preventDefault();
-      searchInput.focus();
+      if (e.key === "Escape" && searchCollapse.classList.contains("show")) {
+        window.bootstrap?.Collapse?.getOrCreateInstance(searchCollapse).hide();
+        searchToggle?.focus();
+      }
     });
+  }
+
+  if (searchInput) {
+    window.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+        const active = document.activeElement;
+        const tag = active?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || active?.isContentEditable) return;
+        e.preventDefault();
+
+        const toggleVisible = searchToggle && getComputedStyle(searchToggle).display !== "none";
+        if (toggleVisible && searchCollapse && !searchCollapse.classList.contains("show")) {
+          window.bootstrap?.Collapse?.getOrCreateInstance(searchCollapse).show();
+          return;
+        }
+        focusSearchInput();
+      },
+      { capture: true }
+    );
   }
 })();

@@ -9,8 +9,22 @@
         StickerUiState.ReviewOnly => "sticker--review",
         _ => "sticker--locked"
     };
+    var isLink = !string.IsNullOrWhiteSpace(Model.Url) && Model.State != StickerUiState.Locked;
 }
 
+@if (isLink)
+{
+<a href="@Model.Url" class="sticker @stateClass sticker--link">
+  <div class="sticker__title">@Model.Title</div>
+  <div class="sticker__sub">@Model.Subtitle</div>
+  @if (Model.ProgressPercent is int pct)
+  {
+    <partial name="_ProgressBar" model="new ProgressBarVm(pct)" />
+  }
+</a>
+}
+else
+{
 <div class="sticker @stateClass">
   <div class="sticker__title">@Model.Title</div>
   <div class="sticker__sub">@Model.Subtitle</div>
@@ -19,3 +33,4 @@
     <partial name="_ProgressBar" model="new ProgressBarVm(pct)" />
   }
 </div>
+}
