@@ -1,6 +1,7 @@
 :root {
     /* roles */
     --color-brand: #1E9E5A;
+    --color-brand-rgb: 30, 158, 90; /* keep in sync with --color-brand */
     --color-brand-strong: #167A44;
     --color-brand-soft: #E3F4EA;
     --color-success: var(--color-brand);
@@ -40,7 +41,7 @@
 /* Bootstrap 5.3 mapped to the tokens */
 :root {
     --bs-primary: var(--color-brand);
-    --bs-primary-rgb: 30, 158, 90;
+    --bs-primary-rgb: var(--color-brand-rgb);
     --bs-success: var(--color-success);
     --bs-info: var(--color-info);
     --bs-danger: var(--color-danger);

@@ -4,28 +4,14 @@ namespace CpHub.UiKit.ViewModels;
 
 public sealed record LevelBadgeVm(LevelKey Level, int Stage, string? Text = null)
 {
-    public string LevelModifier => Level switch
-    {
-        LevelKey.Beginner => "level--beginner",
-        LevelKey.Intermediate => "level--intermediate",
-        LevelKey.Advanced => "level--advanced",
-        LevelKey.Expert => "level--expert",
-        _ => "level--beginner"
-    };
+    public string LevelModifier => LevelStyle.Modifier(Level);
 
     public string DisplayText => Text ?? $"{Level} {Stage}";
 }
 
 public sealed record LevelAvatarVm(string Initials, LevelKey? Level, int Stage = 1, string Size = "md")
 {
-    public string LevelModifier => Level switch
-    {
-        LevelKey.Beginner => "level--beginner",
-        LevelKey.Intermediate => "level--intermediate",
-        LevelKey.Advanced => "level--advanced",
-        LevelKey.Expert => "level--expert",
-        _ => "level--beginner"
-    };
+    public string LevelModifier => LevelStyle.Modifier(Level);
 }
 
 public sealed record StreakChipVm(int Days);
@@ -41,6 +27,9 @@ public sealed record CheckQuestionVm(string Prompt, IReadOnlyList<string> Option
 public sealed record ProgressBarVm(int Percent, string? Label = null);
 public sealed record StatTileVm(string Label, string Value, string Tone = "default");
 public sealed record TagChipVm(string Text, string Tone = "default");
+/// <summary>
+/// Reserved: no partial uses this yet.
+/// </summary>
 public sealed record ButtonVm(string Text, string Variant = "brand", string? Href = null);
 
 public enum StickerUiState { Done, WeakSpot, InProgress, ReviewOnly, Locked }
@@ -55,6 +44,7 @@ public sealed record TopicStickerVm(
 /// <summary>
 /// Modern Split C++17 IDE shell (live syntax overlay + tabbed bottom console + Zen toggle).
 /// </summary>
+/// <param name="SubmitActionUrl">Reserved: no partial uses this yet.</param>
 public sealed record IdeShellVm(
     string Language,
     string InitialCode,
@@ -65,6 +55,7 @@ public sealed record IdeShellVm(
 
 /// <summary>
 /// Resource item that opens in the Slide-Over File Preview Drawer.
+/// Reserved: no partial uses this yet.
 /// </summary>
 public sealed record ResourceCardVm(
     string Title,
@@ -133,6 +124,9 @@ public sealed record EmptyStateVm(
     string? ActionText = null,
     string? ActionUrl = null);
 
+/// <summary>
+/// Reserved: no partial uses this yet.
+/// </summary>
 public sealed record ToastVm(
     string Title,
     string Message,

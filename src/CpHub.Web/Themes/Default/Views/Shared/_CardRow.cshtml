@@ -1,13 +1,7 @@
 @using CpHub.UiKit.ViewModels
 @model CardRowVm
 @{
-    var levelClass = Model.Level switch
-    {
-        CpHub.Contracts.LevelKey.Intermediate => "level--intermediate",
-        CpHub.Contracts.LevelKey.Advanced => "level--advanced",
-        CpHub.Contracts.LevelKey.Expert => "level--expert",
-        _ => "level--beginner"
-    };
+    var levelClass = LevelStyle.Modifier(Model.Level);
 }
 
 <div class="card-row @levelClass">
