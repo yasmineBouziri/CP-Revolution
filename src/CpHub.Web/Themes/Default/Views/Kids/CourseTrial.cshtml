@@ -1,0 +1,332 @@
+@using System.Text
+@using System.Text.Encodings.Web
+@using System.Text.RegularExpressions
+@using CpHub.Modules.KidsAdventure.Domain
+@using CpHub.UiKit.ViewModels
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.CourseTrialPageVm
+@{
+    ViewData["Title"] = Model.TrialTitle;
+    var resultsById = Model.ItemResults.ToDictionary(r => r.ItemId);
+
+    string BuildBlanksHtml(CourseTrialItem item, string[]? currentVals)
+    {
+        var sb = new StringBuilder();
+        var tokens = Regex.Split(item.CodeTemplate ?? string.Empty, @"(\{\{BLANK_\d+\}\})");
+        var blanks = item.Blanks ?? Array.Empty<SpellBlankSlot>();
+
+        foreach (var part in tokens)
+        {
+            var match = Regex.Match(part, @"^\{\{BLANK_(\d+)\}\}$");
+            if (match.Success && int.TryParse(match.Groups[1].Value, out var oneBased) && oneBased >= 1 && oneBased <= blanks.Count)
+            {
+                var slotIdx = oneBased - 1;
+                var slot = blanks[slotIdx];
+                var val = currentVals is not null && slotIdx < currentVals.Length ? currentVals[slotIdx] : null;
+                var text = HtmlEncoder.Default.Encode(string.IsNullOrWhiteSpace(val) ? slot.Placeholder : val);
+                sb.Append("<mark class=\"kids-spell-blank\" data-trial-blank-slot=\"")
+                  .Append(item.Id)
+                  .Append("-")
+                  .Append(slotIdx)
+                  .Append("\">")
+                  .Append(text)
+                  .Append("</mark>");
+            }
+            else
+            {
+                sb.Append(HtmlEncoder.Default.Encode(part));
+            }
+        }
+        return sb.ToString();
+    }
+}
+
+<div class="kids-breadcrumb mb-3">
+  <a href="@Model.BackToWorldUrl">&larr; Back to @Model.CourseTitle</a>
+  <span class="text-muted">Course Trial &middot; @Model.FormatBadge</span>
+</div>
+
+<partial name="_StatusBanner" model="Model.Status" />
+
+<section class="kids-card mb-4" aria-label="@Model.TrialTitle header">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+    <div>
+      <span class="kids-badge-info">@Model.FormatBadge</span>
+      <h1 class="h3 mt-2 mb-1">@Model.TrialTitle</h1>
+      <p class="small text-muted mb-0">@Model.Description</p>
+    </div>
+    <div class="text-end">
+      <div class="small text-muted">@Model.ActiveVariant.Title</div>
+      <div class="small fw-semibold">Pass goal: @Model.PassingPercentage% &middot; Best: @Model.BestScore / @Model.TotalPoints</div>
+    </div>
+  </div>
+</section>
+
+@if (Model.JustSubmitted && Model.SubmittedPassed)
+{
+  <div class="kids-card kids-result-card--ok mb-4" role="status">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+      <span class="fw-bold kids-text-brand">Course trial passed! Score: @Model.LastScore / @Model.TotalPoints (@Model.LastPercentage%)</span>
+      <div class="d-flex gap-2 flex-wrap">
+        @if (Model.TransitionStoryUrl is not null)
+        {
+          <a href="@Model.TransitionStoryUrl" class="btn--brand btn-sm">Continue to transition story &rarr;</a>
+        }
+        <a href="@Model.RetakeUrl" class="btn btn-sm btn-outline-secondary">Try another random test</a>
+        <a href="@Model.BackToWorldUrl" class="btn btn-sm btn-outline-secondary">Back to world</a>
+      </div>
+    </div>
+    <p class="small mb-0">Review your answers below, then click <strong>Continue to transition story</strong> whenever you're ready to move on.</p>
+  </div>
+}
+else if (Model.JustSubmitted && !Model.SubmittedPassed)
+{
+  <div class="kids-review-alert mb-4" role="alert">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+      <span class="fw-bold">Score: @Model.LastScore / @Model.TotalPoints (@Model.LastPercentage%) — Retake needed</span>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="@Model.RetakeUrl" class="btn--brand btn-sm">Try another random test &rarr;</a>
+        <a href="@Model.BackToWorldUrl" class="btn btn-sm btn-outline-secondary">Review lessons</a>
+      </div>
+    </div>
+    <p class="small mb-0">
+      You need at least @Model.PassingPercentage% to unlock the next course story. See the right answers highlighted below, then click
+      <strong>Try another random test</strong> for a fresh @Model.CourseTitle trial set!
+    </p>
+  </div>
+}
+else if (Model.AlreadyPassed)
+{
+  <div class="kids-card kids-result-card--ok mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <div class="fw-bold kids-text-brand">Course trial passed! (Best: @Model.BestScore / @Model.TotalPoints)</div>
+        <p class="small mb-0">You can replay the transition story or practice again with another random set.</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        @if (Model.TransitionStoryUrl is not null)
+        {
+          <a href="@Model.TransitionStoryUrl" class="btn--brand btn-sm">Watch transition story &rarr;</a>
+        }
+        <a href="@Model.RetakeUrl" class="btn btn-sm btn-outline-secondary">Try another random test</a>
+      </div>
+    </div>
+  </div>
+}
+
+<form method="post" action="@Model.SubmitUrl" class="d-grid gap-4">
+  @Html.AntiForgeryToken()
+  <input type="hidden" name="variantId" value="@Model.ActiveVariant.Id" />
+
+  @for (var idx = 0; idx < Model.ActiveVariant.Items.Count; idx++)
+  {
+    var item = Model.ActiveVariant.Items[idx];
+    resultsById.TryGetValue(item.Id, out var res);
+
+    <section class="kids-card @(res is not null ? (res.Passed ? "kids-result-card--ok" : "kids-result-card--retry") : "")">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="kids-badge-info">Task @(idx + 1) of @Model.ActiveVariant.Items.Count</span>
+          @if (res is not null)
+          {
+            if (res.Passed)
+            {
+              <span class="kids-badge-done">Answered correctly (+@res.EarnedPoints @(res.EarnedPoints == 1 ? "pt" : "pts"))</span>
+            }
+            else
+            {
+              <span class="kids-badge-wrong">Wrong answer (0 / @res.MaxPoints @(res.MaxPoints == 1 ? "pt" : "pts"))</span>
+            }
+          }
+        </div>
+        <span class="small text-muted fw-semibold">@item.Points @(item.Points == 1 ? "pt" : "pts")</span>
+      </div>
+
+      @if (item.Kind == CourseTrialItemKind.CodeProblem)
+      {
+        Model.SubmittedCodeAnswers.TryGetValue(item.Id, out var codeVal);
+        var editorText = string.IsNullOrEmpty(codeVal) ? (item.StarterCode ?? string.Empty) : codeVal;
+        var trialIdeVm = new IdeShellVm(
+            Language: "C++17",
+            InitialCode: editorText,
+            CustomInput: item.SampleInput ?? string.Empty,
+            RunActionUrl: $"/kids/courses/{Model.PlaceSlug}/trial/run",
+            SubmitActionUrl: Model.SubmitUrl,
+            DemoMode: false,
+            TextareaName: $"codeAnswers[{item.Id}]",
+            ShowSubmitButton: false,
+            Verdicts: null);
+
+        <div class="row g-4 align-items-start"
+             data-trial-code-panel
+             data-trial-variant-id="@Model.ActiveVariant.Id"
+             data-trial-item-id="@item.Id">
+          <div class="col-lg-5">
+            <div class="kids-practice-statement">
+              <div class="fw-bold small mb-1">Problem statement</div>
+              <p class="small mb-3 kids-pre-line">@item.Prompt</p>
+
+              <div class="row g-2 mb-3">
+                <div class="col-sm-6">
+                  <div class="kids-sample-box">
+                    <div class="kids-sample-box__label">Sample input</div>
+                    <pre class="kids-sample-box__pre">@(string.IsNullOrWhiteSpace(item.SampleInput) ? "(none)" : item.SampleInput)</pre>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="kids-sample-box">
+                    <div class="kids-sample-box__label">Expected output</div>
+                    <pre class="kids-sample-box__pre">@item.ExpectedOutput</pre>
+                  </div>
+                </div>
+              </div>
+
+              @if (!string.IsNullOrWhiteSpace(item.Hint))
+              {
+                <details class="small">
+                  <summary class="text-muted fw-semibold">Need a hint?</summary>
+                  <span class="d-block mt-1">@item.Hint</span>
+                </details>
+              }
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <partial name="_IdeShell" model="trialIdeVm" />
+          </div>
+        </div>
+      }
+      else
+      {
+        <p class="fw-medium mb-3 kids-pre-line">@item.Prompt</p>
+
+        @if (item.Kind == CourseTrialItemKind.Quiz)
+        {
+          @if (!string.IsNullOrWhiteSpace(item.CodeSnippet))
+          {
+            <div class="mb-3">
+              @await Html.PartialAsync("_CodePanel", new CodePanelVm("C++17", item.CodeSnippet, false))
+            </div>
+          }
+
+          Model.SubmittedQuizAnswers.TryGetValue(item.Id, out var chosenStr);
+          var hasResult = res is not null;
+          var options = item.Options ?? Array.Empty<string>();
+          <div class="d-grid gap-2" role="radiogroup" aria-label="Task @(idx + 1) options">
+            @for (var oi = 0; oi < options.Count; oi++)
+            {
+              var isChecked = string.Equals(chosenStr, oi.ToString(), StringComparison.Ordinal);
+              var isCorrectOpt = oi == item.CorrectOptionIndex;
+              var optResultClass = hasResult
+                  ? (isCorrectOpt
+                      ? "kids-trial-radio--correct"
+                      : (isChecked ? "kids-trial-radio--wrong" : ""))
+                  : (isChecked ? "kids-trial-radio--checked" : "");
+              <label class="kids-trial-radio @optResultClass justify-content-between">
+                <span class="d-flex align-items-start gap-2">
+                  <input type="radio"
+                         name="quizAnswers[@item.Id]"
+                         value="@oi"
+                         class="form-check-input mt-1"
+                         checked="@isChecked"
+                         required />
+                  <span class="kids-pre-line">@options[oi]</span>
+                </span>
+                @if (hasResult)
+                {
+                  if (isCorrectOpt)
+                  {
+                    <span class="kids-badge-done">Right answer</span>
+                  }
+                  else if (isChecked)
+                  {
+                    <span class="kids-badge-wrong">Your answer</span>
+                  }
+                }
+              </label>
+            }
+          </div>
+        }
+        else if (item.Kind == CourseTrialItemKind.CodeBlanks)
+        {
+          Model.SubmittedBlankAnswers.TryGetValue(item.Id, out var existingVals);
+          var blanks = item.Blanks ?? Array.Empty<SpellBlankSlot>();
+
+          <div class="kids-spell-code mb-3">
+            <pre class="kids-spell-code__pre"><code>@Html.Raw(BuildBlanksHtml(item, existingVals))</code></pre>
+          </div>
+
+          <div class="d-grid gap-3" data-trial-blanks-card="@item.Id">
+            @for (var si = 0; si < blanks.Count; si++)
+            {
+              var slot = blanks[si];
+              var curVal = existingVals is not null && si < existingVals.Length ? existingVals[si] : string.Empty;
+              var slotOk = string.Equals(curVal.Trim(), slot.ExpectedValue.Trim(), StringComparison.Ordinal);
+              <div class="kids-spell-slot-group" data-trial-slot="@item.Id-@si">
+                <input type="hidden" name="blankAnswers[@item.Id][@si]" value="@curVal" data-trial-slot-input="@item.Id-@si" />
+                <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-2">
+                  <span class="small fw-bold">@slot.Label</span>
+                  @if (res is not null)
+                  {
+                    if (slotOk)
+                    {
+                      <span class="kids-badge-done">Correct</span>
+                    }
+                    else
+                    {
+                      <span class="kids-badge-wrong">Right answer: <code>@slot.ExpectedValue</code></span>
+                    }
+                  }
+                </div>
+                <div class="kids-choice-row">
+                  @foreach (var choice in slot.Choices)
+                  {
+                    var active = string.Equals(choice, curVal, StringComparison.Ordinal);
+                    <button type="button"
+                            class="kids-choice-chip @(active ? "kids-choice-chip--active" : "")"
+                            data-trial-choice="@choice"
+                            data-trial-target="@item.Id-@si"
+                            aria-pressed="@(active ? "true" : "false")">
+                      @choice
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+
+      @if (res is not null)
+      {
+        <div class="kids-puzzle-feedback mt-3 @(res.Passed ? "kids-puzzle-feedback--ok" : "kids-puzzle-feedback--hint")" role="status">
+          <div>@res.Feedback</div>
+          @if (!res.Passed && !string.IsNullOrWhiteSpace(res.CorrectAnswerText))
+          {
+            <div class="small mt-1"><strong>Right answer / guide:</strong> @res.CorrectAnswerText</div>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <a href="@Model.BackToWorldUrl" class="btn btn-outline-secondary">&larr; Back to @Model.CourseTitle</a>
+    <div class="d-flex gap-2 flex-wrap">
+      @if (Model.JustSubmitted && Model.SubmittedPassed && Model.TransitionStoryUrl is not null)
+      {
+        <a href="@Model.TransitionStoryUrl" class="btn--brand">Continue to transition story &rarr;</a>
+      }
+      @if (Model.JustSubmitted)
+      {
+        <a href="@Model.RetakeUrl" class="btn btn-outline-secondary">Try another random test</a>
+      }
+      <button type="submit" class="btn @(Model.JustSubmitted && Model.SubmittedPassed ? "btn-outline-secondary" : "btn--brand")">
+        @(Model.JustSubmitted ? "Re-submit these answers" : "Submit course trial →")
+      </button>
+    </div>
+  </div>
+</form>
+
+@section Scripts {
+  <script src="~/theme/js/kids/kids.js"></script>
+}

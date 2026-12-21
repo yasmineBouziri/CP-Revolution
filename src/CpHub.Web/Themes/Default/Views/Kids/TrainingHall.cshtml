@@ -1,0 +1,139 @@
+@using CpHub.Contracts
+@using CpHub.UiKit.ViewModels
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.TrainingHallVm
+@{
+    ViewData["Title"] = Model.SelectedLetter is null
+        ? "Training hall"
+        : $"{Model.SelectedLetter.ProblemTitle} · Training hall";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div>
+    <span class="kids-badge-info">Letters from home</span>
+    <h1 class="h3 mt-1 mb-1">The Training hall</h1>
+    <p class="text-muted small mb-0">
+      @(Model.SelectedLetter is null
+          ? "Pick a Level 1 C++ problem below to open the Practice IDE workbench and earn Hope Light."
+          : "Solve the letter in the C++17 Practice workbench to beam Hope Light across the stars.")
+    </p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    @if (Model.SelectedLetter is not null)
+    {
+      <a href="/kids/training" class="btn btn-sm btn-outline-secondary">&larr; All problems</a>
+    }
+    <a href="/kids" class="btn btn-sm btn-outline-secondary">&larr; Back to The world</a>
+  </div>
+</div>
+
+<partial name="_StatusBanner" model="Model.Status" />
+
+@if (!Model.IsUnlocked)
+{
+  <section class="kids-card text-center py-5">
+    <img src="~/theme/assets/kids/padlock.svg" alt="" class="kids-lock-hero mb-3" />
+    <h2 class="h4 mb-2">The Training hall opens after the Clock Tower</h2>
+    <p class="text-muted mb-4">
+      Finish all five quests in The Medina (including the Clock Tower boss) to unlock the three letters from home!
+    </p>
+    <a href="/kids" class="btn--brand">Return to The Medina</a>
+  </section>
+}
+else if (Model.SelectedLetter is null)
+{
+  var solvedCount = Model.Letters.Count(l => l.IsSolved);
+  <section class="card-surface mb-4" aria-label="Training hall problems">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <div>
+        <h2 class="h5 mb-0">Practice problems</h2>
+        <p class="small text-muted mb-0">@solvedCount of @Model.Letters.Count solved &middot; Select any problem to open the C++ IDE</p>
+      </div>
+      <span class="kids-badge-info">Level 1 · C++17</span>
+    </div>
+
+    <div class="card-list">
+      @foreach (var letter in Model.Letters)
+      {
+        var rowVm = new CardRowVm(
+            Title: $"{letter.Order}. {letter.ProblemTitle}",
+            Subtitle: $"{letter.LetterTitle} · {letter.LetterFrom}",
+            Url: $"/kids/training/{letter.Slug}",
+            Topic: letter.Order == 1 ? "Output" : letter.Order == 2 ? "Input & Math" : "For Loops",
+            Level: LevelKey.Beginner,
+            Stage: 1,
+            MetaText: $"+{letter.HopeLightReward}% Hope Light",
+            Verdict: letter.IsSolved ? Verdict.Accepted : null,
+            StatusLabel: letter.IsSolved ? "Solved" : null,
+            ActionText: letter.IsSolved ? "Review" : "Solve");
+        <partial name="_CardRow" model="rowVm" />
+      }
+    </div>
+  </section>
+}
+else
+{
+  var letter = Model.SelectedLetter;
+  <div class="row g-4 align-items-start"
+       data-training-panel="@letter.Slug"
+       data-training-card
+       data-training-url="@Model.SubmitUrl"
+       data-training-slug="@letter.Slug">
+    <div class="col-lg-5">
+      <section class="card-surface kids-practice-statement" aria-label="@letter.ProblemTitle statement">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+          <div>
+            <div class="small text-muted">@letter.LetterFrom</div>
+            <h2 class="h5 mb-0">@letter.Order. @letter.ProblemTitle</h2>
+          </div>
+          <span class="@(letter.IsSolved ? "kids-badge-done" : "kids-badge-highlight")" data-training-badge>
+            @(letter.IsSolved ? "Hope light sent!" : $"+{letter.HopeLightReward}% hope light")
+          </span>
+        </div>
+
+        <div class="kids-letter-box mb-3">
+          <div class="fw-bold small mb-1">@letter.LetterTitle</div>
+          <p class="small mb-0">@letter.LetterBody</p>
+        </div>
+
+        <div class="mb-3">
+          <div class="fw-bold small mb-1">Problem statement</div>
+          <p class="small mb-0">@letter.ProblemPrompt</p>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-sm-6">
+            <div class="kids-sample-box">
+              <div class="kids-sample-box__label">Sample input</div>
+              <pre class="kids-sample-box__pre">@(string.IsNullOrWhiteSpace(letter.SampleInput) ? "(none)" : letter.SampleInput)</pre>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="kids-sample-box">
+              <div class="kids-sample-box__label">Expected output</div>
+              <pre class="kids-sample-box__pre">@letter.ExpectedOutput</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="small">
+          <summary class="text-muted fw-semibold">Need a hint?</summary>
+          <span class="d-block mt-2">@letter.Hint</span>
+        </details>
+      </section>
+    </div>
+
+    <div class="col-lg-7">
+      <form method="post" action="@Model.SubmitUrl" data-training-form>
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="slug" value="@letter.Slug" />
+        <partial name="_IdeShell" model="letter.Ide" />
+      </form>
+
+      <div class="kids-training-result d-none mt-3" data-training-result role="status" aria-live="polite"></div>
+    </div>
+  </div>
+}
+
+@section Scripts {
+  <script src="~/theme/js/kids/kids.js"></script>
+}

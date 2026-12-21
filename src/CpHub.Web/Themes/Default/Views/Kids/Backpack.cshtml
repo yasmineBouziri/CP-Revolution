@@ -1,0 +1,138 @@
+@using CpHub.UiKit.ViewModels
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.BackpackVm
+@{
+    ViewData["Title"] = "Backpack";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Backpack</h1>
+    <p class="text-muted small mb-0">
+      Your saved lesson manuscripts (@Model.Manuscripts.Count unlocked), Toolbox cards (@Model.UnlockedCards.Count of @Model.TotalCardsCount collected), and notes.
+    </p>
+  </div>
+  <a href="/kids" class="btn btn-sm btn-outline-secondary">&larr; Back to The world</a>
+</div>
+
+<section class="mb-4" aria-label="Course manuscripts">
+  <h2 class="h5 mb-3">Course manuscripts</h2>
+  @if (Model.Manuscripts.Count == 0)
+  {
+    @await Html.PartialAsync("_EmptyState", new EmptyStateVm(
+        "No manuscripts unlocked yet",
+        "Start your journey in The Medina to unlock your first lesson manuscript!",
+        "Go to The Medina",
+        "/kids"))
+  }
+  else
+  {
+    <div class="row g-3">
+      @foreach (var ms in Model.Manuscripts)
+      {
+        <div class="col-md-6">
+          <article class="kids-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <span class="kids-badge-info">@ms.CourseLabel &middot; Page @ms.PageNumber</span>
+                @if (ms.IsCompleted)
+                {
+                  <span class="kids-badge-done">Completed</span>
+                }
+                else
+                {
+                  <span class="kids-badge-highlight">In progress</span>
+                }
+              </div>
+              <h3 class="h6 mb-1">@ms.LessonTitle</h3>
+              <p class="small text-muted mb-2">@ms.StoryTitle</p>
+              <p class="small mb-3">@ms.Summary</p>
+            </div>
+            <div>
+              <a href="@ms.ManuscriptUrl" class="btn btn-sm btn-outline-secondary">Open manuscript &rarr;</a>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  }
+</section>
+
+<section class="mb-4" aria-label="Toolbox cards">
+  <h2 class="h5 mb-3">Toolbox cards</h2>
+  @if (Model.UnlockedCards.Count == 0)
+  {
+    @await Html.PartialAsync("_EmptyState", new EmptyStateVm(
+        "No Toolbox cards yet",
+        "Complete your first quest in The Medina to collect your first C++ card!",
+        "Go to The Medina",
+        "/kids"))
+  }
+  else
+  {
+    <div class="row g-3">
+      @foreach (var card in Model.UnlockedCards)
+      {
+        <div class="col-md-6">
+          <article class="kids-card h-100">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <h3 class="h6 mb-0">@card.Title</h3>
+              <span class="kids-badge-info">@card.ConceptTag</span>
+            </div>
+            <p class="small text-muted mb-2">@card.Summary</p>
+            <div class="mb-2">
+              @await Html.PartialAsync("_CodePanel", new CodePanelVm("C++17", card.SyntaxSnippet, false))
+            </div>
+            <p class="small mb-0"><strong>Tip:</strong> @card.Tip</p>
+          </article>
+        </div>
+      }
+    </div>
+  }
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <section class="kids-card" aria-label="My saved notes">
+      <h2 class="h5 mb-3">My notes</h2>
+      @if (Model.Notes.Count == 0)
+      {
+        <p class="small text-muted mb-0">Notes you write on any Manuscript page will show up here.</p>
+      }
+      else
+      {
+        <div class="d-grid gap-3">
+          @foreach (var note in Model.Notes)
+          {
+            <div class="kids-note-summary">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong class="small">@note.LessonTitle</strong>
+                <a href="@note.ManuscriptUrl" class="small">Open page</a>
+              </div>
+              <p class="small mb-0">@note.Text</p>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  </div>
+
+  <div class="col-lg-5">
+    <section class="kids-card" aria-label="Party companions">
+      <h2 class="h5 mb-3">Travel companions</h2>
+      <div class="d-grid gap-3">
+        @foreach (var ally in Model.Party)
+        {
+          <div class="d-flex align-items-center gap-3 @(ally.IsUnlocked ? "" : "kids-party-member--locked")">
+            <div class="kids-party-member__avatar">
+              @await Html.PartialAsync("_Mascot", ally.Key)
+            </div>
+            <div>
+              <div class="fw-bold small">@ally.Name <span class="text-muted fw-normal">· @ally.Role</span></div>
+              <div class="small text-muted">@ally.JoinNote</div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+</div>

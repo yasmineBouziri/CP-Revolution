@@ -1,0 +1,16 @@
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.KidsStatusBannerVm
+
+<div class="kids-status-strip mb-3" role="region" aria-label="Hope light progress">
+  <div class="kids-status-strip__items">
+    <span class="streak-chip">@Model.Lives / @Model.MaxLives lives</span>
+    <div class="kids-hope-pill" title="Hope light sent home">
+      <span class="kids-hope-pill__label">Hope light</span>
+      <progress class="kids-hope-progress" value="@Model.HopeLight" max="@Model.HopeLightGoal"
+                aria-label="Hope light @Model.HopeLight of @Model.HopeLightGoal"></progress>
+      <span class="kids-hope-pill__val">@Model.HopeLight%</span>
+    </div>
+  </div>
+  <div class="kids-status-strip__actions">
+    <a class="btn btn-sm btn-outline-secondary" href="/kids/intro">Replay story</a>
+  </div>
+</div>

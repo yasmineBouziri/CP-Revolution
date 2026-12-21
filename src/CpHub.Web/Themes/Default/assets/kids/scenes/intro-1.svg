@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="spaceSky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1321"/>
+      <stop offset="55%" stop-color="#1A243B"/>
+      <stop offset="100%" stop-color="#27324D"/>
+    </linearGradient>
+    <linearGradient id="beamRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7263D" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#D7263D" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="beamGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4B400" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F4B400" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="620" fill="url(#spaceSky1)"/>
+
+  <!-- Nebula & distant moons -->
+  <circle cx="170" cy="120" r="52" fill="#E8F0FB" opacity="0.16"/>
+  <circle cx="155" cy="112" r="44" fill="#1E2430"/>
+  <circle cx="1010" cy="110" r="34" fill="#1A73C8" opacity="0.4"/>
+  <ellipse cx="1010" cy="114" rx="58" ry="12" stroke="#E8F0FB" stroke-width="2" opacity="0.35" transform="rotate(-14 1010 114)"/>
+
+  <!-- Starfield -->
+  <circle cx="95" cy="65" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="240" cy="48" r="2" fill="#FFF4CC" opacity="0.9"/>
+  <circle cx="380" cy="95" r="3" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="540" cy="40" r="2" fill="#F4B400" opacity="0.85"/>
+  <circle cx="710" cy="72" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="845" cy="45" r="2" fill="#E8F0FB" opacity="0.8"/>
+  <circle cx="1110" cy="80" r="3" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="1140" cy="210" r="2" fill="#FFF4CC" opacity="0.7"/>
+  <circle cx="65" cy="230" r="2" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Giant Alien Mothership -->
+  <path d="M510 190 L420 510 H780 L690 190 Z" fill="url(#beamRed)"/>
+  <ellipse cx="600" cy="155" rx="195" ry="42" fill="#323B4E" stroke="#1E2430" stroke-width="4"/>
+  <path d="M485 142 C485 68 715 68 715 142 Z" fill="#1A73C8" opacity="0.55" stroke="#E8F0FB" stroke-width="3"/>
+  <!-- Alien Commander inside dome -->
+  <ellipse cx="600" cy="118" rx="34" ry="26" fill="#1E9E5A" stroke="#1E2430" stroke-width="3"/>
+  <path d="M582 96 L570 78 M618 96 L630 78" stroke="#1E2430" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="570" cy="77" r="5" fill="#D7263D"/>
+  <circle cx="630" cy="77" r="5" fill="#D7263D"/>
+  <circle cx="586" cy="114" r="6" fill="#FFFFFF"/>
+  <circle cx="614" cy="114" r="6" fill="#FFFFFF"/>
+  <circle cx="600" cy="104" r="5" fill="#FFFFFF"/>
+  <circle cx="586" cy="114" r="3" fill="#1E2430"/>
+  <circle cx="614" cy="114" r="3" fill="#1E2430"/>
+  <circle cx="600" cy="104" r="2.5" fill="#1E2430"/>
+  <ellipse cx="600" cy="148" rx="145" ry="20" fill="#5E6878" stroke="#1E2430" stroke-width="3"/>
+  <circle cx="465" cy="160" r="7" fill="#D7263D"/>
+  <circle cx="525" cy="170" r="7" fill="#F4B400"/>
+  <circle cx="600" cy="173" r="7" fill="#D7263D"/>
+  <circle cx="675" cy="170" r="7" fill="#F4B400"/>
+  <circle cx="735" cy="160" r="7" fill="#D7263D"/>
+
+  <!-- Left & Right Scout Saucers -->
+  <path d="M240 240 L185 500 H325 L275 240 Z" fill="url(#beamGold)"/>
+  <path d="M205 224 C205 186 305 186 305 224 Z" fill="#E8F0FB" opacity="0.7" stroke="#1E2430" stroke-width="2.5"/>
+  <ellipse cx="255" cy="232" rx="75" ry="18" fill="#5E6878" stroke="#1E2430" stroke-width="3"/>
+  <circle cx="215" cy="233" r="4" fill="#F4B400"/>
+  <circle cx="255" cy="236" r="4" fill="#D7263D"/>
+  <circle cx="295" cy="233" r="4" fill="#F4B400"/>
+
+  <path d="M925 255 L865 510 H1005 L955 255 Z" fill="url(#beamGold)"/>
+  <path d="M890 239 C890 201 990 201 990 239 Z" fill="#E8F0FB" opacity="0.7" stroke="#1E2430" stroke-width="2.5"/>
+  <ellipse cx="940" cy="247" rx="75" ry="18" fill="#5E6878" stroke="#1E2430" stroke-width="3"/>
+  <circle cx="900" cy="248" r="4" fill="#D7263D"/>
+  <circle cx="940" cy="251" r="4" fill="#F4B400"/>
+  <circle cx="980" cy="248" r="4" fill="#D7263D"/>
+
+  <!-- Floating Hardship Symbols in the beam -->
+  <rect x="550" y="265" width="100" height="36" rx="8" fill="#1E2430" stroke="#D7263D" stroke-width="2"/>
+  <text x="600" y="289" text-anchor="middle" fill="#FCE6E9" font-family="monospace" font-size="16" font-weight="bold">WA / TLE!</text>
+
+  <!-- Cat's peaceful home hills & cottages under siege -->
+  <path d="M0 515 Q260 445 540 500 Q850 440 1200 495 V620 H0 Z" fill="#167A44"/>
+  <path d="M0 545 Q380 500 760 545 Q990 520 1200 540 V620 H0 Z" fill="#1E2430" opacity="0.35"/>
+
+  <!-- Cozy village cottages -->
+  <g>
+    <rect x="155" y="455" width="66" height="52" rx="4" fill="#FFF4CC" stroke="#1E2430" stroke-width="2.5"/>
+    <path d="M148 458 L188 426 L228 458 Z" fill="#D7263D" stroke="#1E2430" stroke-width="2.5"/>
+    <rect x="178" y="478" width="18" height="29" fill="#5E6878"/>
+
+    <rect x="495" y="468" width="76" height="54" rx="4" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.5"/>
+    <path d="M486 471 L533 436 L580 471 Z" fill="#1A73C8" stroke="#1E2430" stroke-width="2.5"/>
+    <rect x="524" y="492" width="18" height="30" fill="#1E2430"/>
+
+    <rect x="865" y="462" width="72" height="52" rx="4" fill="#FFF4CC" stroke="#1E2430" stroke-width="2.5"/>
+    <path d="M858 465 L901 432 L944 465 Z" fill="#D7263D" stroke="#1E2430" stroke-width="2.5"/>
+    <rect x="893" y="486" width="18" height="28" fill="#5E6878"/>
+  </g>
+</svg>

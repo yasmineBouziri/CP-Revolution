@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="medinaOasisSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2430"/>
+      <stop offset="55%" stop-color="#1A73C8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F4B400" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="desertTrail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFF4CC"/>
+      <stop offset="100%" stop-color="#F4B400"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="620" fill="url(#medinaOasisSky)"/>
+  <!-- Stars -->
+  <circle cx="180" cy="70" r="3" fill="#FFF4CC"/>
+  <circle cx="430" cy="55" r="2.5" fill="#FFFFFF"/>
+  <circle cx="740" cy="82" r="3" fill="#FFF4CC"/>
+  <circle cx="960" cy="50" r="2.5" fill="#FFFFFF"/>
+  <!-- Horizon dunes & Oasis silhouettes -->
+  <path d="M0 430 Q300 350 600 410 T1200 385 L1200 620 L0 620 Z" fill="#FFF4CC" stroke="#1E2430" stroke-width="3"/>
+  <ellipse cx="930" cy="435" rx="130" ry="30" fill="#1A73C8" stroke="#1E2430" stroke-width="3"/>
+  <!-- Palm trees at Oasis -->
+  <path d="M845 420 Q855 340 870 295" stroke="#5E6878" stroke-width="10" stroke-linecap="round"/>
+  <path d="M870 295 Q830 275 805 300 M870 295 Q915 270 935 300 M870 295 Q865 250 890 250" stroke="#1E9E5A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M1015 415 Q1005 335 990 290" stroke="#5E6878" stroke-width="10" stroke-linecap="round"/>
+  <path d="M990 290 Q950 268 925 292 M990 290 Q1035 265 1055 292 M990 290 Q995 245 970 245" stroke="#1E9E5A" stroke-width="10" stroke-linecap="round"/>
+  <!-- Southern Medina Gate on left -->
+  <rect x="40" y="160" width="210" height="320" rx="14" fill="#FFFFFF" stroke="#1E2430" stroke-width="4"/>
+  <path d="M85 480 V300 C85 240 205 240 205 300 V480 Z" fill="#1E2430"/>
+  <circle cx="145" cy="220" r="14" fill="#F4B400"/>
+  <!-- Glowing trail -->
+  <path d="M210 475 Q520 510 830 445" stroke="url(#desertTrail)" stroke-width="18" stroke-linecap="round" stroke-dasharray="22 14"/>
+  <!-- Floating Hope Lanterns -->
+  <circle cx="380" cy="340" r="18" fill="#F4B400" stroke="#1E2430" stroke-width="3"/>
+  <circle cx="570" cy="325" r="20" fill="#F4B400" stroke="#1E2430" stroke-width="3"/>
+  <circle cx="745" cy="310" r="18" fill="#F4B400" stroke="#1E2430" stroke-width="3"/>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="spellGateSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A73C8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFF4CC"/>
+    </linearGradient>
+    <linearGradient id="medinaGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF4CC"/>
+      <stop offset="100%" stop-color="#F4B400" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="560" fill="url(#spellGateSky)"/>
+
+  <!-- Palm trees framing the city wall -->
+  <path d="M105 455 Q118 290 92 155" stroke="#5E6878" stroke-width="14" stroke-linecap="round"/>
+  <path d="M92 155 Q30 120 10 165 M92 155 Q45 90 85 75 M92 155 Q145 95 170 145 M92 155 Q150 140 165 185" stroke="#1E9E5A" stroke-width="10" stroke-linecap="round"/>
+
+  <path d="M1095 455 Q1080 280 1105 140" stroke="#5E6878" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1105 140 Q1040 105 1015 150 M1105 140 Q1075 75 1125 70 M1105 140 Q1165 95 1190 145" stroke="#1E9E5A" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Massive towering sandstone Medina wall & battlements -->
+  <rect x="210" y="26" width="780" height="440" fill="#FFF4CC" stroke="#1E2430" stroke-width="4"/>
+  <path d="M210 26 V6 H280 V26 H340 V6 H410 V26 H470 V6 H540 V26 H660 V6 H730 V26 H790 V6 H860 V26 H920 V6 H990 V26"
+        fill="#FFF4CC" stroke="#1E2430" stroke-width="4"/>
+  <path d="M210 95 H990 M210 165 H990 M210 240 H390 M810 240 H990 M210 340 H390 M810 340 H990"
+        stroke="#F4B400" stroke-width="2" opacity="0.45"/>
+
+  <!-- Outer Archway Frame -->
+  <path d="M365 466 V235 C365 95 835 95 835 235 V466 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="4"/>
+  <path d="M405 466 V248 C405 135 795 135 795 248 V466 Z" fill="#1A73C8" stroke="#1E2430" stroke-width="4"/>
+
+  <!-- Glimpse of the bright Medina behind the doorway (revealed when doors swing open!) -->
+  <path d="M430 466 V256 C430 158 770 158 770 256 V466 Z" fill="url(#medinaGlow)" stroke="#1E2430" stroke-width="3"/>
+  <!-- Sunlit buildings, domes & lantern alley inside the Medina -->
+  <rect x="462" y="305" width="78" height="161" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.5"/>
+  <path d="M466 305 C466 268 536 268 536 305 Z" fill="#1A73C8" stroke="#1E2430" stroke-width="2.5"/>
+  <rect x="488" y="370" width="26" height="44" rx="13" fill="#1A73C8"/>
+
+  <rect x="658" y="292" width="84" height="174" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.5"/>
+  <path d="M664 292 C664 252 736 252 736 292 Z" fill="#F4B400" stroke="#1E2430" stroke-width="2.5"/>
+  <rect x="687" y="362" width="26" height="46" rx="13" fill="#1E9E5A"/>
+
+  <!-- Distant warm minaret & sunlit path -->
+  <rect x="572" y="255" width="56" height="211" fill="#FFF4CC" stroke="#1E2430" stroke-width="2.5"/>
+  <path d="M572 255 L600 215 L628 255 Z" fill="#1E9E5A" stroke="#1E2430" stroke-width="2.5"/>
+  <circle cx="600" cy="206" r="6" fill="#F4B400"/>
+  <polygon points="545,466 655,466 618,350 582,350" fill="#E3F4EA" opacity="0.85"/>
+  <!-- Hanging festoon lanterns inside -->
+  <path d="M450 250 Q600 292 750 250" stroke="#1E2430" stroke-width="2.5" fill="none"/>
+  <circle cx="520" cy="268" r="8" fill="#F4B400" stroke="#1E2430" stroke-width="2"/>
+  <circle cx="600" cy="274" r="9" fill="#1E9E5A" stroke="#1E2430" stroke-width="2"/>
+  <circle cx="680" cy="268" r="8" fill="#F4B400" stroke="#1E2430" stroke-width="2"/>
+
+  <!-- Courtyard flagstones -->
+  <rect x="0" y="464" width="1200" height="96" fill="#E3E7EC" stroke="#1E2430" stroke-width="3"/>
+  <path d="M0 505 H1200 M220 464 L140 560 M980 464 L1060 560 M450 464 L410 560 M750 464 L790 560"
+        stroke="#5E6878" stroke-width="2" opacity="0.35"/>
+</svg>

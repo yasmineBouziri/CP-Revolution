@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" fill="none">
+  <rect width="640" height="215" rx="16" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="2"/>
+
+  <!-- Input -->
+  <rect x="24" y="64" width="132" height="86" rx="12" fill="#E8F0FB" stroke="#1A73C8" stroke-width="2"/>
+  <text x="90" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1A73C8">Input (Argument)</text>
+  <text x="90" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800" fill="#1E2430">x = 7</text>
+
+  <line x1="162" y1="107" x2="188" y2="107" stroke="#1E2430" stroke-width="3"/>
+  <polygon points="186,101 197,107 186,113" fill="#1E2430"/>
+
+  <!-- Machine -->
+  <rect x="200" y="34" width="238" height="146" rx="14" fill="#1E2430" stroke="#F4B400" stroke-width="3"/>
+  <text x="319" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#F4B400">int triple(int x)</text>
+  <rect x="220" y="78" width="198" height="52" rx="8" fill="#27324D"/>
+  <text x="319" y="109" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#FFFFFF">return x * 3;</text>
+  <text x="319" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#E3F4EA">Computes 7 * 3 and hands it back</text>
+
+  <line x1="444" y1="107" x2="470" y2="107" stroke="#1E2430" stroke-width="3"/>
+  <polygon points="468,101 479,107 468,113" fill="#1E2430"/>
+
+  <!-- Output -->
+  <rect x="482" y="64" width="134" height="86" rx="12" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="2"/>
+  <text x="549" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#167A44">Returned Value</text>
+  <text x="549" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800" fill="#167A44">21</text>
+</svg>

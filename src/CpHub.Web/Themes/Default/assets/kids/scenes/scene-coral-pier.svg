@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="islandSea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8F0FB"/>
+      <stop offset="55%" stop-color="#1A73C8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#1A73C8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="620" fill="url(#islandSea)"/>
+  <!-- Horizon & sailboats -->
+  <rect x="0" y="340" width="1200" height="280" fill="#1A73C8" opacity="0.65"/>
+  <!-- Boat #14 & #15 -->
+  <path d="M460 365 H660 L630 415 H490 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="3"/>
+  <path d="M555 245 V365 H635 Z" fill="#1E9E5A" stroke="#1E2430" stroke-width="3"/>
+  <text x="560" y="400" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="22" font-weight="bold">#14</text>
+
+  <path d="M780 355 H960 L935 400 H805 Z" fill="#FFF4CC" stroke="#1E2430" stroke-width="3"/>
+  <path d="M865 255 V355 H935 Z" fill="#D7263D" stroke="#1E2430" stroke-width="3"/>
+  <text x="870" y="387" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="20" font-weight="bold">#15</text>
+
+  <!-- Pier sign: EVEN BOATS ONLY -->
+  <rect x="140" y="190" width="270" height="78" rx="10" fill="#1E2430" stroke="#F4B400" stroke-width="4"/>
+  <text x="275" y="225" text-anchor="middle" fill="#F4B400" font-family="monospace" font-size="18" font-weight="bold">EVEN BOATS ONLY</text>
+  <text x="275" y="252" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="16">boat % 2 == 0</text>
+  <rect x="265" y="268" width="20" height="190" fill="#5E6878" stroke="#1E2430" stroke-width="3"/>
+
+  <!-- Wooden pier deck -->
+  <rect x="0" y="455" width="1200" height="165" fill="#FFF4CC" stroke="#1E2430" stroke-width="3"/>
+</svg>

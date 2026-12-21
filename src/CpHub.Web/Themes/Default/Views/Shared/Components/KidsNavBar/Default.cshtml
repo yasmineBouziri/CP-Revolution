@@ -2,12 +2,28 @@
 
 <nav class="cphub-navbar cphub-navbar--kids" aria-label="Kids navigation">
   <div class="container cphub-navbar__inner">
-    <div class="cphub-navbar__left">
-      <a class="cphub-brand" href="/kids">
-        <img src="~/theme/assets/logo3bars.svg" alt="" class="cphub-brand__logo" />
-        <span class="cphub-brand__text">CP Hub Kids</span>
-      </a>
+    <a class="cphub-brand" href="/kids">
+      <img src="~/theme/assets/logo3bars.svg" alt="" class="cphub-brand__logo" />
+      <span class="cphub-brand__text">CP Hub Kids</span>
+    </a>
 
+    <div class="cphub-navbar__controls">
+      <div class="cphub-navbar__chips">
+        <span class="xp-chip">@Model.Stars stars</span>
+        <span class="streak-chip">@Model.Lives lives</span>
+      </div>
+      <span class="level-avatar level-avatar--sm level--beginner">@Model.Initials</span>
+
+      <button class="cphub-navbar__toggle" type="button"
+              data-bs-toggle="collapse" data-bs-target="#cphubKidsNavbarMenu"
+              aria-controls="cphubKidsNavbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="cphub-navbar__toggle-bar" aria-hidden="true"></span>
+        <span class="cphub-navbar__toggle-bar" aria-hidden="true"></span>
+        <span class="cphub-navbar__toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="collapse cphub-navbar__collapse" id="cphubKidsNavbarMenu">
       <ul class="cphub-nav">
         @foreach (var item in Model.Items)
         {
@@ -18,12 +34,6 @@
           </li>
         }
       </ul>
-    </div>
-
-    <div class="cphub-navbar__right">
-      <span class="xp-chip">@Model.Stars stars</span>
-      <span class="streak-chip">@Model.Lives lives</span>
-      <span class="level-avatar level-avatar--sm level--beginner">@Model.Initials</span>
     </div>
   </div>
 </nav>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Adventure · Complete Code &amp; Architecture Walkthrough</title>
+<style>
+:root{--green:#1E9E5A;--green-soft:#E3F4EA;--blue:#1A73C8;--blue-soft:#E8F0FB;--red:#D7263D;--red-soft:#FCE6E9;--gold:#F4B400;--gold-soft:#FFF4CC;--ink:#1E2430;--muted:#5E6878;--paper:#F1F7FB;--card:#fff;--line:#D5E0EA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:1rem 1.2rem 4rem}
+h1{font-size:2.2rem;line-height:1.15;margin:1.5rem 0 .4rem}
+h2{font-size:1.45rem;margin:0 0 .5rem}
+h3{font-size:1.05rem;margin:.8rem 0 .3rem}
+p{margin:.45rem 0}
+.lead{font-size:1.1rem;color:var(--muted);max-width:72ch}
+section{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:1.25rem 1.35rem;margin:1.6rem 0;box-shadow:5px 5px 0 var(--ink)}
+section.a{border-color:var(--green);box-shadow:5px 5px 0 var(--green)}
+section.b{border-color:var(--blue);box-shadow:5px 5px 0 var(--blue)}
+section.c{border-color:var(--gold);box-shadow:5px 5px 0 var(--gold)}
+section.d{border-color:var(--red);box-shadow:5px 5px 0 var(--red)}
+.step{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:.08rem .85rem;font-size:.86rem;font-weight:bold;margin-bottom:.45rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}
+.tile{background:var(--paper);border-radius:16px;padding:.75rem .9rem;border:2px dashed var(--line)}
+.tile b{display:block;margin-bottom:.15rem}
+.tile small{color:var(--muted);display:block}
+code{background:var(--gold-soft);padding:.06rem .35rem;border-radius:6px;font-size:.86em;word-break:break-word}
+pre{background:#1E2430;color:#E8EEF5;border-radius:14px;padding:.85rem 1rem;overflow-x:auto;margin:.55rem 0;font-size:.82rem;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;word-break:normal}
+table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.9rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:2px solid var(--line);vertical-align:top}
+th{background:var(--paper);font-weight:bold}
+.tablewrap{overflow-x:auto}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.7rem}
+.twocol > div{border-radius:16px;padding:.85rem 1rem}
+.soft-green{background:var(--green-soft)}
+.soft-blue{background:var(--blue-soft)}
+.soft-gold{background:var(--gold-soft)}
+.soft-red{background:var(--red-soft)}
+.pill-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0}
+.pill-nav a{text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.2rem .75rem;font-size:.86rem;font-weight:bold}
+.pill-nav a:hover{background:var(--gold-soft)}
+ul,ol{margin:.35rem 0;padding-left:1.3rem}
+li{margin:.2rem 0}
+svg{max-width:100%;height:auto;display:block;margin:.6rem auto}
+footer{text-align:center;color:var(--muted);margin-top:2rem;font-size:.95rem}
+@media(max-width:680px){h1{font-size:1.75rem}.twocol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>⚙️ Kids Adventure · Code &amp; Logic Deep Dive</h1>
+<p class="lead">Using the mall analogy from earlier, <b>Kids Adventure</b> is a complete vertical shop (<code>CpHub.Modules.KidsAdventure</code>) that works like an <b>Airport Passport &amp; Quest Engine</b>. This guide walks through every real <code>.cs</code> file, rule, route, repository snapshot, and JS script so you can trace any feature end to end.</p>
+
+<nav class="pill-nav" aria-label="Jump to section">
+  <a href="#map">1. File Inventory</a>
+  <a href="#domain">2. Domain &amp; Rules</a>
+  <a href="#service">3. Application &amp; Gating</a>
+  <a href="#infra">4. JSON Catalog, Storage &amp; Judge</a>
+  <a href="#web">5. Routes, Views &amp; JS</a>
+  <a href="#tests">6. Automated Tests</a>
+</nav>
+
+<section id="map">
+<h2>The Analogy: Passport Control + Recipe Book + Dispatch Desk</h2>
+<p>Every HTTP request flows through four strict concentric rooms inside <code>src/Modules/CpHub.Modules.KidsAdventure/</code> (registered into ASP.NET Core DI by <code>KidsAdventureModule.cs</code>):</p>
+<svg viewBox="0 0 740 240" role="img" aria-label="Request flow through Controller, Service, Domain, Repository, and Judge">
+  <rect x="14" y="30" width="140" height="175" rx="14" fill="#FFF4CC" stroke="#1E2430" stroke-width="3"/>
+  <text x="84" y="58" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E2430">1. Dispatch Desk</text>
+  <text x="84" y="80" text-anchor="middle" font-size="11" fill="#1E2430">KidsController.cs</text>
+  <text x="84" y="104" text-anchor="middle" font-size="10" fill="#5E6878">[Route("kids")]</text>
+  <text x="84" y="122" text-anchor="middle" font-size="10" fill="#5E6878">Binds forms / AJAX</text>
+  <text x="84" y="140" text-anchor="middle" font-size="10" fill="#5E6878">Sets NavBar Items</text>
+  <text x="84" y="170" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E2430">-> View / JsonResult</text>
+
+  <path d="M158 115 H192" stroke="#1E2430" stroke-width="3"/>
+
+  <rect x="196" y="30" width="185" height="175" rx="14" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="3"/>
+  <text x="288" y="58" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E2430">2. Park Brain (App)</text>
+  <text x="288" y="80" text-anchor="middle" font-size="11" fill="#1E2430">KidsAdventureService.cs</text>
+  <text x="288" y="104" text-anchor="middle" font-size="10" fill="#5E6878">Implements IKidsAdventurePages</text>
+  <text x="288" y="122" text-anchor="middle" font-size="10" fill="#5E6878">Unlock gates &amp; selected place</text>
+  <text x="288" y="140" text-anchor="middle" font-size="10" fill="#5E6878">0-lives review, random retakes</text>
+  <text x="288" y="168" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E9E5A">Domain: StarRules &amp; HopeLight</text>
+
+  <path d="M386 72 H424" stroke="#1E2430" stroke-width="3"/>
+  <path d="M386 155 H424" stroke="#1E2430" stroke-width="3"/>
+
+  <rect x="428" y="18" width="142" height="92" rx="14" fill="#E8F0FB" stroke="#1A73C8" stroke-width="3"/>
+  <text x="499" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E2430">3a. Recipe Book</text>
+  <text x="499" y="64" text-anchor="middle" font-size="10.5" fill="#1E2430">JsonAdventureCatalog</text>
+  <text x="499" y="84" text-anchor="middle" font-size="10" fill="#5E6878">Embedded *.json assets</text>
+  <text x="499" y="100" text-anchor="middle" font-size="10" fill="#5E6878">(Singleton in memory)</text>
+
+  <rect x="428" y="124" width="142" height="92" rx="14" fill="#FCE6E9" stroke="#D7263D" stroke-width="3"/>
+  <text x="499" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E2430">3b. Passport Vault</text>
+  <text x="499" y="170" text-anchor="middle" font-size="10.5" fill="#1E2430">FileKidsRepository</text>
+  <text x="499" y="188" text-anchor="middle" font-size="10" fill="#5E6878">App_Data/kids-adventure.json</text>
+  <text x="499" y="204" text-anchor="middle" font-size="10" fill="#5E6878">(or InMemory for tests)</text>
+
+  <path d="M574 170 H604" stroke="#1E2430" stroke-width="3"/>
+
+  <rect x="608" y="124" width="120" height="92" rx="14" fill="#fff" stroke="#1E2430" stroke-width="3"/>
+  <text x="668" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E2430">4. Judge Bridge</text>
+  <text x="668" y="170" text-anchor="middle" font-size="10.5" fill="#1E2430">KidsJudgeAdapter</text>
+  <text x="668" y="188" text-anchor="middle" font-size="10" fill="#5E6878">Uses IJudgeService</text>
+  <text x="668" y="204" text-anchor="middle" font-size="10" fill="#5E6878">when registered</text>
+</svg>
+
+<h3>Complete <code>.cs</code> File Inventory (<code>src/Modules/CpHub.Modules.KidsAdventure/</code>)</h3>
+<div class="tablewrap">
+<table>
+  <thead>
+    <tr><th>File</th><th>Layer &amp; DI Lifetime</th><th>Exact Responsibility</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>KidsAdventureModule.cs</code></td><td>Module Entry (<code>IModule</code>)</td><td>Registers <code>IClock</code>, <code>IEventBus</code>, Singleton <code>IAdventureCatalog</code> &amp; <code>IKidsRepository</code> (writes to <code>App_Data/kids-adventure.json</code>), Scoped <code>IKidsJudgeAdapter</code>, <code>KidsAdventureService</code>, and <code>IKidsAdventurePages</code>.</td></tr>
+    <tr><td><code>Domain/AdventureModels.cs</code></td><td>Domain (Read-only Records)</td><td>Defines immutable curriculum models: <code>WorldPlace</code>, <code>QuestDefinition</code>, <code>SceneDefinition</code>, <code>ManuscriptDefinition</code>, <code>PuzzleDefinition</code>, <code>SpellDefinition</code>, <code>CourseTrialDefinition</code>, <code>CourseTrialItem</code>, <code>CourseTransitionStory</code>, <code>TrainingProblemDefinition</code>, <code>VillageLessonDefinition</code>.</td></tr>
+    <tr><td><code>Domain/KidProgress.cs</code></td><td>Domain State + Rules</td><td>Defines mutable player records (<code>KidAdventureProfile</code>, <code>QuestProgressRecord</code>, <code>CourseTrialProgressRecord</code>, <code>KidNote</code>, <code>KidMentorQuestion</code>, <code>KidCommunityPostRecord</code>) plus pure rule engines <code>StarRules</code> and <code>HopeLightRules</code>.</td></tr>
+    <tr><td><code>Application/Ports.cs</code></td><td>Application Contracts</td><td>Defines module ports <code>IAdventureCatalog</code>, <code>IKidsRepository</code>, <code>IKidsJudgeAdapter</code>, plus evaluation DTOs (<code>SpellEvaluationOutcome</code>, <code>TrainingRunOutcome</code> carrying <code>IReadOnlyList&lt;TestResult&gt;?</code>).</td></tr>
+    <tr><td><code>Application/KidsAdventureService.cs</code></td><td>Application Orchestrator</td><td>Contains all business rules: course/quest unlocking, selected map stop persistence, quest 4-step workflow, 0-lives manuscript review redirect, Course Trial grading &amp; random variant rotation, Hope Light syncing, Backpack, Training Hall, Community, and Ask a Mentor.</td></tr>
+    <tr><td><code>Infrastructure/JsonAdventureCatalog.cs</code></td><td>Infrastructure (Singleton)</td><td>Loads embedded JSON files (<code>world.json</code>, <code>course1-3-quests.json</code>, <code>course-trials.json</code>, <code>village.json</code>, <code>training-hall.json</code>) from assembly manifest streams via wildcard in <code>.csproj</code>.</td></tr>
+    <tr><td><code>Infrastructure/FileKidsRepository.cs</code></td><td>Infrastructure (Singleton)</td><td>Persists <code>Snapshot</code> JSON to disk under a thread-safe <code>Lock</code>, merging stars/riddles/trial scores on upsert so progress never goes backwards on retakes.</td></tr>
+    <tr><td><code>Infrastructure/InMemoryKidsRepository.cs</code></td><td>Infrastructure (Test Store)</td><td>ConcurrentDictionary-backed <code>IKidsRepository</code> mirror used by unit tests (<code>KidsAdventureTests</code>) for isolated zero-disk runs.</td></tr>
+    <tr><td><code>Infrastructure/KidsJudgeAdapter.cs</code></td><td>Infrastructure Adapter</td><td>Bridges spells, Training Hall, and Course Trial coding problems to <code>IJudgeService</code> / <code>IProblemCatalog</code> when present, with safe structural checks when Judge is absent.</td></tr>
+    <tr><td><code>Web/IKidsAdventurePages.cs</code></td><td>Web Boundary Interface</td><td>Public contract exposing every page query/command method from <code>KidsController</code> to <code>KidsAdventureService</code> (kept <code>internal</code>).</td></tr>
+    <tr><td><code>Web/KidsController.cs</code></td><td>MVC Controller</td><td>Maps all <code>/kids/*</code> routes, binds multi-blank/quiz/code dictionaries, forwards anti-forgery AJAX checks, and populates <code>HttpContext.Items["Kids:Stars"]</code> &amp; <code>["Kids:Lives"]</code> in <code>OnActionExecuted</code>.</td></tr>
+    <tr><td><code>Web/ViewModels/KidsViewModels.cs</code></td><td>Web ViewModels</td><td>Immutable screen DTOs rendered by <code>Themes/Default/Views/Kids/*.cshtml</code> (all listed in module <code>README.md</code>).</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section id="domain" class="a">
+<span class="step">Layer 1 · Domain</span>
+<h2>📜 <code>AdventureModels.cs</code> &amp; <code>KidProgress.cs</code> (Rules Without Side Effects)</h2>
+<p>The Domain folder has <b>zero database, HTTP, or file dependencies</b>. It defines two halves: what exists in the world (static definitions) and what a student has earned (player progress).</p>
+
+<div class="twocol">
+  <div class="soft-gold">
+    <h3>Curriculum Shapes (<code>AdventureModels.cs</code>)</h3>
+    <ul>
+      <li><code>WorldPlace</code>: holds <code>Id</code>, <code>Order</code>, <code>Slug</code>, <code>Kind</code> (<code>Course | Village | ComingSoon</code>), <code>RequiredQuestId</code>, and <code>RequiredTrialPlaceId</code>.</li>
+      <li><code>QuestDefinition</code>: holds <code>IntroScene</code> (beats), <code>Manuscript</code> (<code>Sections</code> with SVGs + <code>CodeExample</code> + <code>LineByLine</code> + <code>Resources</code>), <code>Puzzle</code> (multi-question <code>Questions</code>), <code>Spell</code> (<code>CodeTemplate</code> with <code>{{BLANK_i}}</code>, <code>Blanks</code>, <code>Hints</code>, <code>Riddle</code>, <code>Tests</code>), and <code>ToolboxCard</code>.</li>
+      <li><code>CourseTrialDefinition</code>: owns <code>PassingPercentage</code>, <code>HopeLightReward</code>, <code>Variants</code> (each holds polymorphic <code>CourseTrialItem</code> items of <code>CourseTrialItemKind</code>: <code>Quiz</code>, <code>CodeBlanks</code>, or <code>CodeProblem</code>), and a <code>TransitionStory</code> (<code>CourseTransitionBeat</code> list).</li>
+    </ul>
+  </div>
+  <div class="soft-green">
+    <h3>Player Passport (<code>KidProgress.cs</code>)</h3>
+    <ul>
+      <li><code>KidAdventureProfile</code>: tracks <code>UserId</code>, <code>IntroSeen</code>, <code>Lives</code> (max <code>3</code>), cached <code>HopeLight</code>, <code>TrainingSolvedSlugs</code>, and <code>SelectedPlaceSlug</code> (remembers which map level you clicked!).</li>
+      <li><code>QuestProgressRecord</code>: tracks best <code>Stars</code>, <code>UsedHint</code>, <code>Mistakes</code>, <code>RiddleSolved</code>, and <code>ZeroLivesReviewed</code> (guards the one-time 0-hearts redirect).</li>
+      <li><code>CourseTrialProgressRecord</code>: tracks <code>CurrentVariantId</code>, <code>Attempts</code>, <code>BestScore</code>, <code>TotalPoints</code>, and <code>Passed</code> per <code>PlaceId</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Pure Rule Engines in <code>KidProgress.cs</code></h3>
+<pre><code>// StarRules.ComputeStars(spellPassed, usedHint, mistakes, riddleSolved)
+0 stars -&gt; !spellPassed
+1 star  -&gt; spellPassed, but used a hint OR made &gt;= 2 mistakes
+2 stars -&gt; spellPassed AND !usedHint AND mistakes &lt;= 1
+3 stars -&gt; 2-star criteria PLUS riddleSolved == true
+
+// HopeLightRules.ComputeHopeLight(...)
+earned = SUM(4 pts per solved quest + 1 pt per solved riddle)
+       + SUM(TrainingProblem.HopeLightReward)          // 5 pts each
+       + SUM(CourseTrial.HopeLightReward if Passed)    // 2 pts each
+cap    = hasUpcomingCourses ? 80 : 100                 // 80% cap while ComingSoon worlds exist!
+return Math.Clamp(earned, 0, cap);</code></pre>
+</section>
+
+<section id="service" class="b">
+<span class="step">Layer 2 · Application</span>
+<h2>🧠 <code>KidsAdventureService.cs</code> (Every State Transition)</h2>
+<p>Think of <code>KidsAdventureService</code> as the Park Brain. Every controller action calls a method on <code>IKidsAdventurePages</code>, which <code>KidsAdventureService</code> implements.</p>
+
+<div class="grid">
+  <div class="tile">
+    <b>1. Map Selection &amp; Sequential Course Numbers</b>
+    <small>In <code>GetWorldMapAsync(userId, selectedPlaceSlug)</code>:
+    <br>&bull; If <code>?place=...</code> is passed and unlocked, saves <code>profile.SelectedPlaceSlug</code> via <code>SaveProfileAsync</code>.
+    <br>&bull; On return visits with no query string, restores <code>profile.SelectedPlaceSlug</code> (fallback: first uncompleted unlocked course).
+    <br>&bull; Computes <code>displayOrderByPlaceId</code> skipping <code>PlaceKind.Village</code> so courses display <b>1, 2, 3</b> while Villages get <code>0</code> (house icon).
+    <br>&bull; Marks <code>IsCurrent = (pl.Id == focusedCourse.Id)</code> so Sidi-Bou-Cat points to your selected level.</small>
+  </div>
+
+  <div class="tile">
+    <b>2. Two-Key Progression Locks</b>
+    <small>Both <code>IsPlaceUnlocked</code> and <code>IsQuestUnlocked</code> enforce server-side checks (not just hidden links!):
+    <br>&bull; Quest <code>n &gt; 1</code> requires Quest <code>n - 1</code> to have <code>Stars &gt;= 1</code>.
+    <br>&bull; Course <code>k</code>'s first quest and map node check BOTH <code>RequiredQuestId</code> (e.g. Boss Quest 5 or 9) AND <code>RequiredTrialPlaceId</code> (Course Trial 1 or 3 <code>Passed == true</code>).</small>
+  </div>
+
+  <div class="tile">
+    <b>3. Spell Check &amp; Zero-Lives Review Guard</b>
+    <small>In <code>RunSpellAsync</code>:
+    <br>&bull; Joins <code>blankValues[]</code> with <code>"||"</code> and delegates to <code>IKidsJudgeAdapter.EvaluateSpellAsync</code>.
+    <br>&bull; On fail: decrements <code>Lives</code>. The <b>first time</b> in that quest that <code>nextLives == 0</code> (<code>!zeroLivesReviewed</code>), sets <code>ZeroLivesReviewed = true</code>, refills <code>Lives = 3</code>, and sets <code>RedirectToManuscriptForReview = true</code>. A second 0-lives drop stays on the page.
+    <br>&bull; When the last quest in a course passes, <code>BuildSpellVmAsync</code> points <code>NextQuestUrl</code> straight to <code>/kids/courses/{placeSlug}/trial</code>.</small>
+  </div>
+
+  <div class="tile">
+    <b>4. Course Trial Grading &amp; Variant Rotation</b>
+    <small>In <code>SubmitCourseTrialAsync</code>:
+    <br>&bull; Evaluates <code>Quiz</code> (checks <code>CorrectOptionIndex</code>), <code>CodeBlanks</code> (ordinal compare on every blank), and <code>CodeProblem</code> (calls <code>judgeAdapter.EvaluateCourseTrialProblemAsync</code>).
+    <br>&bull; Populates <code>CorrectAnswerText</code> on every <code>CourseTrialItemResultVm</code> so wrong tasks always reveal the right answer.
+    <br>&bull; Computes <code>pct = (earnedPoints * 100) / totalPoints</code> against <code>trial.PassingPercentage</code>.
+    <br>&bull; If failed: calls <code>PickDifferentRandomVariant(trial, variant.Id)</code> and persists the new <code>CurrentVariantId</code> so retaking loads a different set. Never auto-redirects on pass.</small>
+  </div>
+</div>
+</section>
+
+<section id="infra" class="c">
+<span class="step">Layer 3 · Infrastructure</span>
+<h2>🗄️ Embedded Catalog, JSON Persistence &amp; Judge Adapter</h2>
+
+<div class="twocol">
+  <div class="soft-gold">
+    <h3><code>JsonAdventureCatalog.cs</code></h3>
+    <p>In <code>CpHub.Modules.KidsAdventure.csproj</code>, <code>&lt;EmbeddedResource Include="Infrastructure\Data\*.json" /&gt;</code> compiles all JSON content right into the module DLL.</p>
+    <ul>
+      <li><code>world.json</code> &rarr; <code>introBeats</code>, <code>places</code>, <code>companions</code>.</li>
+      <li><code>course1-quests.json</code>, <code>course2-quests.json</code>, <code>course3-quests.json</code> &rarr; 13 quests ordered by <code>(PlaceId, Order)</code>.</li>
+      <li><code>course-trials.json</code> &rarr; 3 trials &times; 3 random variants + 3 transition stories.</li>
+      <li><code>village.json</code> &amp; <code>training-hall.json</code> &rarr; village theory &amp; 3 IDE letters.</li>
+    </ul>
+  </div>
+
+  <div class="soft-blue">
+    <h3><code>FileKidsRepository.cs</code> &amp; <code>InMemoryKidsRepository.cs</code></h3>
+    <p><code>FileKidsRepository</code> serializes a root <code>Snapshot</code> object into <code>App_Data/kids-adventure.json</code> inside a mutual-exclusion <code>Lock _gate</code>:</p>
+    <pre><code>Snapshot {
+  Profiles:       List&lt;KidAdventureProfile&gt;
+  Progress:       List&lt;QuestProgressRecord&gt;
+  CourseTrials:   List&lt;CourseTrialProgressRecord&gt;
+  Notes:          List&lt;KidNote&gt;
+  MentorQuestions:List&lt;KidMentorQuestion&gt;
+  CommunityPosts: List&lt;KidCommunityPostRecord&gt;
+}</code></pre>
+    <p>Upserts merge monotonically (<code>Math.Max(existing.Stars, record.Stars)</code>, <code>existing.Passed || record.Passed</code>) so retaking a spell or trial never erases prior mastery.</p>
+  </div>
+</div>
+
+<h3><code>KidsJudgeAdapter.cs</code> &mdash; Exact Live Judge Plug-In Behavior</h3>
+<p><code>KidsJudgeAdapter</code> resolves <code>IJudgeService?</code> and <code>IProblemCatalog?</code> lazily from <code>IServiceProvider</code> (no compile-time dependency on <code>CpHub.Modules.Judge</code>, respecting architecture boundaries):</p>
+<div class="twocol">
+  <div class="soft-green">
+    <h3>When <code>IJudgeService</code> IS Registered</h3>
+    <ul>
+      <li><b>Spells (<code>EvaluateSpellAsync</code>):</b> replaces <code>{{BLANK_i}}</code> into <code>FullCodeTemplate</code> and calls <code>judge.RunAsync</code> per <code>SpellTestCase</code>, comparing whitespace-normalized tokens.</li>
+      <li><b>Training Hall Submit (<code>EvaluateTrainingAsync</code>):</b> looks up problem slug in <code>IProblemCatalog</code>; calls <code>judge.SubmitAsync</code> and forwards real <code>SubmissionResult.Tests</code> (or falls back to <code>judge.RunAsync</code> &rarr; <code>TestResult("Sample test", verdict, timeMs, false)</code>).</li>
+      <li><b>Course 3 IDE (<code>EvaluateCourseTrialProblemAsync</code>):</b> calls <code>judge.RunAsync</code> with <code>SampleInput</code> and compares output tokens against <code>ExpectedOutput</code>.</li>
+    </ul>
+  </div>
+  <div class="soft-red">
+    <h3>When <code>IJudgeService</code> is <code>null</code> (Pre-Judge Mode)</h3>
+    <ul>
+      <li><b>Spells:</b> validates filled blanks deterministically against <code>SpellBlankSlot.ExpectedValue</code>.</li>
+      <li><b>Training / Course Trial Code:</b> checks offline C++ structural patterns in <code>CheckLocalTrainingSolution</code> / <code>CheckLocalTrialProblem</code>.</li>
+      <li>Sets <code>UsedLiveJudge = false</code> and <code>Tests = null</code> &mdash; zero fake <code>Test 1 / 12 ms</code> verdicts are ever fabricated in C# or Razor.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section id="web" class="d">
+<span class="step">Layer 4 · Web, Views &amp; JS</span>
+<h2>🌐 <code>KidsController.cs</code>, Views &amp; Client Scripts</h2>
+<p><code>KidsController</code> calls <code>IKidsAdventurePages</code> and returns either Razor views (under <code>CpHub.Web/Themes/Default/Views/Kids/</code>) or JSON for live interactive panels. <code>OnActionExecuted</code> extracts <code>Status.Stars</code> and <code>Status.Lives</code> into <code>HttpContext.Items</code> for <code>KidsNavBar</code>.</p>
+
+<div class="tablewrap">
+<table>
+  <thead>
+    <tr><th>HTTP Route</th><th>Action &rarr; Service Call</th><th>Behavior &amp; View / JSON</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>GET /kids?place=...</code></td><td><code>World</code> &rarr; <code>GetWorldMapAsync</code></td><td>Persists clicked <code>place</code>, positions pointing mascot, loads quests &amp; Course Trial status &rarr; <code>World.cshtml</code>.</td></tr>
+    <tr><td><code>GET /kids/intro</code> &amp; <code>POST /kids/intro/complete</code></td><td><code>Intro</code> / <code>CompleteIntro</code></td><td>4-beat opening story slider &rarr; marks <code>IntroSeen = true</code> and returns to <code>/kids</code>.</td></tr>
+    <tr><td><code>GET /kids/quests/{slug}/scene</code></td><td><code>Scene</code> &rarr; <code>GetSceneAsync</code></td><td>Responsive theater (<code>.kids-theater</code>, <code>object-fit: contain</code>) &rarr; <code>Scene.cshtml</code>.</td></tr>
+    <tr><td><code>GET /kids/quests/{slug}/manuscript</code> &amp; <code>POST .../note</code></td><td><code>Manuscript</code> / <code>SaveNote</code></td><td>Renders sections, SVG diagrams, resources, optional 0-lives <code>ReviewNotice</code> &amp; AJAX sticky-note autosave &rarr; <code>Manuscript.cshtml</code>.</td></tr>
+    <tr><td><code>GET /kids/quests/{slug}/puzzle</code> &amp; <code>POST .../puzzle/check</code></td><td><code>Puzzle</code> / <code>CheckPuzzle</code></td><td>3 pre-code questions checked asynchronously via JSON before unlocking the Spell button &rarr; <code>Puzzle.cshtml</code>.</td></tr>
+    <tr><td><code>GET /kids/quests/{slug}/spell</code> &amp; <code>POST .../run|hint|riddle</code></td><td><code>Spell</code>, <code>RunSpell</code>, <code>Hint</code>, <code>Riddle</code></td><td>Redirects to <code>Manuscript?review=lives</code> on first 0-lives drop; AJAX <code>Riddle</code> updates stars &amp; review badge live &rarr; <code>Spell.cshtml</code>.</td></tr>
+    <tr><td><code>GET /kids/courses/{placeSlug}/trial</code></td><td><code>CourseTrial</code> &rarr; <code>GetCourseTrialAsync</code></td><td>Loads or rotates active random test variant (<code>?retake=true</code> forces a different variant) &rarr; <code>CourseTrial.cshtml</code>.</td></tr>
+    <tr><td><code>POST /kids/courses/{placeSlug}/trial/run</code></td><td><code>RunCourseTrialCode</code> &rarr; <code>RunCourseTrialProblemAsync</code></td><td>Shared <code>_IdeShell</code> <b>Run</b> handler returning JSON <code>output</code> + real Judge <code>tests</code> (when connected).</td></tr>
+    <tr><td><code>POST /kids/courses/{placeSlug}/trial/submit</code></td><td><code>SubmitCourseTrial</code> &rarr; <code>SubmitCourseTrialAsync</code></td><td>Stays on <code>CourseTrial.cshtml</code> with score summary, per-task right/wrong flags, right answers shown, and manual navigation links.</td></tr>
+    <tr><td><code>GET /kids/courses/{placeSlug}/story</code></td><td><code>CourseStory</code> &rarr; <code>GetCourseTransitionStoryAsync</code></td><td>Accessible once trial passes; plays 3-beat linking story leading to the next world &rarr; <code>CourseStory.cshtml</code>.</td></tr>
+    <tr><td><code>GET /kids/backpack</code>, <code>/kids/village</code>, <code>/kids/training/{slug?}</code>, <code>/kids/community</code>, <code>/kids/ask-mentor</code></td><td>Corresponding read/write actions</td><td>Persisted Backpack library, Village concepts, Practice-layout Training Hall (<code>_CardRow</code> + <code>_IdeShell</code>), Kids Community posts, and Mentor Q&amp;A threads.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Client Plumbings: <code>theme.js</code> vs <code>kids.js</code> + <code>kids.css</code></h3>
+<ul>
+  <li><b><code>theme.js</code> (Shared UI Kit behavior):</b> powers <code>_IdeShell.cshtml</code>'s C++ syntax highlighter overlay (<code>highlightCpp</code>), line-number gutter sync, <code>Tab</code>/<code>Shift+Tab</code> &amp; auto-brace <code>Enter</code> indentation, cursor tracker (<code>Ln X, Col Y</code>), <code>Zen</code> fullscreen toggle, and console tab switching.</li>
+  <li><b><code>kids.js</code> (Kids module behavior):</b> powers <code>initSlideDeck</code> (Story/Scene/Transition sliders + arrow keys), debounced note saving, multi-question puzzle unlock tracking, multi-blank chip previews on Spell &amp; CourseTrial, live AJAX Master's Riddle updates, map smooth-scroll to <code>[data-selected-stop]</code>, and shared <code>wireIdeRun</code> + <code>renderVerdicts</code> for Training Hall and Course 3 IDE panels.</li>
+  <li><b><code>kids.css</code> (Theme-safe styling):</b> strictly references variables from <code>tokens.css</code> (zero literal hex or named colors) and manages responsive breakpoints for <code>.kids-theater</code>, <code>.kids-spell-theater</code>, map pointer animations, and Course Trial result highlights.</li>
+</ul>
+</section>
+
+<section id="tests">
+<span class="step">Quality &amp; Verification</span>
+<h2>🧪 Automated Test Coverage</h2>
+<div class="twocol">
+  <div class="soft-green">
+    <h3><code>CpHub.Architecture.Tests</code> (4 checks)</h3>
+    <ul>
+      <li>Enforces zero cross-module project references.</li>
+      <li>Scans all <code>.cshtml</code> files for forbidden inline <code>style=</code> attributes or hex literals.</li>
+      <li>Scans all non-token <code>.css</code> files (including <code>kids.css</code>) for raw hex/color literals.</li>
+      <li>Verifies every public <code>*Vm</code> record in <code>KidsViewModels.cs</code> is documented in the module <code>README.md</code>.</li>
+    </ul>
+  </div>
+  <div class="soft-blue">
+    <h3><code>CpHub.Modules.KidsAdventure.Tests</code> (22 facts/theories)</h3>
+    <ul>
+      <li>Validates all 13 quest manuscripts (&ge; 3 sections, Diagrams, Types/Functions mastery, HTTPS resources, 3 puzzle questions, 3 blanks) + 3 trials &times; 3 variants.</li>
+      <li>Tests sequential unlocks, Course Trial gating &amp; random variant rotation on fail, Transition Story unlock, zero-lives one-time manuscript redirect, Hope Light cap at 80%, Training Hall IDE, Ask Mentor persistence, Community posts, Map selection persistence, and live <code>IJudgeService</code> delegation.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<footer>CP Hub · Kids Adventure Technical &amp; Code Reference · Matches <code>CpHub.Modules.KidsAdventure</code></footer>
+</main>
+</body>
+</html>

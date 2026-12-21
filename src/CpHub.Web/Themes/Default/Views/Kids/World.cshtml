@@ -1,0 +1,259 @@
+@using CpHub.Modules.KidsAdventure.Domain
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.WorldMapVm
+@{
+    ViewData["Title"] = "My adventure";
+}
+
+@await Html.PartialAsync("_StatusBanner", Model.Status)
+
+@if (Model.ShowIntroPrompt)
+{
+  <div class="kids-intro-banner mb-3">
+    <div class="kids-intro-banner__body">
+      <span class="kids-badge-info">New adventure</span>
+      <div>
+        <strong>See how Sidi-Bou-Cat arrived in the Medina!</strong>
+        <p class="mb-0 small text-muted">Watch the short 4-scene story — skippable and replayable anytime.</p>
+      </div>
+    </div>
+    <div class="kids-intro-banner__actions">
+      <a href="/kids/intro" class="btn--brand btn-sm">Watch story</a>
+      <form method="post" action="/kids/intro/complete" class="d-inline">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-sm btn-outline-secondary">Skip</button>
+      </form>
+    </div>
+  </div>
+}
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-7">
+    <section class="kids-world-panel" aria-label="Scrollable world map">
+      <div class="kids-world-panel__header">
+        <div>
+          <h1 class="h3 mb-1">The world</h1>
+          <p class="text-muted small mb-0">Scroll down to travel. New places keep appearing.</p>
+        </div>
+      </div>
+
+      <div class="kids-world-scroll" tabindex="0" data-world-map aria-label="Vertical adventure path">
+        <div class="kids-path-track">
+          <svg class="kids-path-svg" viewBox="0 0 260 940" fill="none" aria-hidden="true">
+            <path d="M130 45 C195 120, 70 185, 135 260 C195 335, 70 405, 130 480 C195 555, 70 625, 130 700 C190 775, 95 835, 130 895"
+                  class="kids-path-svg__line" />
+          </svg>
+
+          @for (var i = 0; i < Model.Places.Count; i++)
+          {
+            var place = Model.Places[i];
+            var sideClass = i % 2 == 0 ? "kids-stop--left" : "kids-stop--right";
+            var selectedStopClass = place.IsCurrent ? "kids-stop--selected" : "";
+            var nodeStateClass = place.Kind == PlaceKind.Village
+                ? "kids-node--village"
+                : place.IsUnlocked
+                    ? (place.IsCompleted ? "kids-node--done" : "kids-node--active")
+                    : "kids-node--locked";
+            var nodeRingClass = place.IsCurrent ? "kids-node--selected" : "";
+
+            <div class="kids-stop @sideClass @selectedStopClass"
+                 id="@(place.Id == 1 ? "place-medina" : $"place-{place.Slug}")"
+                 @(place.IsCurrent ? "data-selected-stop" : null)>
+              <div class="kids-stop__marker">
+                @if (place.IsCurrent)
+                {
+                  <div class="kids-stop__cat kids-stop__cat--pointing" aria-label="Sidi-Bou-Cat is pointing at @place.Title">
+                    @await Html.PartialAsync("_Mascot", "sidi-bou-cat")
+                    <span class="kids-stop__pointer" aria-hidden="true">&rarr;</span>
+                  </div>
+                }
+
+                @if (!string.IsNullOrEmpty(place.Url))
+                {
+                  <a href="@place.Url"
+                     class="kids-node @nodeStateClass @nodeRingClass"
+                     aria-current="@(place.IsCurrent ? "location" : null)"
+                     aria-label="@place.Title — @place.Subtitle">
+                    @if (place.Kind == PlaceKind.Village)
+                    {
+                      <img src="~/theme/assets/kids/home-village.svg" alt="" class="kids-node__icon" />
+                    }
+                    else if (!place.IsUnlocked)
+                    {
+                      <img src="~/theme/assets/kids/padlock.svg" alt="" class="kids-node__icon" />
+                    }
+                    else
+                    {
+                      <span>@place.Order</span>
+                    }
+                  </a>
+                }
+                else
+                {
+                  <div class="kids-node @nodeStateClass" aria-label="@place.Title (locked)">
+                    @if (place.Kind == PlaceKind.Village)
+                    {
+                      <img src="~/theme/assets/kids/home-village.svg" alt="" class="kids-node__icon" />
+                    }
+                    else if (!place.IsUnlocked)
+                    {
+                      <img src="~/theme/assets/kids/padlock.svg" alt="" class="kids-node__icon" />
+                    }
+                    else
+                    {
+                      <span>@place.Order</span>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="kids-stop__card @(place.IsUnlocked ? "" : "kids-stop__card--locked") @(place.IsCurrent ? "kids-stop__card--selected" : "")">
+                @if (!string.IsNullOrEmpty(place.Url))
+                {
+                  <a href="@place.Url" class="kids-stop__link">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="kids-stop__title">@place.Title</span>
+                      @if (place.IsCurrent)
+                      {
+                        <span class="kids-badge-highlight">Selected</span>
+                      }
+                    </div>
+                    <span class="kids-stop__sub">@place.Subtitle</span>
+                  </a>
+                }
+                else
+                {
+                  <span class="kids-stop__title">@place.Title</span>
+                  <span class="kids-stop__sub">@place.Subtitle</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="kids-world-panel__fade" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <div class="col-lg-5">
+    <section class="kids-card mb-4" aria-label="Quests in current place">
+      <div class="kids-place-eyebrow">Place @Model.CurrentPlaceOrder</div>
+      <h2 class="h4 mb-3">@Model.CurrentPlaceTitle</h2>
+
+      <div class="kids-quest-list">
+        @foreach (var q in Model.CurrentPlaceQuests)
+        {
+          var rowClass = q.StateKey switch
+          {
+              "done" => "kids-quest-row--done",
+              "next" => "kids-quest-row--next",
+              _ => "kids-quest-row--locked"
+          };
+
+          if (q.Url is not null)
+          {
+            <a href="@q.Url" class="kids-quest-row @rowClass">
+              <span class="kids-quest-row__title">
+                @q.StoryTitle
+                @if (q.IsBoss)
+                {
+                  <span class="kids-boss-pill">Boss</span>
+                }
+              </span>
+              <span class="kids-quest-row__status">@q.StatusLabel</span>
+            </a>
+          }
+          else
+          {
+            <div class="kids-quest-row @rowClass" aria-disabled="true">
+              <span class="kids-quest-row__title">@q.StoryTitle</span>
+              <span class="kids-quest-row__status">@q.StatusLabel</span>
+            </div>
+          }
+        }
+      </div>
+
+      @if (Model.CurrentCourseTrial is { } trial)
+      {
+        var trialRowClass = trial.IsPassed
+            ? "kids-trial-banner--done"
+            : trial.IsUnlocked
+                ? "kids-trial-banner--ready"
+                : "kids-trial-banner--locked";
+        <div class="kids-trial-banner @trialRowClass mt-3">
+          <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
+            <div>
+              <span class="kids-badge-info">@trial.FormatBadge</span>
+              <h3 class="h6 mt-1 mb-0">@trial.TrialTitle</h3>
+            </div>
+            @if (trial.IsPassed)
+            {
+              <span class="kids-badge-done">Passed (@trial.BestScore / @trial.TotalPoints)</span>
+            }
+            else if (trial.IsUnlocked)
+            {
+              <span class="kids-badge-highlight">Required to unlock next course</span>
+            }
+            else
+            {
+              <span class="small text-muted fw-semibold">Locked</span>
+            }
+          </div>
+
+          @if (!trial.IsUnlocked)
+          {
+            <p class="small text-muted mb-0">Finish every quest above to unlock the final course test.</p>
+          }
+          else
+          {
+            <div class="d-flex gap-2 flex-wrap mt-2">
+              <a href="@trial.TrialUrl" class="btn--brand btn-sm">
+                @(trial.IsPassed ? "Retake course test" : "Take course test →")
+              </a>
+              @if (trial.StoryUrl is not null)
+              {
+                <a href="@trial.StoryUrl" class="btn btn-sm btn-outline-secondary">Watch transition story &rarr;</a>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <div class="mt-3 pt-2 border-top d-flex align-items-center justify-content-between gap-2 flex-wrap">
+        <span class="small text-muted">@Model.TrainingHallNote</span>
+        @if (Model.TrainingHallUnlocked)
+        {
+          <a href="/kids/training" class="btn--brand btn-sm">Open Training hall</a>
+        }
+        else
+        {
+          <a href="/kids/training" class="btn btn-sm btn-outline-secondary">Preview hall</a>
+        }
+      </div>
+    </section>
+
+    <section class="kids-card" aria-label="The party">
+      <h2 class="h5 mb-3">The party</h2>
+      <div class="kids-party-grid mb-3">
+        @foreach (var ally in Model.Party)
+        {
+          <div class="kids-party-member @(ally.IsUnlocked ? "kids-party-member--active" : "kids-party-member--locked")"
+               title="@ally.JoinNote">
+            <div class="kids-party-member__avatar">
+              @await Html.PartialAsync("_Mascot", ally.Key)
+            </div>
+            <div class="kids-party-member__meta">
+              <span class="kids-party-member__name">@ally.Name</span>
+              <span class="kids-party-member__role">@(ally.IsUnlocked ? ally.Role : "Joins later")</span>
+            </div>
+          </div>
+        }
+      </div>
+      <p class="small text-muted mb-0">@Model.PartySummary</p>
+    </section>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="~/theme/js/kids/kids.js"></script>
+}

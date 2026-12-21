@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" fill="none">
+  <rect width="640" height="245" rx="16" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="2"/>
+
+  <!-- Card 1: Quotes vs Math -->
+  <rect x="18" y="18" width="296" height="209" rx="12" fill="#FFF4CC" stroke="#F4B400" stroke-width="2"/>
+  <text x="166" y="42" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E2430">Quotes "..." vs No Quotes</text>
+
+  <rect x="32" y="56" width="268" height="36" rx="8" fill="#1E2430"/>
+  <text x="44" y="79" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#F4B400">cout &lt;&lt; "2 + 3" &lt;&lt; endl;</text>
+  <rect x="32" y="96" width="268" height="30" rx="6" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="1.5"/>
+  <text x="44" y="116" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#5E6878">Screen:</text>
+  <text x="98" y="116" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1E2430">2 + 3</text>
+  <text x="158" y="116" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#5E6878">(exact text!)</text>
+
+  <rect x="32" y="138" width="268" height="36" rx="8" fill="#1E2430"/>
+  <text x="44" y="161" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#1E9E5A">cout &lt;&lt; 2 + 3 &lt;&lt; endl;</text>
+  <rect x="32" y="178" width="268" height="30" rx="6" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="1.5"/>
+  <text x="44" y="198" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#5E6878">Screen:</text>
+  <text x="98" y="198" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#167A44">5</text>
+  <text x="122" y="198" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#167A44">(calculates math!)</text>
+
+  <!-- Card 2: No endl vs endl -->
+  <rect x="328" y="18" width="294" height="209" rx="12" fill="#E8F0FB" stroke="#1A73C8" stroke-width="2"/>
+  <text x="475" y="42" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1A73C8">What happens without endl?</text>
+
+  <rect x="342" y="56" width="266" height="44" rx="8" fill="#1E2430"/>
+  <text x="352" y="74" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#FFFFFF">cout &lt;&lt; "Hi";</text>
+  <text x="352" y="91" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#FFFFFF">cout &lt;&lt; "Cat";</text>
+  <rect x="342" y="104" width="266" height="26" rx="6" fill="#FCE6E9" stroke="#D7263D" stroke-width="1.5"/>
+  <text x="352" y="121" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#D7263D">HiCat</text>
+  <text x="405" y="121" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#D7263D">(glued on 1 line!)</text>
+
+  <rect x="342" y="138" width="266" height="44" rx="8" fill="#1E2430"/>
+  <text x="352" y="156" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#E3F4EA">cout &lt;&lt; "Hi" &lt;&lt; endl;</text>
+  <text x="352" y="173" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#E3F4EA">cout &lt;&lt; "Cat";</text>
+  <rect x="342" y="186" width="266" height="32" rx="6" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="1.5"/>
+  <text x="352" y="200" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#167A44">Hi</text>
+  <text x="352" y="213" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#167A44">Cat</text>
+  <text x="405" y="206" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#167A44">(2 neat lines!)</text>
+</svg>

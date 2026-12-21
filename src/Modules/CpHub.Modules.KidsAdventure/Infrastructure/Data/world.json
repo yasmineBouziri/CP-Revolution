@@ -1,0 +1,131 @@
+{
+  "introBeats": [
+    {
+      "title": "Space invaders at home",
+      "caption": "Alien saucers hover over Sidi-Bou-Cat's home planet, sending tricky problems that feed on despair.",
+      "mascotKey": "sidi-bou-cat",
+      "entrance": "pop",
+      "propKey": "intro-1",
+      "sceneMood": "space"
+    },
+    {
+      "title": "A fall into the Medina",
+      "caption": "Sidi-Bou-Cat tumbles through a glowing portal and lands in the ancient Medina — a city that works like a computer.",
+      "mascotKey": "sidi-bou-cat",
+      "entrance": "slide-left",
+      "propKey": "intro-2",
+      "sceneMood": "portal"
+    },
+    {
+      "title": "You are his C++ translator",
+      "caption": "Every sign in the Medina speaks only C++. With his ancestors' manuscript, you translate for him!",
+      "mascotKey": "sidi-bou-cat",
+      "entrance": "slide-right",
+      "propKey": "intro-3",
+      "sceneMood": "medina"
+    },
+    {
+      "title": "Send Hope Light home",
+      "caption": "Each problem you solve beams golden Hope Light across the stars to protect his home!",
+      "mascotKey": "sidi-bou-cat",
+      "entrance": "pop",
+      "propKey": "intro-4",
+      "sceneMood": "hopelight"
+    }
+  ],
+  "places": [
+    {
+      "id": 1,
+      "order": 1,
+      "slug": "the-medina",
+      "title": "The Medina",
+      "subtitle": "Your first C++ programs",
+      "kind": "Course",
+      "companionMascot": "sidi-bou-cat",
+      "requiredQuestId": null
+    },
+    {
+      "id": 2,
+      "order": 2,
+      "slug": "home-village",
+      "title": "Home village",
+      "subtitle": "Theory in plain words",
+      "kind": "Village",
+      "companionMascot": "sidi-bou-cat",
+      "requiredQuestId": null
+    },
+    {
+      "id": 3,
+      "order": 3,
+      "slug": "the-oasis",
+      "title": "The Oasis",
+      "subtitle": "Decisions, arrays & Tech-Fennec",
+      "kind": "Course",
+      "companionMascot": "tech-fennec",
+      "requiredQuestId": 5,
+      "requiredTrialPlaceId": 1
+    },
+    {
+      "id": 4,
+      "order": 4,
+      "slug": "desert-village",
+      "title": "Home village · Dunes",
+      "subtitle": "Edge cases & reading limits",
+      "kind": "Village",
+      "companionMascot": "tech-fennec",
+      "requiredQuestId": 5,
+      "requiredTrialPlaceId": 1
+    },
+    {
+      "id": 5,
+      "order": 5,
+      "slug": "the-island",
+      "title": "The Island",
+      "subtitle": "Functions, strings & Felfel",
+      "kind": "Course",
+      "companionMascot": "felfel",
+      "requiredQuestId": 9,
+      "requiredTrialPlaceId": 3
+    },
+    {
+      "id": 6,
+      "order": 6,
+      "slug": "more-worlds",
+      "title": "More worlds are coming",
+      "subtitle": "New places ahead",
+      "kind": "ComingSoon",
+      "companionMascot": "sidi-bou-cat",
+      "requiredQuestId": 99
+    }
+  ],
+  "companions": [
+    {
+      "key": "sidi-bou-cat",
+      "name": "Sidi-Bou-Cat",
+      "role": "Traveller",
+      "joinNote": "With you from the start — learning C++ to send hope light home.",
+      "unlockedAfterQuestId": null
+    },
+    {
+      "key": "zitouna",
+      "name": "Zitouna-bot",
+      "role": "Clock tower guardian",
+      "joinNote": "Freed from an endless clock-tower loop at the end of The Medina.",
+      "unlockedAfterQuestId": 5
+    },
+    {
+      "key": "tech-fennec",
+      "name": "Tech-Fennec",
+      "role": "Edge-case scout",
+      "joinNote": "Joins after Dune Fortress (Course 2) — always watches out for tricky boundaries.",
+      "unlockedAfterQuestId": 9
+    },
+    {
+      "key": "felfel",
+      "name": "Felfel",
+      "role": "Speedy sprinter",
+      "joinNote": "Joins after Beacon of Hope (Course 3) — learned to read the problem before rushing.",
+      "unlockedAfterQuestId": 13
+    }
+  ]
+}

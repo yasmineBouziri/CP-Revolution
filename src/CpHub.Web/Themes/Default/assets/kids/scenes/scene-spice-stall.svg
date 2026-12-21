@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="620" fill="#FFF4CC"/>
+
+  <!-- Souk stone arch frame -->
+  <rect x="0" y="0" width="1200" height="160" fill="#FFFFFF" stroke="#1E2430" stroke-width="3"/>
+  <path d="M0 160 L1200 160" stroke="#1E2430" stroke-width="3"/>
+  <!-- Striped merchant awning -->
+  <path d="M120 125 H1080 L1130 225 H70 Z" fill="#1E9E5A" stroke="#1E2430" stroke-width="3.5"/>
+  <path d="M260 125 L230 225 H350 L370 125 Z" fill="#FFFFFF"/>
+  <path d="M510 125 L495 225 H615 L625 125 Z" fill="#FFFFFF"/>
+  <path d="M760 125 L755 225 H875 L870 125 Z" fill="#FFFFFF"/>
+  <path d="M1000 125 L1015 225 H1090 L1060 125 Z" fill="#FFFFFF"/>
+
+  <!-- Wooden spice shelves behind counter -->
+  <rect x="150" y="235" width="900" height="185" rx="8" fill="#E8F0FB" stroke="#1E2430" stroke-width="3"/>
+  <line x1="150" y1="320" x2="1050" y2="320" stroke="#1E2430" stroke-width="4"/>
+
+  <!-- Spice jars labelled a and b + decorative jars -->
+  <g>
+    <rect x="235" y="252" width="54" height="64" rx="8" fill="#F4B400" stroke="#1E2430" stroke-width="2.5"/>
+    <rect x="330" y="252" width="54" height="64" rx="8" fill="#D7263D" stroke="#1E2430" stroke-width="2.5"/>
+    <rect x="465" y="244" width="84" height="72" rx="10" fill="#1E9E5A" stroke="#1E2430" stroke-width="3"/>
+    <text x="507" y="290" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="28" font-weight="bold">a</text>
+    <rect x="615" y="244" width="84" height="72" rx="10" fill="#1A73C8" stroke="#1E2430" stroke-width="3"/>
+    <text x="657" y="290" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="28" font-weight="bold">b</text>
+    <rect x="780" y="252" width="54" height="64" rx="8" fill="#F4B400" stroke="#1E2430" stroke-width="2.5"/>
+    <rect x="875" y="252" width="54" height="64" rx="8" fill="#D7263D" stroke="#1E2430" stroke-width="2.5"/>
+  </g>
+
+  <!-- Hanging brass balance scale in center -->
+  <line x1="600" y1="225" x2="600" y2="345" stroke="#1E2430" stroke-width="4"/>
+  <line x1="490" y1="345" x2="710" y2="345" stroke="#F4B400" stroke-width="6" stroke-linecap="round"/>
+  <path d="M490 345 L465 395 H515 Z" stroke="#1E2430" stroke-width="2.5" fill="none"/>
+  <path d="M710 345 L685 395 H735 Z" stroke="#1E2430" stroke-width="2.5" fill="none"/>
+  <ellipse cx="490" cy="400" rx="34" ry="8" fill="#F4B400" stroke="#1E2430" stroke-width="2.5"/>
+  <ellipse cx="710" cy="400" rx="34" ry="8" fill="#F4B400" stroke="#1E2430" stroke-width="2.5"/>
+
+  <!-- Merchant counter & colorful spice pyramids -->
+  <rect x="90" y="420" width="1020" height="90" rx="8" fill="#FFFFFF" stroke="#1E2430" stroke-width="3.5"/>
+  <!-- Saffron, Paprika, Cumin bowls -->
+  <path d="M225 420 L275 365 L325 420 Z" fill="#F4B400" stroke="#1E2430" stroke-width="2.5"/>
+  <path d="M350 420 L400 370 L450 420 Z" fill="#D7263D" stroke="#1E2430" stroke-width="2.5"/>
+  <path d="M760 420 L810 368 L860 420 Z" fill="#1E9E5A" stroke="#1E2430" stroke-width="2.5"/>
+  <path d="M885 420 L935 372 L985 420 Z" fill="#F4B400" stroke="#1E2430" stroke-width="2.5"/>
+
+  <!-- Cobblestone floor -->
+  <rect x="0" y="510" width="1200" height="110" fill="#E3E7EC" stroke="#1E2430" stroke-width="3"/>
+</svg>

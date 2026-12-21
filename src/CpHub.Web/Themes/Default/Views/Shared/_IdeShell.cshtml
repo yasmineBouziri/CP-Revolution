@@ -12,13 +12,16 @@
         Zen
       </button>
       <button type="button" class="btn--outline btn-sm" data-ide-run data-run-url="@Model.RunActionUrl">Run</button>
-      @if (Model.DemoMode)
+      @if (Model.ShowSubmitButton)
       {
-        <button type="button" class="btn--brand btn-sm" data-console-tab="verdicts">Submit</button>
-      }
-      else
-      {
-        <button type="submit" class="btn--brand btn-sm">Submit</button>
+        @if (Model.DemoMode)
+        {
+          <button type="button" class="btn--brand btn-sm" data-console-tab="verdicts">Submit</button>
+        }
+        else
+        {
+          <button type="submit" class="btn--brand btn-sm">Submit</button>
+        }
       }
     </div>
   </div>
@@ -27,7 +30,7 @@
     <div class="ide-shell__gutter" data-ide-gutter aria-hidden="true"></div>
     <div class="ide-shell__editor-wrap">
       <pre class="ide-shell__highlight" data-ide-highlight aria-hidden="true">@Model.InitialCode</pre>
-      <textarea name="sourceCode" class="ide-shell__textarea" data-ide-input
+      <textarea name="@Model.TextareaName" class="ide-shell__textarea" data-ide-input
                 spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">@Model.InitialCode</textarea>
     </div>
   </div>
@@ -51,22 +54,22 @@
     </div>
 
     <div class="ide-console__pane d-none" data-console-pane="verdicts">
-      <div class="d-flex flex-column gap-2">
-        <div class="verdict-row">
-          <span>Test 1</span>
-          <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.Accepted)" />
-          <span class="cphub-table__mono">12 ms</span>
-        </div>
-        <div class="verdict-row">
-          <span>Test 2</span>
-          <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.WrongAnswer)" />
-          <span class="cphub-table__mono">11 ms</span>
-        </div>
-        <div class="verdict-row">
-          <span>Test 3 (hidden)</span>
-          <partial name="_VerdictTag" model="new VerdictTagVm(CpHub.Contracts.Verdict.Pending)" />
-          <span class="cphub-table__mono">—</span>
-        </div>
+      <div class="d-flex flex-column gap-2" data-ide-verdicts>
+        @if (Model.Verdicts is { Count: > 0 })
+        {
+          @foreach (var test in Model.Verdicts)
+          {
+            <div class="verdict-row">
+              <span>@test.Name@(test.Hidden ? " (hidden)" : "")</span>
+              <partial name="_VerdictTag" model="new VerdictTagVm(test.Verdict)" />
+              <span class="cphub-table__mono">@test.TimeMs ms</span>
+            </div>
+          }
+        }
+        else
+        {
+          <p class="small text-muted mb-0">Submit your code to run Judge test cases.</p>
+        }
       </div>
     </div>
   </div>

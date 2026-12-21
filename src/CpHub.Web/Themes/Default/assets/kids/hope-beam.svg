@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="none">
+  <!-- Home planet & golden hope beam -->
+  <circle cx="90" cy="86" r="30" fill="#1A73C8" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M76 74 Q90 66 104 78 Q94 94 78 90 Z" fill="#1E9E5A"/>
+  <!-- Rising hope-light beam -->
+  <path d="M74 62 L58 8 H122 L106 62 Z" fill="#F4B400" opacity="0.45"/>
+  <path d="M90 12 L97 29 L115 31 L101 43 L105 60 L90 51 L75 60 L79 43 L65 31 L83 29 Z"
+        fill="#F4B400" stroke="#1E2430" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

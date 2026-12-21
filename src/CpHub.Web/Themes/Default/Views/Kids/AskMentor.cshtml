@@ -1,0 +1,125 @@
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.AskMentorVm
+@{
+    ViewData["Title"] = "Ask a mentor";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Ask a mentor</h1>
+    <p class="text-muted small mb-0">Send a private question to a CP Hub mentor and read their replies right here on this page.</p>
+  </div>
+  <a href="/kids" class="btn btn-sm btn-outline-secondary">&larr; Back to The world</a>
+</div>
+
+<partial name="_StatusBanner" model="Model.Status" />
+
+@if (Model.MentorPosted)
+{
+  <div class="kids-card kids-result-card--ok mb-4" role="status">
+    <h2 class="h6 kids-text-brand mb-1">Question sent to the mentor inbox!</h2>
+    <p class="small mb-0">Your message is saved under <strong>My mentor messages</strong> below. Come back to this page anytime to read the mentor's reply.</p>
+  </div>
+}
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-6">
+    <section class="kids-card mb-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="kids-guide__mascot">
+          @await Html.PartialAsync("_Mascot", "sidi-bou-cat")
+        </div>
+        <div>
+          <h2 class="h6 mb-1">Write a new question</h2>
+          <p class="small text-muted mb-0">Tell us which quest you are on and what happened when you ran your code!</p>
+        </div>
+      </div>
+
+      <form method="post" action="/kids/ask-mentor">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+          <label for="mentor-quest" class="form-label fw-semibold small">Which quest is this about? (optional)</label>
+          <select id="mentor-quest" name="questSlug" class="form-select">
+            <option value="">General C++ question</option>
+            @foreach (var q in Model.RecentQuests.Where(x => x.Url is not null))
+            {
+              <option value="@q.Slug">@q.Order. @q.StoryTitle (@q.StatusLabel)</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="mentor-question" class="form-label fw-semibold small">Your question</label>
+          <textarea id="mentor-question" name="question" rows="4" class="form-control" required
+                    placeholder="For example: Why did my loop stop at 2 when I wrote i &lt; 3?"></textarea>
+        </div>
+        <button type="submit" class="btn--brand">Send to mentor</button>
+      </form>
+    </section>
+
+    <section class="kids-card">
+      <h2 class="h6 mb-2">Where do I see the mentor's answer?</h2>
+      <ol class="small text-muted mb-0 ps-3 d-grid gap-1">
+        <li>Your sent questions are saved permanently in <strong>My mentor messages</strong> on this page.</li>
+        <li>Before a mentor answers, the card shows <span class="kids-badge-highlight">Waiting for mentor</span>.</li>
+        <li>As soon as a mentor replies, the badge changes to <span class="kids-badge-done">Answered</span> and their reply appears directly inside that message card.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="col-lg-6">
+    <section class="kids-card" aria-label="My mentor messages">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">My mentor messages (@Model.Questions.Count)</h2>
+        <span class="small text-muted">Answers appear here</span>
+      </div>
+
+      @if (Model.Questions.Count == 0)
+      {
+        <p class="small text-muted mb-0">
+          No messages sent yet. Use the form on the left to ask about a lesson or problem — your question and the mentor's reply will appear right here.
+        </p>
+      }
+      else
+      {
+        <div class="d-grid gap-3">
+          @foreach (var item in Model.Questions)
+          {
+            var hasReply = !string.IsNullOrWhiteSpace(item.MentorReplyText);
+            <article class="kids-mentor-thread">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <span class="kids-badge-info">
+                  @(string.IsNullOrWhiteSpace(item.QuestTitle) ? "General C++" : item.QuestTitle)
+                  &middot; @item.CreatedAtUtc.ToString("MMM d, HH:mm")
+                </span>
+                @if (hasReply)
+                {
+                  <span class="kids-badge-done">Answered by @(item.MentorName ?? "Mentor")</span>
+                }
+                else
+                {
+                  <span class="kids-badge-highlight">Waiting for mentor</span>
+                }
+              </div>
+
+              <p class="small fw-semibold mb-2">@item.QuestionText</p>
+
+              @if (hasReply)
+              {
+                <div class="kids-mentor-reply">
+                  <div class="small fw-bold kids-text-brand mb-1">@(item.MentorName ?? "Mentor")'s reply:</div>
+                  <p class="small mb-0">@item.MentorReplyText</p>
+                </div>
+              }
+              else
+              {
+                <div class="kids-mentor-pending">
+                  <span class="small text-muted">Mentor reply will appear right here once answered.</span>
+                </div>
+              }
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </div>
+</div>

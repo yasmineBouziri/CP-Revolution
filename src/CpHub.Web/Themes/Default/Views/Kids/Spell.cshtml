@@ -1,0 +1,543 @@
+@using System.Text
+@using System.Text.Encodings.Web
+@using System.Text.RegularExpressions
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.QuestSpellVm
+@{
+    ViewData["Title"] = Model.StoryTitle + " · Spell";
+    var blankDisplay = string.IsNullOrWhiteSpace(Model.CurrentChoice) ? Model.BlankPlaceholder : Model.CurrentChoice;
+    var hasMultiBlanks = Model.Blanks.Count > 0 && !string.IsNullOrWhiteSpace(Model.CodeTemplate);
+    var hasPassedEver = Model.StarsEarned >= 1;
+    var showPassVisual = Model.Passed && (!Model.JustChecked || Model.Tests.All(t => t.Passed));
+    var showFailVisual = Model.JustChecked && Model.Tests.Any(t => !t.Passed);
+    var stateClass = showPassVisual
+        ? "kids-scene-fx--pass"
+        : showFailVisual
+            ? "kids-scene-fx--fail kids-gate-stage--shut-shake"
+            : "";
+    var tabletClass = showPassVisual
+        ? "kids-gate-tablet--ok"
+        : showFailVisual
+            ? "kids-gate-tablet--fail"
+            : "";
+    var speakerLabel = Model.MascotKey switch
+    {
+        "zitouna" => "Zitouna-bot",
+        "tech-fennec" => "Tech-Fennec",
+        "felfel" => "Felfel",
+        _ => "Sidi-Bou-Cat"
+    };
+
+    string BuildCodeHtml()
+    {
+        var sb = new StringBuilder();
+        var tokens = Regex.Split(Model.CodeTemplate!, @"(\{\{BLANK_\d+\}\})");
+        foreach (var part in tokens)
+        {
+            var match = Regex.Match(part, @"^\{\{BLANK_(\d+)\}\}$");
+            if (match.Success && int.TryParse(match.Groups[1].Value, out var oneBased) && oneBased >= 1 && oneBased <= Model.Blanks.Count)
+            {
+                var slotIdx = oneBased - 1;
+                var slot = Model.Blanks[slotIdx];
+                var val = slotIdx < Model.CurrentBlankChoices.Count ? Model.CurrentBlankChoices[slotIdx] : null;
+                var text = HtmlEncoder.Default.Encode(string.IsNullOrWhiteSpace(val) ? slot.Placeholder : val);
+                sb.Append("<mark class=\"kids-spell-blank\" data-spell-blank-slot=\"")
+                  .Append(slotIdx)
+                  .Append("\">")
+                  .Append(text)
+                  .Append("</mark>");
+            }
+            else
+            {
+                sb.Append(HtmlEncoder.Default.Encode(part));
+            }
+        }
+        return sb.ToString();
+    }
+
+    var sceneAsset = Model.SceneKind switch
+    {
+        "stall" => Url.Content("~/theme/assets/kids/scenes/scene-spice-stall.svg"),
+        "lanterns" => Url.Content("~/theme/assets/kids/scenes/scene-lantern-souk.svg"),
+        "carpet" => Url.Content("~/theme/assets/kids/scenes/scene-carpet-weaver.svg"),
+        "clock-tower" => Url.Content("~/theme/assets/kids/scenes/scene-clock-tower.svg"),
+        "oasis" => Url.Content("~/theme/assets/kids/scenes/scene-oasis-crossroads.svg"),
+        "mirage" => Url.Content("~/theme/assets/kids/scenes/scene-mirage-edge.svg"),
+        "palms" => Url.Content("~/theme/assets/kids/scenes/scene-palm-grove.svg"),
+        "fortress" => Url.Content("~/theme/assets/kids/scenes/scene-dune-fortress.svg"),
+        "pier" => Url.Content("~/theme/assets/kids/scenes/scene-coral-pier.svg"),
+        "lighthouse" => Url.Content("~/theme/assets/kids/scenes/scene-lighthouse.svg"),
+        "bottle" => Url.Content("~/theme/assets/kids/scenes/scene-bottle-cove.svg"),
+        "beacon" => Url.Content("~/theme/assets/kids/scenes/scene-beacon-summit.svg"),
+        _ => Url.Content("~/theme/assets/kids/scenes/scene-medina-gate.svg")
+    };
+}
+
+<div class="kids-breadcrumb mb-3">
+  <a href="/kids">&larr; Back to The world</a>
+  <span class="text-muted">Step 4 of 4 &middot; @Model.StoryTitle</span>
+</div>
+
+<section class="kids-spell-theater mb-4" aria-label="Quest interactive scene">
+  @if (Model.SceneKind == "gate")
+  {
+    var gateStageClass = showPassVisual
+        ? "kids-gate-stage--open"
+        : showFailVisual
+            ? "kids-gate-stage--shut-shake"
+            : "";
+    <div class="kids-gate-stage @gateStageClass" data-gate-stage>
+      <img src="~/theme/assets/kids/scenes/medina-gate-backdrop.svg" alt="The Medina Gate archway" class="kids-spell-theater__bg" />
+      <div class="kids-gate-light" aria-hidden="true"></div>
+      <div class="kids-gate-doors" aria-hidden="true">
+        <img src="~/theme/assets/kids/scenes/medina-door-left.svg" alt="" class="kids-gate-door kids-gate-door--left" />
+        <img src="~/theme/assets/kids/scenes/medina-door-right.svg" alt="" class="kids-gate-door kids-gate-door--right" />
+      </div>
+      <div class="kids-gate-dust kids-gate-dust--left" aria-hidden="true">
+        <img src="~/theme/assets/kids/scenes/dust-cloud.svg" alt="" class="kids-gate-dust__img" />
+      </div>
+      <div class="kids-gate-dust kids-gate-dust--right" aria-hidden="true">
+        <img src="~/theme/assets/kids/scenes/dust-cloud.svg" alt="" class="kids-gate-dust__img" />
+      </div>
+      <div class="kids-gate-tablet @tabletClass" data-gate-tablet aria-live="polite">
+        <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Gate opened!" : showFailVisual ? "Gate stayed shut" : "Gate lock")</div>
+        <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+      </div>
+      <div class="kids-spell-theater__actor kids-anim-pop">
+        @await Html.PartialAsync("_Mascot", Model.MascotKey)
+      </div>
+    </div>
+  }
+  else
+  {
+    <div class="kids-spell-theater__backdrop-stage @stateClass" data-gate-stage>
+      <img src="@sceneAsset" alt="@Model.StoryTitle scene" class="kids-spell-theater__bg" />
+
+      @if (Model.SceneKind == "lanterns")
+      {
+        <div class="kids-lantern-overlay" aria-label="Five hanging lanterns">
+          @for (var i = 0; i < 5; i++)
+          {
+            var isLit = i < Model.LitLanternCount;
+            <div class="kids-lantern-item">
+              <div class="kids-lantern-cord" aria-hidden="true"></div>
+              <div class="kids-lantern-orb @(isLit ? "kids-lantern-orb--lit kids-anim-pop" : "kids-lantern-orb--dim")">@i</div>
+            </div>
+          }
+        </div>
+      }
+      else if (Model.SceneKind == "stall")
+      {
+        <div class="kids-fx-stage-center">
+          <div class="kids-scale-beam @(showPassVisual ? "kids-scale-beam--balanced" : showFailVisual ? "kids-scale-beam--tilted" : "")">
+            <span class="kids-scale-pan">a = 3</span>
+            <span class="kids-scale-fulcrum">@(showPassVisual ? "=" : "?")</span>
+            <span class="kids-scale-pan">b = 5</span>
+          </div>
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Scale balanced!" : showFailVisual ? "Scale tipped!" : "Spice scale")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+      else if (Model.SceneKind == "carpet")
+      {
+        <div class="kids-fx-stage-center">
+          <div class="kids-loom-rows">
+            <span class="kids-loom-row @(showPassVisual ? "kids-loom-row--lit" : "")">+1</span>
+            <span class="kids-loom-row @(showPassVisual ? "kids-loom-row--lit" : "")">+2</span>
+            <span class="kids-loom-row @(showPassVisual ? "kids-loom-row--lit" : "")">+3</span>
+            <span class="kids-loom-row @(showPassVisual ? "kids-loom-row--lit" : "")">+4</span>
+          </div>
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Pattern complete!" : showFailVisual ? "Thread count off" : "Loom total")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+      else if (Model.SceneKind == "clock-tower")
+      {
+        <div class="kids-fx-stage-center">
+          <div class="kids-gear-steps">
+            <span class="kids-gear-chip @(showPassVisual ? "kids-gear-chip--lit" : "")">8</span>
+            <span class="kids-gear-arrow">&rarr;</span>
+            <span class="kids-gear-chip @(showPassVisual ? "kids-gear-chip--lit" : "")">4</span>
+            <span class="kids-gear-arrow">&rarr;</span>
+            <span class="kids-gear-chip @(showPassVisual ? "kids-gear-chip--lit" : "")">2</span>
+            <span class="kids-gear-arrow">&rarr;</span>
+            <span class="kids-gear-chip @(showPassVisual ? "kids-gear-chip--lit" : "")">1</span>
+          </div>
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Gears settled!" : showFailVisual ? "Gears jammed!" : "Gear counter")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+      else if (Model.SceneKind == "oasis")
+      {
+        <div class="kids-fx-stage-center">
+          <div class="kids-trail-signs">
+            <span class="kids-trail-sign @(showPassVisual ? "kids-trail-sign--go" : "")">&larr; Oasis (water &ge; 5)</span>
+            <span class="kids-trail-sign @(showFailVisual ? "kids-trail-sign--stop" : "")">Rest &rarr;</span>
+          </div>
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Oasis trail open!" : showFailVisual ? "Wrong trail!" : "water = 5")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+      else if (Model.SceneKind == "mirage")
+      {
+        <div class="kids-mirage-veil @(showPassVisual ? "kids-mirage-veil--clear" : "")" aria-hidden="true"></div>
+        <div class="kids-fx-stage-center">
+          <div class="kids-trail-signs">
+            <span class="kids-trail-sign @(showPassVisual ? "kids-trail-sign--go" : "")">temp &le; 40</span>
+            <span class="kids-trail-sign @(showPassVisual ? "kids-trail-sign--go" : "")">wind &lt; 20</span>
+          </div>
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Mirage cleared!" : showFailVisual ? "Bridge unstable!" : "Bridge rules")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+      else if (Model.SceneKind == "palms")
+      {
+        <div class="kids-fx-stage-center">
+          <div class="kids-array-strip">
+            <span class="kids-array-cell">[0]=12</span>
+            <span class="kids-array-cell">[1]=8</span>
+            <span class="kids-array-cell @(showPassVisual ? "kids-array-cell--hit" : "")">[2]=25</span>
+            <span class="kids-array-cell">[3]=4</span>
+            <span class="kids-array-cell @(showPassVisual ? "kids-array-cell--hit" : "")">[4]=15</span>
+          </div>
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Right baskets!" : showFailVisual ? "Wrong index!" : "dates[5]")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+      else if (Model.SceneKind == "fortress")
+      {
+        <div class="kids-fx-stage-center">
+          <div class="kids-array-strip">
+            <span class="kids-array-cell">4</span>
+            <span class="kids-array-cell">19</span>
+            <span class="kids-array-cell">7</span>
+            <span class="kids-array-cell @(showPassVisual ? "kids-array-cell--hit" : "")">25 ★</span>
+            <span class="kids-array-cell">11</span>
+          </div>
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Fortress unlocked!" : showFailVisual ? "Shield check failed" : "Strongest shield")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+      else if (Model.SceneKind == "pier")
+      {
+        <div class="kids-fx-stage-center">
+          <div class="kids-boat-badge @(showPassVisual ? "kids-boat-badge--sail" : "")">Boat #14 @(showPassVisual ? "→ Sail!" : "")</div>
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Even boat cleared!" : showFailVisual ? "Pier blocked!" : "Even boats only")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+      else if (Model.SceneKind == "lighthouse")
+      {
+        <div class="kids-lighthouse-beam @(showPassVisual ? "kids-lighthouse-beam--on" : "")" aria-hidden="true"></div>
+        <div class="kids-fx-stage-center">
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Beacon doubled: 6 -> 12!" : showFailVisual ? "Crystal dimmed!" : "boost(6)")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+      else if (Model.SceneKind == "bottle")
+      {
+        <div class="kids-fx-stage-center">
+          <div class="kids-array-strip">
+            <span class="kids-array-cell @(showPassVisual ? "kids-array-cell--hit" : "")">d</span>
+            <span class="kids-array-cell">j</span>
+            <span class="kids-array-cell">e</span>
+            <span class="kids-array-cell">r</span>
+            <span class="kids-array-cell">b</span>
+            <span class="kids-array-cell @(showPassVisual ? "kids-array-cell--hit" : "")">a</span>
+          </div>
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Cork popped!" : showFailVisual ? "Bottle sealed!" : "string s = \"djerba\"")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+      else if (Model.SceneKind == "beacon")
+      {
+        <div class="kids-lighthouse-beam @(showPassVisual ? "kids-lighthouse-beam--on" : "")" aria-hidden="true"></div>
+        <div class="kids-fx-stage-center">
+          <div class="kids-array-strip">
+            <span class="kids-array-cell @(showPassVisual ? "kids-array-cell--hit" : "")">S ★</span>
+            <span class="kids-array-cell">.</span>
+            <span class="kids-array-cell @(showPassVisual ? "kids-array-cell--hit" : "")">S ★</span>
+            <span class="kids-array-cell @(showPassVisual ? "kids-array-cell--hit" : "")">S ★</span>
+            <span class="kids-array-cell">.</span>
+          </div>
+          <div class="kids-gate-tablet @tabletClass" data-gate-tablet>
+            <div class="kids-gate-tablet__eyebrow">@(showPassVisual ? "Grand Beacon blazing!" : showFailVisual ? "Beacon flickered!" : "sky = \"S.SS.\"")</div>
+            <pre class="kids-gate-tablet__text">@Model.DoorDisplayText</pre>
+          </div>
+        </div>
+      }
+
+      @if (showFailVisual)
+      {
+        <div class="kids-gate-dust kids-gate-dust--left" aria-hidden="true">
+          <img src="~/theme/assets/kids/scenes/dust-cloud.svg" alt="" class="kids-gate-dust__img" />
+        </div>
+        <div class="kids-gate-dust kids-gate-dust--right" aria-hidden="true">
+          <img src="~/theme/assets/kids/scenes/dust-cloud.svg" alt="" class="kids-gate-dust__img" />
+        </div>
+      }
+
+      <div class="kids-spell-theater__actor kids-anim-pop">
+        @await Html.PartialAsync("_Mascot", Model.MascotKey)
+      </div>
+      @if (showPassVisual && Model.SceneKind is "clock-tower" or "fortress" or "beacon")
+      {
+        <div class="kids-spell-theater__ally kids-anim-slide-right">
+          @await Html.PartialAsync("_Mascot", "sidi-bou-cat")
+        </div>
+      }
+    </div>
+  }
+
+  <div class="kids-theater__scrim" aria-hidden="true"></div>
+  <div class="kids-spell-theater__subtitles">
+    <div class="kids-theater__sub-tag">@speakerLabel</div>
+    <p class="kids-theater__sub-line kids-pre-line mb-0">@Model.MascotPrompt</p>
+  </div>
+</section>
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-7">
+    <section class="kids-card mb-3" data-spell-panel data-spell-multi="@(hasMultiBlanks ? "true" : "false")" aria-label="Spell scroll">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h2 class="h5 mb-0">Spell scroll</h2>
+        @if (hasPassedEver)
+        {
+          <div class="d-flex gap-2">
+            @if (Model.RetakeUrl is not null)
+            {
+              <a href="@Model.RetakeUrl" class="btn btn-sm btn-outline-secondary">Retake spell</a>
+            }
+            @if (Model.PuzzleUrl is not null)
+            {
+              <a href="@Model.PuzzleUrl" class="btn btn-sm btn-outline-secondary">Retake puzzle</a>
+            }
+          </div>
+        }
+      </div>
+
+      <form method="post" action="@Model.RunUrl" data-spell-form>
+        @Html.AntiForgeryToken()
+
+        @if (hasMultiBlanks)
+        {
+          <div class="kids-spell-code mb-3">
+            <pre class="kids-spell-code__pre"><code>@Html.Raw(BuildCodeHtml())</code></pre>
+          </div>
+
+          <div class="d-grid gap-3 mb-3">
+            @for (var slotIdx = 0; slotIdx < Model.Blanks.Count; slotIdx++)
+            {
+              var slot = Model.Blanks[slotIdx];
+              var currentSlotVal = slotIdx < Model.CurrentBlankChoices.Count ? Model.CurrentBlankChoices[slotIdx] : null;
+              <div class="kids-spell-slot-group" data-spell-slot-group="@slotIdx">
+                <input type="hidden" name="blankValues" value="@currentSlotVal" data-spell-slot-input="@slotIdx" />
+                <div class="small fw-bold mb-2">@slot.Label</div>
+                <div class="kids-choice-row" role="group" aria-label="@slot.Label">
+                  @foreach (var choice in slot.Choices)
+                  {
+                    var active = string.Equals(choice, currentSlotVal, StringComparison.Ordinal);
+                    <button type="button"
+                            class="kids-choice-chip @(active ? "kids-choice-chip--active" : "")"
+                            data-spell-multi-choice="@choice"
+                            data-slot-index="@slotIdx"
+                            aria-pressed="@(active ? "true" : "false")">
+                      @choice
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+        else
+        {
+          <input type="hidden" name="answerValue" value="@Model.CurrentChoice" data-spell-input />
+
+          <div class="kids-spell-code mb-3">
+            <pre class="kids-spell-code__pre"><code>@Model.CodeBeforeBlank<mark class="kids-spell-blank" data-spell-blank>@blankDisplay</mark>@Model.CodeAfterBlank</code></pre>
+          </div>
+
+          <div class="kids-choice-row mb-3" role="group" aria-label="Spell answer chips">
+            @foreach (var choice in Model.Choices)
+            {
+              var active = string.Equals(choice, Model.CurrentChoice, StringComparison.Ordinal);
+              <button type="button"
+                      class="kids-choice-chip @(active ? "kids-choice-chip--active" : "")"
+                      data-spell-choice="@choice"
+                      aria-pressed="@(active ? "true" : "false")">
+                @choice
+              </button>
+            }
+          </div>
+        }
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <button type="submit" class="btn--brand">Run spell</button>
+          <a href="@Model.ManuscriptUrl" class="btn btn-sm btn-outline-secondary">Check manuscript</a>
+        </div>
+      </form>
+    </section>
+
+    @if (!string.IsNullOrEmpty(Model.FeedbackTitle) || Model.Tests.Count > 0)
+    {
+      <section class="kids-card mb-3 @(Model.Passed ? "kids-result-card--ok" : "kids-result-card--retry")"
+               aria-live="polite" aria-label="Test results">
+        <h2 class="h6 mb-2 @(Model.Passed ? "kids-text-brand" : "")">@Model.FeedbackTitle</h2>
+        <ul class="list-unstyled mb-0 small d-grid gap-1">
+          @foreach (var t in Model.Tests)
+          {
+            <li>
+              <span class="fw-semibold">@t.Name:</span>
+              <span>@t.Message</span>
+            </li>
+          }
+        </ul>
+
+        @if (Model.Passed)
+        {
+          <div class="kids-toolbox-unlock mt-3">
+            <div class="small fw-bold">Toolbox card unlocked: @Model.ToolboxCard.Title</div>
+            <p class="small text-muted mb-2">@Model.ToolboxCard.Summary</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="/kids/backpack" class="btn btn-sm btn-outline-secondary">Open Backpack</a>
+              @if (Model.NextQuestUrl is not null)
+              {
+                <a href="@Model.NextQuestUrl" class="btn--brand btn-sm">Next: @Model.NextQuestTitle &rarr;</a>
+              }
+              @if (Model.TrainingUnlockedNow)
+              {
+                <a href="/kids/training" class="btn--brand btn-sm">Enter Training hall &rarr;</a>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    }
+  </div>
+
+  <div class="col-lg-5">
+    <section class="kids-card mb-3" data-stars-card aria-label="Stars for this quest">
+      <div class="d-flex justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h5 mb-1">Stars for this quest</h1>
+          <p class="small text-muted mb-0" data-stars-summary>
+            @if (Model.StarsEarned == 3)
+            {
+              <span>All 3 stars collected!</span>
+            }
+            else if (Model.StarsEarned == 2)
+            {
+              <span>2 stars! Solve the master's riddle below for star 3.</span>
+            }
+            else if (Model.StarsEarned == 1)
+            {
+              <span>1 star earned! Replay without hints for 2 stars.</span>
+            }
+            else
+            {
+              <span>Solve the spell to earn your first star.</span>
+            }
+          </p>
+        </div>
+
+        <div class="kids-stars-row" data-stars-row aria-label="@Model.StarsEarned of 3 stars">
+          @for (var s = 1; s <= 3; s++)
+          {
+            var lit = s <= Model.StarsEarned;
+            <svg viewBox="0 0 36 36" class="kids-star-svg @(lit ? "kids-star-svg--lit kids-anim-star-pop" : "kids-star-svg--dim")"
+                 data-star-index="@s" aria-hidden="true">
+              <path d="M18 3 L22.2 12.2 L32.2 13.4 L24.8 20.3 L26.8 30.2 L18 25.3 L9.2 30.2 L11.2 20.3 L3.8 13.4 L13.8 12.2 Z" />
+            </svg>
+          }
+        </div>
+      </div>
+    </section>
+
+    @if (hasPassedEver)
+    {
+      <section class="kids-card mb-3" data-riddle-card aria-label="Master's riddle for 3rd star">
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+          @if (Model.RiddleSolved)
+          {
+            <span class="kids-badge-done" data-riddle-badge>3rd star earned &middot; Review</span>
+          }
+          else
+          {
+            <span class="kids-badge-highlight" data-riddle-badge>Optional &middot; 3rd star</span>
+          }
+        </div>
+        <h2 class="h6 mb-2">Master's riddle</h2>
+        <p class="small mb-3 kids-pre-line">@Model.Riddle.Prompt</p>
+
+        <form method="post" action="@Model.RiddleUrl" data-riddle-form class="d-grid gap-2">
+          @Html.AntiForgeryToken()
+          @for (var i = 0; i < Model.Riddle.Options.Count; i++)
+          {
+            var isCorrectOption = Model.RiddleSolved && i == Model.Riddle.CorrectIndex;
+            <button type="button"
+                    data-riddle-option="@i"
+                    class="kids-puzzle-option text-start @(isCorrectOption ? "kids-puzzle-option--correct" : "")">
+              @Model.Riddle.Options[i]
+            </button>
+          }
+        </form>
+
+        <div class="kids-puzzle-feedback mt-3 @(string.IsNullOrEmpty(Model.RiddleFeedback) ? "d-none" : (Model.RiddleCorrect ? "kids-puzzle-feedback--ok" : "kids-puzzle-feedback--hint"))"
+             data-riddle-feedback role="status" aria-live="polite">
+          @Model.RiddleFeedback
+        </div>
+      </section>
+    }
+
+    <section class="kids-card" aria-label="Hints">
+      <h2 class="h6 mb-2">Hints</h2>
+      <div class="d-flex gap-2 flex-wrap mb-2">
+        <form method="post" action="@Model.HintUrl">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="tier" value="nudge" />
+          <button type="submit" class="btn btn-sm @(Model.ActiveHintTier == "nudge" ? "btn-primary" : "btn-outline-secondary")">Nudge</button>
+        </form>
+        <form method="post" action="@Model.HintUrl">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="tier" value="clue" />
+          <button type="submit" class="btn btn-sm @(Model.ActiveHintTier == "clue" ? "btn-primary" : "btn-outline-secondary")">Clue</button>
+        </form>
+        <form method="post" action="@Model.HintUrl">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="tier" value="almost" />
+          <button type="submit" class="btn btn-sm @(Model.ActiveHintTier == "almost" ? "btn-primary" : "btn-outline-secondary")">Almost</button>
+        </form>
+      </div>
+      <p class="small text-muted mb-0">Free, but no second star.</p>
+
+      @if (!string.IsNullOrEmpty(Model.ActiveHintText))
+      {
+        <div class="kids-hint-box mt-2" role="note">@Model.ActiveHintText</div>
+      }
+    </section>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="~/theme/js/kids/kids.js"></script>
+}

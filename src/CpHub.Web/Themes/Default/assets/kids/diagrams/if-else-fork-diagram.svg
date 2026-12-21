@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 225" fill="none">
+  <rect width="640" height="225" rx="16" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="2"/>
+
+  <!-- Question box -->
+  <rect x="200" y="20" width="240" height="54" rx="12" fill="#FFF4CC" stroke="#F4B400" stroke-width="2.5"/>
+  <text x="320" y="43" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#5E6878">Condition Check</text>
+  <text x="320" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#1E2430">if (coins &gt;= 10)</text>
+
+  <!-- True branch -->
+  <path d="M250 74 L165 112" stroke="#1E9E5A" stroke-width="3"/>
+  <polygon points="160,114 171,115 166,106" fill="#1E9E5A"/>
+  <rect x="138" y="80" width="54" height="22" rx="6" fill="#1E9E5A"/>
+  <text x="165" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">TRUE</text>
+
+  <rect x="30" y="118" width="256" height="86" rx="12" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="2"/>
+  <text x="158" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#167A44">Runs the if { ... } block</text>
+  <text x="158" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#1E2430">cout &lt;&lt; "Buy ticket";</text>
+  <text x="158" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E6878">Skips else completely!</text>
+
+  <!-- False branch -->
+  <path d="M390 74 L475 112" stroke="#D7263D" stroke-width="3"/>
+  <polygon points="480,114 474,106 469,115" fill="#D7263D"/>
+  <rect x="448" y="80" width="58" height="22" rx="6" fill="#D7263D"/>
+  <text x="477" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">FALSE</text>
+
+  <rect x="354" y="118" width="256" height="86" rx="12" fill="#FCE6E9" stroke="#D7263D" stroke-width="2"/>
+  <text x="482" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#D7263D">Runs the else { ... } block</text>
+  <text x="482" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#1E2430">cout &lt;&lt; "Save more";</text>
+  <text x="482" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E6878">Only ONE branch ever runs</text>
+</svg>

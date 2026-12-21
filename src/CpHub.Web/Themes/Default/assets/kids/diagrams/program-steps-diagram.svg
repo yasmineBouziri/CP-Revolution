@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" fill="none">
+  <rect width="640" height="250" rx="16" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="2"/>
+
+  <!-- Left panel: Human friend -->
+  <rect x="18" y="18" width="200" height="214" rx="12" fill="#E8F0FB" stroke="#1A73C8" stroke-width="2"/>
+  <text x="118" y="42" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1A73C8">A Human Friend</text>
+  <rect x="34" y="56" width="168" height="44" rx="10" fill="#FFFFFF" stroke="#1A73C8" stroke-width="1.5"/>
+  <text x="118" y="75" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1E2430">"Make a cheese</text>
+  <text x="118" y="91" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1E2430">sandwich, please!"</text>
+
+  <circle cx="118" cy="142" r="24" fill="#FFF4CC" stroke="#1E2430" stroke-width="2.5"/>
+  <circle cx="110" cy="138" r="2.5" fill="#1E2430"/>
+  <circle cx="126" cy="138" r="2.5" fill="#1E2430"/>
+  <path d="M110 149 Q118 156 126 149" stroke="#1E2430" stroke-width="2.5" stroke-linecap="round"/>
+
+  <rect x="42" y="180" width="152" height="36" rx="8" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="1.5"/>
+  <text x="118" y="202" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#167A44">Guesses what you mean!</text>
+
+  <!-- Middle panel: Confused computer -->
+  <rect x="232" y="18" width="180" height="214" rx="12" fill="#FCE6E9" stroke="#D7263D" stroke-width="2"/>
+  <text x="322" y="42" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#D7263D">Vague Instruction</text>
+  <rect x="246" y="56" width="152" height="44" rx="10" fill="#FFFFFF" stroke="#D7263D" stroke-width="1.5"/>
+  <text x="322" y="82" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1E2430">"Make a sandwich"</text>
+
+  <!-- Robot head -->
+  <rect x="294" y="118" width="56" height="46" rx="10" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.5"/>
+  <line x1="322" y1="108" x2="322" y2="118" stroke="#1E2430" stroke-width="2.5"/>
+  <circle cx="322" cy="105" r="4" fill="#D7263D"/>
+  <circle cx="311" cy="136" r="3" fill="#1E2430"/>
+  <circle cx="333" cy="136" r="3" fill="#1E2430"/>
+  <line x1="311" y1="151" x2="333" y2="151" stroke="#1E2430" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="364" cy="118" r="12" fill="#D7263D"/>
+  <text x="364" y="123" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">?</text>
+
+  <rect x="244" y="180" width="156" height="36" rx="8" fill="#FFFFFF" stroke="#D7263D" stroke-width="1.5"/>
+  <text x="322" y="196" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#D7263D">Cannot guess! Stuck.</text>
+  <text x="322" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#5E6878">Which bread? How many?</text>
+
+  <!-- Right panel: Program steps -->
+  <rect x="426" y="18" width="196" height="214" rx="12" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="2"/>
+  <text x="524" y="42" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#167A44">A Computer Program</text>
+
+  <rect x="440" y="56" width="168" height="28" rx="6" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <text x="450" y="74" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1E9E5A">1.</text>
+  <text x="466" y="74" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1E2430">Place 1 slice of bread</text>
+
+  <rect x="440" y="90" width="168" height="28" rx="6" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <text x="450" y="108" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1E9E5A">2.</text>
+  <text x="466" y="108" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1E2430">Put 1 slice of cheese</text>
+
+  <rect x="440" y="124" width="168" height="28" rx="6" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <text x="450" y="142" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1E9E5A">3.</text>
+  <text x="466" y="142" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1E2430">Add top bread slice</text>
+
+  <rect x="440" y="166" width="168" height="50" rx="8" fill="#1E9E5A"/>
+  <text x="524" y="188" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Exact order works!</text>
+  <text x="524" y="205" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#E3F4EA">Runs Step 1 -&gt; Step 2 -&gt; Step 3</text>
+</svg>

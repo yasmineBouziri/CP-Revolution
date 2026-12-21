@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="nightHorizon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1321"/>
+      <stop offset="60%" stop-color="#1E2430"/>
+      <stop offset="100%" stop-color="#1A73C8"/>
+    </linearGradient>
+    <linearGradient id="beaconRay" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F4B400" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F4B400" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="620" fill="url(#nightHorizon)"/>
+  <!-- Stars -->
+  <circle cx="140" cy="70" r="3" fill="#FFF4CC"/>
+  <circle cx="310" cy="110" r="2.5" fill="#FFFFFF"/>
+  <circle cx="520" cy="55" r="3.5" fill="#F4B400"/>
+  <circle cx="760" cy="75" r="3" fill="#FFFFFF"/>
+  <circle cx="940" cy="48" r="3" fill="#FFF4CC"/>
+  <circle cx="1080" cy="120" r="2.5" fill="#FFFFFF"/>
+  <!-- Beacon tower & sky beam -->
+  <polygon points="270,190 1120,25 1180,220 270,225" fill="url(#beaconRay)"/>
+  <rect x="200" y="195" width="76" height="260" fill="#FFFFFF" stroke="#1E2430" stroke-width="4"/>
+  <circle cx="238" cy="175" r="42" fill="#F4B400" stroke="#1E2430" stroke-width="4"/>
+  <circle cx="238" cy="175" r="22" fill="#FFFFFF"/>
+  <!-- Distant future islands glowing on horizon -->
+  <path d="M720 440 Q810 385 900 440 Z" fill="#1E9E5A" opacity="0.85" stroke="#FFF4CC" stroke-width="2"/>
+  <path d="M930 440 Q1035 370 1140 440 Z" fill="#1E9E5A" opacity="0.85" stroke="#FFF4CC" stroke-width="2"/>
+  <!-- Summit cliff deck -->
+  <path d="M0 440 H1200 V620 H0 Z" fill="#1A73C8" opacity="0.75"/>
+  <path d="M0 420 Q280 390 520 455 L560 620 L0 620 Z" fill="#FFF4CC" stroke="#1E2430" stroke-width="4"/>
+</svg>

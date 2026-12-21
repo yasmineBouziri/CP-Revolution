@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="oasisIslandSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A73C8"/>
+      <stop offset="65%" stop-color="#E8F0FB"/>
+      <stop offset="100%" stop-color="#FFF4CC"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="620" fill="url(#oasisIslandSky)"/>
+  <!-- Sun over sea -->
+  <circle cx="880" cy="180" r="56" fill="#F4B400" opacity="0.9"/>
+  <!-- Blue Mediterranean Sea on right -->
+  <rect x="460" y="340" width="740" height="280" fill="#1A73C8" opacity="0.82"/>
+  <path d="M520 390 Q580 375 640 390 T760 390 M840 420 Q900 405 960 420 T1080 420" stroke="#FFFFFF" stroke-width="4" opacity="0.65" stroke-linecap="round"/>
+  <!-- Coral Island silhouette + Lighthouse in distance -->
+  <path d="M840 340 Q960 285 1110 340 Z" fill="#FFF4CC" stroke="#1E2430" stroke-width="3"/>
+  <rect x="965" y="210" width="32" height="98" fill="#FFFFFF" stroke="#1E2430" stroke-width="3"/>
+  <polygon points="960,210 1002,210 981,180" fill="#D7263D" stroke="#1E2430" stroke-width="3"/>
+  <circle cx="981" cy="202" r="14" fill="#F4B400"/>
+  <!-- Fortress ridge on left -->
+  <path d="M0 320 L480 430 L560 620 L0 620 Z" fill="#FFF4CC" stroke="#1E2430" stroke-width="4"/>
+  <rect x="55" y="220" width="130" height="120" fill="#E8F0FB" stroke="#1E2430" stroke-width="4"/>
+  <path d="M55 220 H85 V245 H105 V220 H135 V245 H155 V220 H185" stroke="#1E2430" stroke-width="4"/>
+  <!-- Dock plank towards boat -->
+  <rect x="440" y="425" width="150" height="24" rx="6" fill="#5E6878" stroke="#1E2430" stroke-width="3"/>
+</svg>

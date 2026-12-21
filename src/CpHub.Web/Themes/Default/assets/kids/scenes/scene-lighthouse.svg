@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="620" fill="#1E2430"/>
+  <!-- Golden Lighthouse Beam -->
+  <path d="M620 155 L1200 35 V285 Z" fill="#F4B400" opacity="0.35"/>
+  <path d="M580 155 L0 45 V275 Z" fill="#F4B400" opacity="0.22"/>
+
+  <!-- White & Red Striped Island Lighthouse -->
+  <path d="M510 500 L545 190 H655 L690 500 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="4"/>
+  <path d="M525 385 H675 L682 435 H518 Z" fill="#D7263D"/>
+  <path d="M535 280 H665 L671 325 H529 Z" fill="#D7263D"/>
+  <!-- Lantern room -->
+  <rect x="545" y="130" width="110" height="60" rx="6" fill="#F4B400" stroke="#1E2430" stroke-width="4"/>
+  <path d="M535 130 L600 80 L665 130 Z" fill="#1A73C8" stroke="#1E2430" stroke-width="4"/>
+
+  <!-- Function badge on tower -->
+  <rect x="522" y="210" width="156" height="46" rx="8" fill="#1E2430" stroke="#F4B400" stroke-width="3"/>
+  <text x="600" y="240" text-anchor="middle" fill="#F4B400" font-family="monospace" font-size="20" font-weight="bold">boost(x)</text>
+
+  <!-- Cliff ground -->
+  <rect x="0" y="495" width="1200" height="125" fill="#167A44" stroke="#1E2430" stroke-width="3"/>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" fill="none">
+  <rect width="640" height="250" rx="16" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="2"/>
+  <text x="320" y="30" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#1E2430">The 5 Core C++ Data Types (Different Boxes for Different Data)</text>
+
+  <!-- int -->
+  <rect x="18" y="46" width="114" height="184" rx="10" fill="#E8F0FB" stroke="#1A73C8" stroke-width="2"/>
+  <text x="75" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#1A73C8">int</text>
+  <text x="75" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E6878">Whole numbers</text>
+  <rect x="28" y="102" width="94" height="44" rx="8" fill="#FFFFFF" stroke="#1A73C8" stroke-width="1.5"/>
+  <text x="75" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#1E2430">42, -7</text>
+  <text x="75" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#1E2430">No decimals!</text>
+  <text x="75" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#1A73C8">7 / 2 -&gt; 3</text>
+  <text x="75" y="212" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5E6878">Use for counts</text>
+
+  <!-- double -->
+  <rect x="140" y="46" width="114" height="184" rx="10" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="2"/>
+  <text x="197" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#167A44">double</text>
+  <text x="197" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E6878">Decimal numbers</text>
+  <rect x="150" y="102" width="94" height="44" rx="8" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <text x="197" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#1E2430">3.5, -0.25</text>
+  <text x="197" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#1E2430">Keeps fractions</text>
+  <text x="197" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#167A44">7.0 / 2 -&gt; 3.5</text>
+  <text x="197" y="212" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5E6878">Use for prices/avg</text>
+
+  <!-- char -->
+  <rect x="262" y="46" width="114" height="184" rx="10" fill="#FFF4CC" stroke="#F4B400" stroke-width="2"/>
+  <text x="319" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#1E2430">char</text>
+  <text x="319" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E6878">1 single character</text>
+  <rect x="272" y="102" width="94" height="44" rx="8" fill="#FFFFFF" stroke="#F4B400" stroke-width="1.5"/>
+  <text x="319" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#1E2430">'A', '7'</text>
+  <text x="319" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1E2430">Single quotes ' '</text>
+  <text x="319" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5E6878">Only 1 symbol</text>
+  <text x="319" y="212" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5E6878">Letters/digits</text>
+
+  <!-- string -->
+  <rect x="384" y="46" width="114" height="184" rx="10" fill="#F6F8FA" stroke="#5E6878" stroke-width="2"/>
+  <text x="441" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#1E2430">string</text>
+  <text x="441" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E6878">Words &amp; text</text>
+  <rect x="394" y="102" width="94" height="44" rx="8" fill="#FFFFFF" stroke="#5E6878" stroke-width="1.5"/>
+  <text x="441" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#1E2430">"Salam!"</text>
+  <text x="441" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1E2430">Double quotes " "</text>
+  <text x="441" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5E6878">0 or more letters</text>
+  <text x="441" y="212" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5E6878">#include &lt;string&gt;</text>
+
+  <!-- bool -->
+  <rect x="506" y="46" width="116" height="184" rx="10" fill="#FCE6E9" stroke="#D7263D" stroke-width="2"/>
+  <text x="564" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#D7263D">bool</text>
+  <text x="564" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E6878">True or False</text>
+  <rect x="516" y="102" width="96" height="44" rx="8" fill="#FFFFFF" stroke="#D7263D" stroke-width="1.5"/>
+  <text x="564" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#1E2430">true / false</text>
+  <text x="564" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#1E2430">Prints as 1 or 0</text>
+  <text x="564" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5E6878">Light switch</text>
+  <text x="564" y="212" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5E6878">Used in if / while</text>
+</svg>

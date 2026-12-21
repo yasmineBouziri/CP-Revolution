@@ -12,6 +12,11 @@
     font-display: swap;
 }
 
+html,
+body {
+    overflow-x: clip;
+}
+
 body {
     font-family: var(--font-sans);
     background-color: var(--surface-page);
@@ -19,7 +24,6 @@ body {
     background-size: 22px 22px;
     color: var(--ink);
     margin: 0;
-    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="620" fill="#E8F0FB"/>
+  <rect x="0" y="290" width="1200" height="190" fill="#1A73C8" opacity="0.55"/>
+  <!-- Golden sandy cove -->
+  <path d="M0 450 Q450 405 1200 455 V620 H0 Z" fill="#FFF4CC" stroke="#1E2430" stroke-width="3"/>
+
+  <!-- Giant Message Bottle washed ashore -->
+  <g transform="rotate(-12 600 375)">
+    <rect x="465" y="315" width="235" height="110" rx="34" fill="#E3F4EA" stroke="#1E2430" stroke-width="4"/>
+    <rect x="695" y="346" width="55" height="48" rx="8" fill="#E3F4EA" stroke="#1E2430" stroke-width="4"/>
+    <rect x="742" y="342" width="20" height="56" rx="4" fill="#F4B400" stroke="#1E2430" stroke-width="3"/>
+    <rect x="505" y="342" width="155" height="54" rx="8" fill="#FFF4CC" stroke="#F4B400" stroke-width="3"/>
+    <text x="582" y="376" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="22" font-weight="bold">"djerba"</text>
+  </g>
+</svg>

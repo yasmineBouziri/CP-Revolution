@@ -44,14 +44,17 @@ public sealed record TopicStickerVm(
 /// <summary>
 /// Modern Split C++17 IDE shell (live syntax overlay + tabbed bottom console + Zen toggle).
 /// </summary>
-/// <param name="SubmitActionUrl">Reserved: no partial uses this yet.</param>
+/// <param name="SubmitActionUrl">Optional form submit action URL for full-page submissions.</param>
 public sealed record IdeShellVm(
     string Language,
     string InitialCode,
     string CustomInput,
     string? RunActionUrl = null,
     string? SubmitActionUrl = null,
-    bool DemoMode = false);
+    bool DemoMode = false,
+    string TextareaName = "sourceCode",
+    bool ShowSubmitButton = true,
+    IReadOnlyList<TestResult>? Verdicts = null);
 
 /// <summary>
 /// Resource item that opens in the Slide-Over File Preview Drawer.

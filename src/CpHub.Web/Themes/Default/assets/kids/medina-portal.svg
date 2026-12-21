@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="none">
+  <!-- Medina skyline & glowing portal arch -->
+  <rect x="16" y="54" width="38" height="54" rx="4" fill="#FFF4CC" stroke="#1E2430" stroke-width="2.5"/>
+  <path d="M56 108 V48 C56 28 74 16 90 16 C106 16 124 28 124 48 V108 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="3"/>
+  <path d="M68 108 V54 C68 38 78 30 90 30 C102 30 112 38 112 54 V108 Z" fill="#1A73C8" opacity="0.85"/>
+  <ellipse cx="90" cy="68" rx="14" ry="20" fill="#F4B400" opacity="0.55"/>
+  <rect x="126" y="60" width="38" height="48" rx="4" fill="#FFF4CC" stroke="#1E2430" stroke-width="2.5"/>
+  <circle cx="35" cy="40" r="10" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.5"/>
+  <circle cx="145" cy="46" r="10" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.5"/>
+</svg>

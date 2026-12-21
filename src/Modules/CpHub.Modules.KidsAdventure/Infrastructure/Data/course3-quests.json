@@ -1,0 +1,920 @@
+[
+  {
+    "id": 10,
+    "order": 1,
+    "placeId": 5,
+    "slug": "coral-pier",
+    "storyTitle": "Coral Pier",
+    "manuscriptTitle": "Remainder with % (even and odd)",
+    "manuscriptPage": 10,
+    "isBoss": false,
+    "companionJoinedKey": null,
+    "introScene": {
+      "backdropKey": "coral-pier",
+      "moodLabel": "Turquoise waves lapping against wooden boats",
+      "beats": [
+        {
+          "speakerName": "Felfel",
+          "mascotKey": "felfel",
+          "position": "right",
+          "entrance": "slide-right",
+          "dialogue": "Quick, quick! Let's jump on boat #14 right now! Wait — why is the pier guard shaking his head?!"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "pop",
+          "dialogue": "Felfel! You rushed without reading the sign! It says: 'EVEN boat numbers only.' Let's check page 10!"
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 10,
+      "pedagogicalTitle": "Remainder with % (even and odd)",
+      "summary": "Before writing any code, rule #1 is to read every detail of the problem carefully! Many challenges ask whether a number is divisible by 2 (even vs odd), divisible by 3, or ends in a certain digit. C++ has a special operator % (modulo) that gives the REMAINDER after dividing.",
+      "analogyTitle": "Analogy: Sharing seashells into equal packs",
+      "analogyText": "Suppose you have 17 seashells and put them into packs of 5. You fill 3 full packs (17 / 5 = 3), and 2 shells are left over on the sand (17 % 5 = 2). Division / gives the packs; modulo % gives the leftovers!",
+      "sections": [
+        {
+          "heading": "1. Division (/) vs Remainder (%)",
+          "body": "When dividing whole numbers in C++:\n• 17 / 5 gives 3 (how many whole 5s fit inside 17).\n• 17 % 5 gives 2 (what is LEFT OVER after taking out three 5s).",
+          "diagramAsset": "diagrams/modulo-remainder-diagram.svg",
+          "diagramAlt": "Diagram splitting 17 shells into 3 packs of 5 with 2 leftover, plus 12 % 2 == 0 (even) vs 13 % 2 == 1 (odd).",
+          "diagramCaption": "/ finds whole groups; % finds the leftover remainder!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "cout << (17 / 5) << \" remainder \" << (17 % 5) << endl;",
+          "screenOutput": "3 remainder 2"
+        },
+        {
+          "heading": "2. Checking Even, Odd, and Divisible by K",
+          "body": "To test if x is EVEN (splits cleanly by 2 with 0 left over), write x % 2 == 0.\nTo test if x is ODD (1 left over), write x % 2 == 1.\nIn general, x is divisible by K whenever x % K == 0!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int shells = 21;\nif (shells % 3 == 0) {\n    cout << \"Splits evenly into 3s!\" << endl;\n}",
+          "screenOutput": "Splits evenly into 3s!"
+        },
+        {
+          "heading": "3. Peeling every digit of a number (% 10 and / 10)",
+          "body": "Combine % 10 (last digit) with / 10 (chop off last digit) inside a while loop to visit every digit of ANY integer!",
+          "diagramAsset": "diagrams/digits-modulo-diagram.svg",
+          "diagramAlt": "Step-by-step trace of n = 472 using % 10 and / 10 to extract digits 2, 7, and 4 summing to 13.",
+          "diagramCaption": "% 10 reads the last digit; / 10 removes it!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int n = 472, digitSum = 0;\nwhile (n > 0) {\n    digitSum += n % 10;\n    n /= 10;\n}\ncout << digitSum << endl;",
+          "screenOutput": "13"
+        },
+        {
+          "heading": "4. Wrapping around clocks & calendars with %",
+          "body": "Because remainders wrap around 0, 1, ..., K-1, % is perfect for circular cycles!\nFor example, if days are 0..6 (Mon=0..Sun=6) and today is day 5 (Saturday), 4 days later is (5 + 4) % 7 = 2 (Wednesday)!",
+          "calloutTitle": "Negative numbers with %",
+          "calloutText": "In C++, -7 % 3 is -1 (keeps the sign of the left number). When wrapping around a circle of size K with negatives, write ((x % K) + K) % K so the result stays in 0..K-1!"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int shells = 21;\n    if (shells % 3 == 0) {\n        cout << \"Divisible by 3\" << endl;\n    }\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "shells % 3",
+          "meaning": "Computes the remainder when shells is divided by 3."
+        },
+        {
+          "code": "== 0",
+          "meaning": "Checks whether the remainder is zero (meaning no leftovers!)."
+        }
+      ],
+      "thinkPrompt": "Without running code, what are 25 % 4 and 25 / 4? How can you check your answer by multiplying back?",
+      "resources": [
+        {
+          "title": "6.3 — Remainder (Modulo) in C++",
+          "kind": "Guide",
+          "url": "https://www.learncpp.com/cpp-tutorial/remainder-and-exponentiation/",
+          "source": "LearnCpp.com",
+          "description": "Clear guide explaining integer division vs remainder operator %."
+        },
+        {
+          "title": "C++ Arithmetic Operators (/, %)",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_operators.asp",
+          "source": "W3Schools",
+          "description": "Interactive examples for %, /, ++, and --."
+        },
+        {
+          "title": "Programiz: Check Whether Number is Even or Odd",
+          "kind": "Guide",
+          "url": "https://www.programiz.com/cpp-programming/examples/even-odd",
+          "source": "Programiz",
+          "description": "Worked C++ example using % 2 == 0."
+        },
+        {
+          "title": "Course 2 Recap: if and ==",
+          "kind": "Village",
+          "url": "/kids/quests/oasis-crossroads/manuscript",
+          "source": "CpHub",
+          "description": "Review equality == vs assignment =."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: read the sign & trace %",
+      "prompt": "Check integer division and modulo remainders carefully.",
+      "options": [ "14 divided by 2 leaves remainder 0 -> even!" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Yes!",
+      "retryHint": "Ask: how many are LEFT OVER after dividing?",
+      "questions": [
+        {
+          "prompt": "What is the difference between 19 / 5 and 19 % 5?",
+          "options": [
+            "19 / 5 = 3 and 19 % 5 = 4",
+            "19 / 5 = 4 and 19 % 5 = 3",
+            "19 / 5 = 3 and 19 % 5 = 0",
+            "Both equal 3"
+          ],
+          "correctOptionIndex": 0,
+          "SuccessMessage": "Exact! Three 5s make 15, leaving 4 behind (19 = 3 * 5 + 4).",
+          "RetryHint": "How many whole 5s fit in 19? And how many shells are left over?"
+        },
+        {
+          "prompt": "A ferry only boards boats whose number is NOT odd (even) AND divisible by 2.\nWhat happens if you write if (boat / 2 == 0) instead of if (boat % 2 == 0)?",
+          "options": [
+            "It checks even boats properly",
+            "Only boat 0 or boat 1 gives quotient 0! Boat 14 gives 14 / 2 = 7 (not 0!)",
+            "Boat 14 gives 0",
+            "Both / 2 and % 2 do the same thing"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Spot on! 14 / 2 is 7, NOT 0! Only % 2 checks the remainder 0.",
+          "RetryHint": "Compute 14 / 2 vs 14 % 2!"
+        },
+        {
+          "prompt": "What does (358 % 10) compute?",
+          "options": [
+            "35",
+            "8 (the last digit!)",
+            "3",
+            "0"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Yes! 358 = 35 * 10 + 8, so % 10 peels off the last digit 8.",
+          "RetryHint": "Divide 358 into groups of 10: how many ones remain?"
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "pier",
+      "mascotKey": "felfel",
+      "mascotPrompt": "Okay, I read the sign slowly this time! Sail boat #14 ONLY if its remainder when divided by 2 equals 0!",
+      "codeBeforeBlank": "if (boat ",
+      "codeAfterBlank": " 2 == 0)\n    cout << \"Sail\";",
+      "blankPlaceholder": "_",
+      "choices": [ "%", "==", "\"Sail\"" ],
+      "expectedValue": "%||==||\"Sail\"",
+      "codeTemplate": "if (boat {{BLANK_1}} 2 {{BLANK_2}} 0) {\n    cout << {{BLANK_3}};\n}",
+      "blanks": [
+        {
+          "placeholder": "[ Op ]",
+          "label": "Blank 1: Find the remainder after dividing boat by 2",
+          "choices": [ "/", "%", "*" ],
+          "expectedValue": "%"
+        },
+        {
+          "placeholder": "[ Check ]",
+          "label": "Blank 2: Check whether that remainder equals 0",
+          "choices": [ "=", "==", "!=" ],
+          "expectedValue": "=="
+        },
+        {
+          "placeholder": "[ Output ]",
+          "label": "Blank 3: Print Sail when the boat is even",
+          "choices": [ "Sail", "\"Sail\"", "\"Odd\"" ],
+          "expectedValue": "\"Sail\""
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\nint main() {\n    int boat = 14;\n    if (boat {{BLANK_1}} 2 {{BLANK_2}} 0) cout << {{BLANK_3}};\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, 14 % 2 == 0 -> Sail", "input": "", "ExpectedOutput": "Sail", "hidden": false },
+        { "name": "Hidden test, uses % and == 0", "input": "", "ExpectedOutput": "Sail", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Check all three pieces: remainder operator %, comparison ==, and quotes around text.",
+        "clue": "% gets the remainder; == compares without overwriting; \"Sail\" needs quotes.",
+        "almost": "Pick % for Blank 1, == for Blank 2, and \"Sail\" for Blank 3."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: If n = 23, what does (n % 2 == 1) evaluate to, and what does (n % 5) equal?",
+        "options": [ "true and 3", "false and 3", "true and 4", "false and 4" ],
+        "correctIndex": 0,
+        "Explanation": "23 is odd so 23 % 2 == 1 is true; and 23 = 4 * 5 + 3, so 23 % 5 is 3!"
+      },
+      "successHeadline": "All aboard! Boat #14 sails cleanly!",
+      "failHeadline": "The pier barrier stayed down — check %, ==, or quotes!"
+    },
+    "toolboxCard": {
+      "id": "card-modulo",
+      "questId": 10,
+      "title": "Modulo (%)",
+      "conceptTag": "Course 3 · Math",
+      "summary": "Get the remainder after division with % (x % 2 == 0 tests even numbers).",
+      "syntaxSnippet": "if (x % 2 == 0) { /* even */ }\nint lastDigit = x % 10;",
+      "Tip": "Read constraints and conditions twice before writing a single line!"
+    }
+  },
+  {
+    "id": 11,
+    "order": 2,
+    "placeId": 5,
+    "slug": "lighthouse-code",
+    "storyTitle": "Lighthouse Code",
+    "manuscriptTitle": "Functions in C++",
+    "manuscriptPage": 11,
+    "isBoss": false,
+    "companionJoinedKey": null,
+    "introScene": {
+      "backdropKey": "lighthouse",
+      "moodLabel": "White lighthouse overlooking the island cliffs",
+      "beats": [
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "pop",
+          "dialogue": "The lighthouse needs a reusable spell called boost(x) that doubles any crystal's power!"
+        },
+        {
+          "speakerName": "Felfel",
+          "mascotKey": "felfel",
+          "position": "right",
+          "entrance": "slide-right",
+          "dialogue": "Instead of copy-pasting x * 2 everywhere, we can write one clean function! Let's read page 11."
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 11,
+      "pedagogicalTitle": "Functions in C++",
+      "summary": "Imagine writing the same 10 lines of math or printing in six places across your program — and finding a bug in one copy! A function packages a clear job under a name so you can test it once, reuse it anywhere, and break big problems into clean, readable pieces.",
+      "analogyTitle": "Analogy: A workshop of specialized machines",
+      "analogyText": "A function is a mini-machine: you send inputs in (parameters), the machine runs its own private workspace, and either hands an answer back with return OR performs an action (void). You can even pass a link (&) to let a machine edit your real variable!",
+      "sections": [
+        {
+          "heading": "1. Anatomy of a function & returning a value",
+          "body": "Every function has 4 parts: returnType name(parameters) { body }.\n• Return type (int, double, bool, string, or void): what kind of answer it hands back.\n• Parameters (int x): input variables created fresh when the function is called.\n• return value;: immediately exits the function and hands that value back to the caller.",
+          "diagramAsset": "diagrams/function-machine-diagram.svg",
+          "diagramAlt": "Diagram of int triple(int x) taking input x = 7, running return x * 3, and handing back 21.",
+          "diagramCaption": "Input goes in -> function computes -> return hands the value back!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int triple(int x) {\n    return x * 3;\n}\n// in main(): int y = triple(7) + 1; // y becomes 22",
+          "screenOutput": "22",
+          "calloutTitle": "return vs cout!",
+          "calloutText": "Printing with cout shows text on screen, while return hands a real value back to main() so you can store it in a variable or use it in math!"
+        },
+        {
+          "heading": "2. Multiple parameters & void functions (no return value)",
+          "body": "A function can take 0, 1, 2, or many parameters separated by commas: int area(int w, int h) { return w * h; }.\n\nWhat if a function only prints or checks something and does NOT send a value back? Give it the return type void!\n• You CANNOT write int r = greet(); for a void function — just call greet(); on its own line.",
+          "codeLanguage": "C++17",
+          "codeSnippet": "void printBanner(string name, int stars) {\n    cout << name << \" has \" << stars << \" stars!\" << endl;\n}\n// in main(): printBanner(\"Felfel\", 3);",
+          "screenOutput": "Felfel has 3 stars!"
+        },
+        {
+          "heading": "3. Local Scope & Declaration Order",
+          "body": "Variables created inside a function (including its parameters!) are LOCAL — they only exist while that function is running, inside its { }.\nIf a function int helper() creates int secret = 5;, main() CANNOT see secret!\n\nAlso, C++ reads files from top to bottom: define your helper functions ABOVE main() (or write a prototype like int triple(int x); above main() first).",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int sumRange(int l, int r) {\n    int ans = 0;                 // ans lives ONLY inside sumRange\n    for (int i = l; i <= r; i++) ans += i;\n    return ans;\n}",
+          "calloutTitle": "Why local scope helps!",
+          "calloutText": "Because each function has its own private workspace, using int i in main() and int i in sumRange() never clashes!"
+        },
+        {
+          "heading": "4. Pass-by-Value (Copy) vs Pass-by-Reference (&)",
+          "body": "Normally, C++ passes a COPY of your variable (Pass-by-Value): changing x inside the function leaves the caller's variable untouched!\n\nPut an ampersand & after the type (int& x) to pass the REAL variable itself (Pass-by-Reference). Now edits inside the function change the caller's variable — essential for swap(a, b) or avoiding slow copying of large vectors/strings!",
+          "diagramAsset": "diagrams/function-scope-ref-diagram.svg",
+          "diagramAlt": "Comparison showing void addTen(int x) modifying only a temporary copy while void addTen(int& x) modifies main()'s real box n.",
+          "diagramCaption": "Without & = copy; with & = edits the caller's original variable!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "void swapNums(int& a, int& b) {\n    int tmp = a; a = b; b = tmp;\n}\n// in main(): int x = 3, y = 9; swapNums(x, y); // x=9, y=3!",
+          "screenOutput": "9 3"
+        },
+        {
+          "heading": "5. Functions calling other functions (Problem Decomposition)",
+          "body": "True mastery means breaking big problems into small helpers that call each other! For example, write bool isEven(int n) once, then use it cleanly inside int countEvens(int n) — zero duplicated logic!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "bool isEven(int n) { return n % 2 == 0; }\nint countEvensUpTo(int n) {\n    int cnt = 0;\n    for (int i = 1; i <= n; i++) if (isEven(i)) cnt++;\n    return cnt;\n}",
+          "screenOutput": "countEvensUpTo(6) == 3"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\nusing namespace std;\n\nbool isEven(int n) {\n    return n % 2 == 0;\n}\n\nvoid addBonus(int& score, int extra) {\n    score += extra;\n}\n\nint main() {\n    int score = 10;\n    if (isEven(score)) addBonus(score, 5);\n    cout << score << endl;\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "bool isEven(int n)",
+          "meaning": "Returns true or false depending on whether n has remainder 0 when divided by 2."
+        },
+        {
+          "code": "void addBonus(int& score, int extra)",
+          "meaning": "Uses void (returns nothing) and int& score (reference!) so it directly updates score in main()."
+        },
+        {
+          "code": "if (isEven(score)) addBonus(score, 5);",
+          "meaning": "Calls isEven(10) -> true, then calls addBonus which adds 5 directly to main()'s score (now 15)."
+        }
+      ],
+      "thinkPrompt": "Suppose void bump(int x) { x += 10; } has NO & on x. If main() sets int k = 4; bump(k); cout << k;, what prints and why?",
+      "resources": [
+        {
+          "title": "Khan Academy: Functions",
+          "kind": "Video",
+          "url": "https://www.khanacademy.org/computing/computer-programming/programming/functions/p/functions",
+          "source": "Khan Academy",
+          "description": "Beginner video on why functions make code reusable and clean."
+        },
+        {
+          "title": "C++ Functions Tutorial",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_functions.asp",
+          "source": "W3Schools",
+          "description": "Interactive examples covering parameters and return values."
+        },
+        {
+          "title": "2.1 — Introduction to Functions",
+          "kind": "Guide",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-functions/",
+          "source": "LearnCpp.com",
+          "description": "Explains how execution jumps into a function and returns back."
+        },
+        {
+          "title": "C++ Functions With Examples",
+          "kind": "Guide",
+          "url": "https://www.programiz.com/cpp-programming/function",
+          "source": "Programiz",
+          "description": "Clear visual breakdown of function declarations and calls."
+        },
+        {
+          "title": "Practice: Functions in C++",
+          "kind": "Training",
+          "url": "https://www.hackerrank.com/challenges/c-tutorial-functions/problem",
+          "source": "HackerRank",
+          "description": "Write a max_of_four function in C++."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: trace function calls",
+      "prompt": "Follow inputs and return values step by step.",
+      "options": [ "return" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Right!",
+      "retryHint": "Trace what goes into the function and what comes back!",
+      "questions": [
+        {
+          "prompt": "Suppose doubleIt(x) returns x * 2.\nWhat does doubleIt(doubleIt(3)) evaluate to?",
+          "options": [
+            "6",
+            "12 (first doubleIt(3) = 6, then doubleIt(6) = 12!)",
+            "9",
+            "3"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Spot on! Solve from the inside out: doubleIt(3) returns 6, then doubleIt(6) returns 12!",
+          "RetryHint": "Start with the inner call doubleIt(3), then feed that result into the outer doubleIt(...)!"
+        },
+        {
+          "prompt": "Why does writing int ans = boost(6); fail if boost only did cout << x * 2; with NO return statement?",
+          "options": [
+            "Because cout sends text to the screen — it does NOT hand a number back to ans!",
+            "Because functions cannot use multiplication",
+            "Because 6 is too small",
+            "It works fine without return"
+          ],
+          "correctOptionIndex": 0,
+          "SuccessMessage": "Exactly! Printing to the screen and returning a value to the caller are two totally different jobs.",
+          "RetryHint": "Does cout put a value into variable ans?"
+        },
+        {
+          "prompt": "Trace this function:\nint f(int a, int b) {\n    return a + b;\n    return a * b;\n}\nWhat does f(2, 5) return?",
+          "options": [
+            "10",
+            "7 (because return exits the function immediately!)",
+            "17",
+            "Nothing"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Yes! The very first return immediately hands 7 back and exits the function — the second line never runs!",
+          "RetryHint": "Remember: return finishes the function right away, just like return 0; finishes main()."
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "lighthouse",
+      "mascotKey": "felfel",
+      "mascotPrompt": "Build the boost(x) function so it accepts an int, doubles it, and returns 12 when main() calls boost(6)!",
+      "codeBeforeBlank": "int boost(int x) {\n    return ",
+      "codeAfterBlank": ";\n}",
+      "blankPlaceholder": "_____",
+      "choices": [ "int", "return", "x * 2" ],
+      "expectedValue": "int||return||x * 2",
+      "codeTemplate": "{{BLANK_1}} boost(int x) {\n    {{BLANK_2}} {{BLANK_3}};\n}",
+      "blanks": [
+        {
+          "placeholder": "[ Type ]",
+          "label": "Blank 1: Return type because boost hands back a whole number",
+          "choices": [ "void", "int", "string" ],
+          "expectedValue": "int"
+        },
+        {
+          "placeholder": "[ Send back ]",
+          "label": "Blank 2: Keyword that hands the result back to main()",
+          "choices": [ "cout <<", "return", "print" ],
+          "expectedValue": "return"
+        },
+        {
+          "placeholder": "[ Formula ]",
+          "label": "Blank 3: Expression that doubles x",
+          "choices": [ "x + 2", "x * 2", "6 * 2" ],
+          "expectedValue": "x * 2"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\n{{BLANK_1}} boost(int x) {\n    {{BLANK_2}} {{BLANK_3}};\n}\nint main() {\n    cout << boost(6) << endl;\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, boost(6) == 12", "input": "", "ExpectedOutput": "12", "hidden": false },
+        { "name": "Hidden test, works for any x with int return", "input": "", "ExpectedOutput": "12", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Pick a whole-number return type, the keyword that hands back a value, and a formula using parameter x.",
+        "clue": "int functions use return; use x * 2 (never hardcode 6 * 2) so boost works on any crystal!",
+        "almost": "Pick int, then return, then x * 2."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: What does this print?\nint addOne(int x) { return x + 1; }\nint main() {\n    int n = 5;\n    addOne(n);\n    cout << n;\n}",
+        "options": [ "6", "5", "1", "Error" ],
+        "correctIndex": 1,
+        "Explanation": "addOne(n) returned 6, but main() didn't save it (n = addOne(n);)! So n inside main() stayed 5."
+      },
+      "successHeadline": "The lighthouse beam shines twice as bright!",
+      "failHeadline": "The crystal power didn't boost — check return type, return, or x * 2."
+    },
+    "toolboxCard": {
+      "id": "card-functions",
+      "questId": 11,
+      "title": "Functions & return",
+      "conceptTag": "Course 3 · Functions",
+      "summary": "Package reusable logic into a function that takes inputs and returns a result.",
+      "syntaxSnippet": "int boost(int x) {\n    return x * 2;\n}",
+      "Tip": "Keep each function focused on one clear job!"
+    }
+  },
+  {
+    "id": 12,
+    "order": 3,
+    "placeId": 5,
+    "slug": "bottle-cove",
+    "storyTitle": "Message in a Bottle",
+    "manuscriptTitle": "Strings in C++",
+    "manuscriptPage": 12,
+    "isBoss": false,
+    "companionJoinedKey": null,
+    "introScene": {
+      "backdropKey": "bottle-cove",
+      "moodLabel": "Golden cove with a glowing glass bottle on the shore",
+      "beats": [
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "pop",
+          "dialogue": "A message washed ashore! Inside is a secret word, and the lock asks how many letters long it is."
+        },
+        {
+          "speakerName": "Felfel",
+          "mascotKey": "felfel",
+          "position": "right",
+          "entrance": "slide-right",
+          "dialogue": "In C++, words live in a string variable — and string has a built-in helper for its length!"
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 12,
+      "pedagogicalTitle": "Strings in C++",
+      "summary": "Numbers use int, and whole words or sentences use string! Even better, a string behaves just like an array of individual letters — so you already know how its numbering works.",
+      "analogyTitle": "Analogy: Letter beads threaded onto a bracelet",
+      "analogyText": "Each letter is one bead numbered starting from 0! For string word = \"TUNIS\";, word[0] is 'T', word[4] is 'S', and word.size() tells you there are 5 beads in total.",
+      "sections": [
+        {
+          "heading": "1. Reading string length and individual letters",
+          "body": "Look at string word = \"TUNIS\"; (5 letters):\n• word.size() returns 5 (note the parentheses ()!).\n• word[0] is 'T' (1st letter).\n• word[word.size() - 1] is ALWAYS the last letter ('S')!",
+          "diagramAsset": "diagrams/string-beads-diagram.svg",
+          "diagramAlt": "String word = \"TUNIS\" shown as 5 letter beads at indices 0..4 with word.size() == 5.",
+          "diagramCaption": "Strings are 0-indexed just like arrays: 0 up to size() - 1!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "string word = \"TUNIS\";\ncout << word.size() << \" \" << word[0] << word[4] << endl;",
+          "screenOutput": "5 TS"
+        },
+        {
+          "heading": "2. Double quotes \"...\" vs Single quotes '...'",
+          "body": "In C++, quotes tell the type apart:\n• Double quotes \"TUNIS\" make a string (0, 1, or many letters).\n• Single quotes 'T' make a char (exactly ONE character).\n\nSo when you check a single letter like word[0], compare it against 'T', not \"T\"!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "if (word[0] == 'T') {\n    cout << \"Starts with T!\" << endl;\n}",
+          "screenOutput": "Starts with T!",
+          "calloutTitle": "Don't forget #include <string>",
+          "calloutText": "To use string reliably in every C++ compiler, pack #include <string> at the top alongside #include <iostream>!"
+        },
+        {
+          "heading": "3. Joining (+), slicing (.substr), and comparing strings",
+          "body": "Strings support handy operations out of the box:\n• Join two strings: \"Med\" + \"ina\" becomes \"Medina\" (or use += to append).\n• Slice part of a string: word.substr(1, 3) starts at index 1 and takes 3 characters (\"UNI\" from \"TUNIS\").\n• Compare strings with == or < (alphabetical order: \"apple\" < \"banana\" is true!).",
+          "codeLanguage": "C++17",
+          "codeSnippet": "string word = \"TUNIS\";\ncout << word.substr(1, 3) << \" \" << (word + \"!\") << endl;",
+          "screenOutput": "UNI TUNIS!"
+        },
+        {
+          "heading": "4. Reading words (cin >>) vs full lines (getline) & changing letters",
+          "body": "Important input trap:\n• cin >> s stops at the first SPACE! If you type \"Sidi Bou\", cin >> s only reads \"Sidi\".\n• getline(cin, s) reads the ENTIRE line including spaces!\n\nAlso, characters are mutable: you can edit s[0] = 'X'; or check letter ranges like (c >= 'a' && c <= 'z') for lowercase letters or (c >= '0' && c <= '9') for digits!"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string word = \"TUNIS\";\n    cout << word.size() << endl;\n    cout << word[word.size() - 1] << endl;\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "#include <string>",
+          "meaning": "Includes the C++ string library."
+        },
+        {
+          "code": "string word = \"TUNIS\";",
+          "meaning": "Creates a text variable holding 5 characters at indices 0..4."
+        },
+        {
+          "code": "word.size()",
+          "meaning": "Built-in string function that returns how many characters are inside word (5)."
+        },
+        {
+          "code": "word[word.size() - 1]",
+          "meaning": "Safely accesses the final character regardless of how long the word is."
+        }
+      ],
+      "thinkPrompt": "If string city = \"SOUSSE\";, what is city.size(), and what happens if you try to read city[city.size()]?",
+      "resources": [
+        {
+          "title": "C++ Strings Tutorial",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_strings.asp",
+          "source": "W3Schools",
+          "description": "Covers string creation, length/size, and indexing characters."
+        },
+        {
+          "title": "5.7 — Introduction to std::string",
+          "kind": "Guide",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-std-string/",
+          "source": "LearnCpp.com",
+          "description": "Clear walkthrough of std::string initialization, input, and length."
+        },
+        {
+          "title": "C++ Strings With Examples",
+          "kind": "Guide",
+          "url": "https://www.programiz.com/cpp-programming/string",
+          "source": "Programiz",
+          "description": "Examples of reading strings and inspecting characters."
+        },
+        {
+          "title": "Practice: Strings in C++",
+          "kind": "Training",
+          "url": "https://www.hackerrank.com/challenges/c-tutorial-strings/problem",
+          "source": "HackerRank",
+          "description": "Practice finding string lengths, joining strings, and swapping first letters."
+        },
+        {
+          "title": "Course 2 Recap: Zero-based indexing",
+          "kind": "Village",
+          "url": "/kids/quests/palm-grove/manuscript",
+          "source": "CpHub",
+          "description": "Review why indices run from 0 to N - 1."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: trace string indices & quotes",
+      "prompt": "Check string indexing, length, and char quotes carefully.",
+      "options": [ "4" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Exact!",
+      "retryHint": "Count indices starting from 0!",
+      "questions": [
+        {
+          "prompt": "Given string w = \"CAT\";\nWhat is w.size(), and which expression gives the last letter 'T'?",
+          "options": [
+            "w.size() is 3, and w[3] gives 'T'",
+            "w.size() is 3, and w[2] (which is w[w.size() - 1]) gives 'T'",
+            "w.size() is 2, and w[2] gives 'T'",
+            "w.size() is 3, and w[1] gives 'T'"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Spot on! \"CAT\" has 3 letters at indices 0 ('C'), 1 ('A'), and 2 ('T'). w[3] is out of bounds!",
+          "RetryHint": "Count indices: C is 0, A is 1, T is 2. Now how many letters in total?"
+        },
+        {
+          "prompt": "You want to test if the 1st letter of string s equals 'd'.\nWhich condition is valid in C++?",
+          "options": [
+            "if (s[0] == \"d\")",
+            "if (s[0] == 'd')",
+            "if (s[1] == 'd')",
+            "if (s.size() == 'd')"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Yes! s[0] is a single char, so compare it with single quotes 'd' — not double quotes \"d\"!",
+          "RetryHint": "Check two things: index 0 is the first letter, and single characters use single quotes '...'."
+        },
+        {
+          "prompt": "If string a = \"Hi \"; and string b = \"Djerba\";, what is a.size() + b.size()?\n(Careful: count spaces too!)",
+          "options": [
+            "8",
+            "9 (spaces inside quotes are characters too!)",
+            "7",
+            "10"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Sharp eye! \"Hi \" has 3 characters ('H', 'i', ' '), and \"Djerba\" has 6 -> 3 + 6 = 9!",
+          "RetryHint": "Don't skip the space after \"Hi \" — a space counts as 1 character in a string!"
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "bottle",
+      "mascotKey": "sidi-bou-cat",
+      "mascotPrompt": "Unlock the bottle! Store \"djerba\" in a string, print its length, AND print its last letter ('a') on the next line!",
+      "codeBeforeBlank": "string s = \"djerba\";\ncout << s.",
+      "codeAfterBlank": " << endl;",
+      "blankPlaceholder": "______",
+      "choices": [ "string", "size()", "s.size() - 1" ],
+      "expectedValue": "string||size()||s.size() - 1",
+      "codeTemplate": "{{BLANK_1}} s = \"djerba\";\ncout << s.{{BLANK_2}} << endl;\ncout << s[{{BLANK_3}}] << endl;",
+      "blanks": [
+        {
+          "placeholder": "[ Type ]",
+          "label": "Blank 1: Variable type for holding text like \"djerba\"",
+          "choices": [ "int", "string", "char" ],
+          "expectedValue": "string"
+        },
+        {
+          "placeholder": "[ Length ]",
+          "label": "Blank 2: Built-in function that gives the number of characters",
+          "choices": [ "size()", "count", "size" ],
+          "expectedValue": "size()"
+        },
+        {
+          "placeholder": "[ Last idx ]",
+          "label": "Blank 3: Index of the very last letter of any non-empty string s",
+          "choices": [ "s.size()", "s.size() - 1", "0" ],
+          "expectedValue": "s.size() - 1"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    {{BLANK_1}} s = \"djerba\";\n    cout << s.{{BLANK_2}} << endl;\n    cout << s[{{BLANK_3}}] << endl;\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, prints 6 then a", "input": "", "ExpectedOutput": "6\na", "hidden": false },
+        { "name": "Hidden test, uses string, size(), and size() - 1", "input": "", "ExpectedOutput": "6\na", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Text variables use string; .size() needs parentheses (); and the last index is 1 less than the size!",
+        "clue": "string holds \"djerba\"; s.size() is 6; s[s.size() - 1] is s[5] = 'a'.",
+        "almost": "Pick string, then size(), then s.size() - 1."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: If string s = \"ab\";, what does s[0] + s[1] + s.size() equal if we instead print s + \"!\"?",
+        "options": [ "\"ab!\"", "ab!", "ba!", "3" ],
+        "correctIndex": 1,
+        "Explanation": "Joining two strings with + (concatenation) glues \"!\" onto \"ab\", printing ab! on screen (without quote marks)!"
+      },
+      "successHeadline": "The bottle pops open — 6 letters ending in 'a'!",
+      "failHeadline": "The bottle stayed corked — check string, size(), or the last index!"
+    },
+    "toolboxCard": {
+      "id": "card-strings",
+      "questId": 12,
+      "title": "Strings & .size()",
+      "conceptTag": "Course 3 · Strings",
+      "summary": "Store text in string s; read its length with s.size() and characters with s[i].",
+      "syntaxSnippet": "string s = \"djerba\";\nint n = s.size();",
+      "Tip": "Single characters use single quotes 'a', while strings use double quotes \"abc\"."
+    }
+  },
+  {
+    "id": 13,
+    "order": 4,
+    "placeId": 5,
+    "slug": "beacon-of-hope",
+    "storyTitle": "Beacon of Hope",
+    "manuscriptTitle": "Putting loops and conditions together",
+    "manuscriptPage": 13,
+    "isBoss": true,
+    "companionJoinedKey": "felfel",
+    "introScene": {
+      "backdropKey": "beacon-summit",
+      "moodLabel": "Summit of the Island facing the starry sky",
+      "beats": [
+        {
+          "speakerName": "Felfel",
+          "mascotKey": "felfel",
+          "position": "right",
+          "entrance": "pop",
+          "dialogue": "Look at all four of us together! To fire the Grand Beacon, we must count how many stars in a string are 'S'!"
+        },
+        {
+          "speakerName": "Tech-Fennec",
+          "mascotKey": "tech-fennec",
+          "position": "center",
+          "entrance": "slide-right",
+          "dialogue": "Check the edge case: loop i < s.size(), not <= s.size()!"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "slide-left",
+          "dialogue": "One last page (13) — let's combine strings, loops, and conditions to light the sky!"
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 13,
+      "pedagogicalTitle": "Putting loops and conditions together",
+      "summary": "This final boss unites everything you learned across The Medina, The Oasis, and The Island: variables, loops, if comparisons, indexing, and strings! Almost every real competitive-programming problem starts with this exact Scan & Count pattern.",
+      "analogyTitle": "Analogy: Scanning a starry sky with a tally clicker",
+      "analogyText": "Start your tally clicker at 0 before looking up (int cnt = 0;). Look at each spot in the sky one by one from index 0 to s.size() - 1. ONLY click cnt++ when that spot passes your if test!",
+      "sections": [
+        {
+          "heading": "1. The 3-part Scan & Count pattern",
+          "body": "Every Scan & Count solution follows the same rhythm:\n1. Initialize counter: int cnt = 0;\n2. Loop safely through all items: for (int i = 0; i < (int)s.size(); i++)\n3. Check and count matches: if (s[i] == 'A') cnt++;",
+          "diagramAsset": "diagrams/scan-count-diagram.svg",
+          "diagramAlt": "Diagram scanning string \"A.AA.\" index by index, incrementing cnt only on matching 'A' characters to get 3.",
+          "diagramCaption": "Loop visits every character once; if filters only the matches!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "string s = \"A.AA.\";\nint cnt = 0;\nfor (int i = 0; i < (int)s.size(); i++) {\n    if (s[i] == 'A') cnt++;\n}\ncout << cnt << endl;",
+          "screenOutput": "3",
+          "calloutTitle": "Why (int)s.size() and < instead of <=?",
+          "calloutText": "s.size() returns an unsigned size, so casting (int)s.size() avoids sign warnings, and < ensures i stops at s.size() - 1 without stepping past the string!"
+        },
+        {
+          "heading": "2. The 4-Step Competitive Programming Blueprint",
+          "body": "Before typing code on any Training Hall or contest problem, follow these 4 steps:\n1. Read carefully & check limits: if numbers reach 10^9+, pick long long instead of int.\n2. Trace by hand + check edge cases (n = 0, n = 1, negatives, ties).\n3. Break into clean helpers: use a function when logic repeats.\n4. Code, run custom tests, and verify exact spacing/newlines."
+        },
+        {
+          "heading": "3. Pre-Submit Bug Checklist",
+          "body": "If your solution gets Wrong Answer, check these 5 suspects first:\n• Used = instead of == inside an if.\n• Forgot to initialize sum = 0 (or prod = 1).\n• Off-by-one loop bound (<= size() instead of < size()).\n• Integer overflow (needed long long) or integer division (needed double).\n• Missing spaces or extra endl in output.",
+          "codeLanguage": "C++17",
+          "codeSnippet": "// Read any word and count uppercase 'A's:\nstring w; cin >> w;\nint cnt = 0;\nfor (int i = 0; i < (int)w.size(); i++) if (w[i] == 'A') cnt++;\ncout << cnt << endl;"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s = \"A.AA.\";\n    int cnt = 0;\n    for (int i = 0; i < (int)s.size(); i++) {\n        if (s[i] == 'A') cnt++;\n    }\n    cout << cnt << endl;\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "int cnt = 0;",
+          "meaning": "Starts the match counter at 0 before the scan begins."
+        },
+        {
+          "code": "for (int i = 0; i < (int)s.size(); i++)",
+          "meaning": "Visits every valid index from 0 to s.size() - 1."
+        },
+        {
+          "code": "if (s[i] == 'A') cnt++;",
+          "meaning": "Compares the single char s[i] against 'A' with == and increments cnt on matches."
+        }
+      ],
+      "thinkPrompt": "Suppose sky = \".\"; (one dot, no stars). How many times does the loop run, and what does cnt print?",
+      "resources": [
+        {
+          "title": "Think C++: Strings & Iteration (Chapter 7)",
+          "kind": "Book",
+          "url": "https://greenteapress.com/thinkcpp/index.html",
+          "source": "Green Tea Press",
+          "description": "Textbook chapter combining string indexing, loops, and character counting."
+        },
+        {
+          "title": "Online C++ Compiler — Try your own sky scanner",
+          "kind": "Training",
+          "url": "https://www.programiz.com/online-compiler/cpp",
+          "source": "Programiz",
+          "description": "Experiment with scanning strings read from cin."
+        },
+        {
+          "title": "CpHub Training Hall: Letters from Home",
+          "kind": "Training",
+          "url": "/kids/training",
+          "source": "CpHub",
+          "description": "Write full C++ programs from scratch and submit to the judge!"
+        },
+        {
+          "title": "Backpack: Review all 13 Toolbox Cards & Manuscripts",
+          "kind": "Village",
+          "url": "/kids/backpack",
+          "source": "CpHub",
+          "description": "Keep your entire C++ reference open anytime."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: trace Scan & Count bugs",
+      "prompt": "Spot the subtle bugs before firing the Grand Beacon!",
+      "options": [ "3" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Exact!",
+      "retryHint": "Check bounds, == vs =, and single quotes!",
+      "questions": [
+        {
+          "prompt": "Look closely at this buggy loop:\nfor (int i = 0; i <= sky.size(); i++)\nWhat is wrong when sky = \"S.SS.\" (length 5)?",
+          "options": [
+            "It skips index 0",
+            "It checks sky[5], which is PAST the end of the 5-character string!",
+            "It only checks the first character",
+            "Nothing is wrong"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Yes! Valid indices for length 5 are 0, 1, 2, 3, 4 — <= sky.size() tries to read index 5!",
+          "RetryHint": "When i equals sky.size() (5), is 5 <= 5 true? Is sky[5] inside \"S.SS.\"?"
+        },
+        {
+          "prompt": "What happens if someone accidentally writes if (sky[i] = 'S') instead of == 'S'?",
+          "options": [
+            "It checks equality faster",
+            "Single = OVERWRITES sky[i] with 'S' instead of comparing!",
+            "It skips 'S'",
+            "It counts dots instead"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Spot on! Single = is assignment, so it replaces the character in sky[i] instead of testing it!",
+          "RetryHint": "Remember Lesson 6: = assigns a value, while == compares two values."
+        },
+        {
+          "prompt": "Trace sky = \"S.SS.\" with the proper scan:\nint stars = 0;\nfor (int i = 0; i < 5; i++) if (sky[i] == 'S') stars++;\nAt which indices does stars increase?",
+          "options": [
+            "Indices 1 and 4 (total 2)",
+            "Indices 0, 2, and 3 (total 3)",
+            "Indices 0, 1, 2, 3, 4 (total 5)",
+            "Indices 1, 3, and 4 (total 3)"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Exact! 'S' sits at 0, '.' at 1, 'S' at 2, 'S' at 3, '.' at 4 — so stars increases 3 times!",
+          "RetryHint": "Index each character of \"S.SS.\" starting from 0."
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "beacon",
+      "mascotKey": "felfel",
+      "mascotPrompt": "Fire the Grand Beacon! Scan every character of sky = \"S.SS.\" safely, compare with 'S', and count the 3 stars!",
+      "codeBeforeBlank": "int stars = 0;\nfor (int i = 0; i < sky.size(); i++) {\n    if (sky[i] ",
+      "codeAfterBlank": " 'S') stars++;\n}\ncout << stars << endl;",
+      "blankPlaceholder": "__",
+      "choices": [ "i < (int)sky.size()", "==", "stars++" ],
+      "expectedValue": "i < (int)sky.size()||==||stars++",
+      "codeTemplate": "int stars = 0;\nfor (int i = 0; {{BLANK_1}}; i++) {\n    if (sky[i] {{BLANK_2}} 'S') {{BLANK_3}};\n}\ncout << stars << endl;",
+      "blanks": [
+        {
+          "placeholder": "[ Bound ]",
+          "label": "Blank 1: Visit indices 0..size()-1 without stepping out of bounds",
+          "choices": [ "i <= (int)sky.size()", "i < (int)sky.size()", "i < 3" ],
+          "expectedValue": "i < (int)sky.size()"
+        },
+        {
+          "placeholder": "[ Compare ]",
+          "label": "Blank 2: Test if character sky[i] equals 'S'",
+          "choices": [ "=", "==", "!=" ],
+          "expectedValue": "=="
+        },
+        {
+          "placeholder": "[ Count ]",
+          "label": "Blank 3: Add 1 to the star counter",
+          "choices": [ "stars = 1", "stars++", "i++" ],
+          "expectedValue": "stars++"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    string sky = \"S.SS.\";\n    int stars = 0;\n    for (int i = 0; {{BLANK_1}}; i++) {\n        if (sky[i] {{BLANK_2}} 'S') {{BLANK_3}};\n    }\n    cout << stars << endl;\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, \"S.SS.\" counts 3 stars", "input": "", "ExpectedOutput": "3", "hidden": false },
+        { "name": "Hidden test, safe bound < size(), == 'S', stars++", "input": "", "ExpectedOutput": "3", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Keep i strictly less than sky.size(), use == to compare, and increment stars (not i!).",
+        "clue": "i < (int)sky.size() stays in bounds; == compares characters; stars++ adds 1 to stars.",
+        "almost": "Pick i < (int)sky.size(), then ==, then stars++."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: What is the first step before writing code for ANY competitive programming problem?",
+        "options": [
+          "Type fast right away",
+          "Read the problem carefully and check edge cases",
+          "Skip the sample input"
+        ],
+        "correctIndex": 1,
+        "Explanation": "Sidi-Bou-Cat, Zitouna-bot, Tech-Fennec, and Felfel all agree: read carefully and test edge cases!"
+      },
+      "successHeadline": "The Grand Beacon blazes — Felfel joins your full party!",
+      "failHeadline": "The Beacon flickered — check your loop bound, ==, or counter!"
+    },
+    "toolboxCard": {
+      "id": "card-scan-count",
+      "questId": 13,
+      "title": "Scan & Count",
+      "conceptTag": "Course 3 · Mastery",
+      "summary": "Loop over an array or string and count elements matching an if condition.",
+      "syntaxSnippet": "int cnt = 0;\nfor (int i = 0; i < (int)s.size(); i++)\n    if (s[i] == 'S') cnt++;",
+      "Tip": "You now have every tool to solve Level 1 problems in the Training hall!"
+    }
+  }
+]

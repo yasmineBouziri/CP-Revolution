@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+  <rect width="640" height="280" rx="16" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="2"/>
+
+  <!-- Left: Code block -->
+  <rect x="20" y="20" width="290" height="240" rx="12" fill="#1E2430"/>
+  <circle cx="38" cy="38" r="5" fill="#D7263D"/>
+  <circle cx="54" cy="38" r="5" fill="#F4B400"/>
+  <circle cx="70" cy="38" r="5" fill="#1E9E5A"/>
+  <text x="292" y="42" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#5E6878">C++ PROGRAM</text>
+
+  <text x="34" y="76" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#F4B400">#include &lt;iostream&gt;</text>
+  <text x="34" y="114" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#E8F0FB">using namespace std;</text>
+  <text x="34" y="156" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1E9E5A">int main() {</text>
+  <text x="52" y="196" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFFFFF">cout &lt;&lt; "Marhaba!" &lt;&lt; endl;</text>
+  <text x="52" y="232" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#E8F0FB">return 0;</text>
+  <text x="34" y="248" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1E9E5A">}</text>
+
+  <!-- Connectors and Callout cards on right -->
+  <!-- 1 -->
+  <line x1="310" y1="71" x2="334" y2="71" stroke="#F4B400" stroke-width="2.5"/>
+  <rect x="334" y="52" width="286" height="36" rx="8" fill="#FFF4CC" stroke="#F4B400" stroke-width="1.5"/>
+  <text x="346" y="74" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E2430">1. Toolbox: unlocks screen &amp; keyboard (cout)</text>
+
+  <!-- 2 -->
+  <line x1="310" y1="109" x2="334" y2="109" stroke="#1A73C8" stroke-width="2.5"/>
+  <rect x="334" y="92" width="286" height="34" rx="8" fill="#E8F0FB" stroke="#1A73C8" stroke-width="1.5"/>
+  <text x="346" y="113" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E2430">2. Shortcut: write cout instead of std::cout</text>
+
+  <!-- 3 -->
+  <line x1="310" y1="151" x2="334" y2="151" stroke="#1E9E5A" stroke-width="2.5"/>
+  <rect x="334" y="132" width="286" height="36" rx="8" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="1.5"/>
+  <text x="346" y="154" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#167A44">3. Front Door: computer ALWAYS starts here!</text>
+
+  <!-- 4 -->
+  <line x1="310" y1="191" x2="334" y2="191" stroke="#1E2430" stroke-width="2.5"/>
+  <rect x="334" y="174" width="286" height="34" rx="8" fill="#F6F8FA" stroke="#5E6878" stroke-width="1.5"/>
+  <text x="346" y="195" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E2430">4. Step: print message, end line, stop with ;</text>
+
+  <!-- 5 -->
+  <line x1="310" y1="231" x2="334" y2="231" stroke="#1E9E5A" stroke-width="2.5"/>
+  <rect x="334" y="214" width="286" height="36" rx="8" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="1.5"/>
+  <text x="346" y="236" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#167A44">5. Exit Door: return 0 means "All done!" then }</text>
+</svg>

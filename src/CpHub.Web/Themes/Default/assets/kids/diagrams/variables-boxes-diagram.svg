@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" fill="none">
+  <rect width="640" height="230" rx="16" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="2"/>
+
+  <!-- Step 1: int a, b; -->
+  <rect x="20" y="22" width="182" height="186" rx="12" fill="#E8F0FB" stroke="#1A73C8" stroke-width="2"/>
+  <text x="111" y="46" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#1A73C8">int a, b;</text>
+  <text x="111" y="65" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#5E6878">1. Make 2 empty jars</text>
+  <rect x="44" y="88" width="56" height="72" rx="8" fill="#FFFFFF" stroke="#1A73C8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="72" y="130" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#5E6878">?</text>
+  <rect x="44" y="166" width="56" height="24" rx="6" fill="#1A73C8"/>
+  <text x="72" y="182" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFFFFF">a</text>
+  <rect x="122" y="88" width="56" height="72" rx="8" fill="#FFFFFF" stroke="#1A73C8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="150" y="130" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#5E6878">?</text>
+  <rect x="122" y="166" width="56" height="24" rx="6" fill="#1A73C8"/>
+  <text x="150" y="182" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFFFFF">b</text>
+
+  <!-- Arrow 1 -->
+  <line x1="208" y1="115" x2="226" y2="115" stroke="#1E2430" stroke-width="2.5"/>
+  <polygon points="224,110 233,115 224,120" fill="#1E2430"/>
+
+  <!-- Step 2: cin >> a >> b; -->
+  <rect x="236" y="22" width="188" height="186" rx="12" fill="#FFF4CC" stroke="#F4B400" stroke-width="2"/>
+  <text x="330" y="46" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1E2430">cin &gt;&gt; a &gt;&gt; b;</text>
+  <text x="330" y="65" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#5E6878">2. Keyboard fills jars</text>
+  <rect x="275" y="75" width="110" height="24" rx="6" fill="#1E2430"/>
+  <text x="330" y="91" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#F4B400">Input: 7  3</text>
+  <rect x="262" y="114" width="56" height="52" rx="8" fill="#FFFFFF" stroke="#F4B400" stroke-width="2"/>
+  <text x="290" y="146" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="800" fill="#1E2430">7</text>
+  <rect x="262" y="170" width="56" height="22" rx="6" fill="#1E2430"/>
+  <text x="290" y="185" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFFFFF">a</text>
+  <rect x="342" y="114" width="56" height="52" rx="8" fill="#FFFFFF" stroke="#F4B400" stroke-width="2"/>
+  <text x="370" y="146" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="800" fill="#1E2430">3</text>
+  <rect x="342" y="170" width="56" height="22" rx="6" fill="#1E2430"/>
+  <text x="370" y="185" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFFFFF">b</text>
+
+  <!-- Arrow 2 -->
+  <line x1="430" y1="115" x2="448" y2="115" stroke="#1E2430" stroke-width="2.5"/>
+  <polygon points="446,110 455,115 446,120" fill="#1E2430"/>
+
+  <!-- Step 3: cout << a + b; -->
+  <rect x="458" y="22" width="162" height="186" rx="12" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="2"/>
+  <text x="539" y="46" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#167A44">cout &lt;&lt; a + b;</text>
+  <text x="539" y="65" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#5E6878">3. Reads inside jars</text>
+  <rect x="476" y="88" width="126" height="62" rx="10" fill="#1E2430" stroke="#1E9E5A" stroke-width="2"/>
+  <text x="539" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#E3F4EA">SCREEN</text>
+  <text x="539" y="134" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="22" font-weight="800" fill="#FFFFFF">10</text>
+  <text x="539" y="174" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#167A44">7 + 3 = 10</text>
+  <text x="539" y="191" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#5E6878">Works for ANY input!</text>
+</svg>

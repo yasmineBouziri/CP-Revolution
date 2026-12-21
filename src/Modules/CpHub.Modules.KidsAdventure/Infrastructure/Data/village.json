@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "binary-search-village",
+    "title": "Finding a book in half the steps",
+    "subtitle": "Pure theory without code — binary search in plain words",
+    "conceptBadge": "Pure theory · Binary search",
+    "storyIntro": "In the Home village library, 1,000 numbered scrolls sit neatly in order from 1 to 1,000. How do you find scroll 742 without reading every single shelf?",
+    "steps": [
+      "Open right in the middle: scroll 500. Since 742 is bigger than 500, every scroll from 1 to 500 can be ignored forever!",
+      "Look at the middle of what remains (501 to 1,000): scroll 750. Since 742 is smaller than 750, ignore 750 to 1,000.",
+      "Keep cutting the shelf in half. With 1,000 scrolls, you need at most 10 checks instead of 1,000!"
+    ],
+    "thinkPrompt": "If a village street has 16 sorted houses and you check the middle house each time, how many houses are left after 1 check?",
+    "thinkAnswer": "At most 8 houses — every single check throws away half of the search space!"
+  },
+  {
+    "slug": "edge-cases-village",
+    "title": "Why edge cases hide in plain sight",
+    "subtitle": "Pure theory without code — Tech-Fennec's checklist",
+    "conceptBadge": "Pure theory · Edge cases",
+    "storyIntro": "Most programs work on normal examples like 5 or 10, then trip on tiny or huge inputs. In competitive programming, checking the edges saves your score!",
+    "steps": [
+      "Check the smallest possible input: what if n is 0 or 1, or the list has only 1 item?",
+      "Check exact boundaries: does the problem say 'less than 5' (< 5) or 'at most 5' (<= 5)?",
+      "Check negative or equal values: if two scores tie, should both win or only the first?"
+    ],
+    "thinkPrompt": "Suppose a rule says 'children aged 10 to 15 can enter'. Should age 10 and age 15 be allowed in?",
+    "thinkAnswer": "Yes! '10 to 15' includes both endpoints: age >= 10 && age <= 15."
+  }
+]

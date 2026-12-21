@@ -1,10 +1,25 @@
-/* Kids layout: same palette, bigger shapes, warm and friendly. */
+/* Kids layout & adventure screens: tokens.css only (no hex colours or colour names). */
 .kids-body {
     background: var(--surface-page);
+    overflow-x: clip;
 }
 
+.kids-body .row > *,
+.kids-body .d-grid > *,
+.kids-card,
+.kids-card > * {
+    min-width: 0;
+}
+
+/* Match normal navbar layout: logo + brand on the far left, menu next, chips on right */
 .cphub-navbar--kids {
-    min-height: 4.5rem;
+    min-height: 4.1rem;
+}
+
+@media (min-width: 992px) {
+    .cphub-navbar--kids .cphub-navbar__controls {
+        margin-left: auto;
+    }
 }
 
 .kids-card {
@@ -25,7 +40,2109 @@
 }
 
 .kids-guide__mascot {
-    width: 3rem;
-    height: 3rem;
+    width: 3.25rem;
+    height: 3.25rem;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Constrain interactive mascot SVGs cleanly to their parent containers */
+.kids-guide__mascot .mascot-interactive,
+.kids-party-member__avatar .mascot-interactive,
+.kids-stop__cat .mascot-interactive,
+.kids-scene-dialogue-panel__mascot .mascot-interactive,
+.kids-actor-slot .mascot-interactive,
+.kids-night-ally .mascot-interactive {
+    width: 100%;
+    height: 100%;
+}
+
+.kids-guide__mascot .mascot-svg,
+.kids-party-member__avatar .mascot-svg,
+.kids-stop__cat .mascot-svg,
+.kids-scene-dialogue-panel__mascot .mascot-svg,
+.kids-actor-slot .mascot-svg,
+.kids-night-ally .mascot-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.kids-party-member__avatar .mascot-bubble,
+.kids-stop__cat .mascot-bubble,
+.kids-guide__mascot .mascot-bubble {
+    display: none;
+}
+
+/* Status strip & Hope light meter (Adventure page only) */
+.kids-status-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: .65rem 1rem;
+}
+
+.kids-status-strip__items {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.kids-hope-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .3rem .75rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-brand-soft);
+    border: 1px solid color-mix(in srgb, var(--color-brand) 30%, transparent);
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.kids-hope-progress {
+    width: 6.5rem;
+    height: .55rem;
+    border: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    appearance: none;
+    background: color-mix(in srgb, var(--ink) 10%, var(--surface));
+}
+
+.kids-hope-progress::-webkit-progress-bar {
+    background: color-mix(in srgb, var(--ink) 10%, var(--surface));
+    border-radius: var(--radius-lg);
+}
+
+.kids-hope-progress::-webkit-progress-value {
+    background: var(--color-highlight);
+    border-radius: var(--radius-lg);
+}
+
+.kids-hope-progress::-moz-progress-bar {
+    background: var(--color-highlight);
+    border-radius: var(--radius-lg);
+}
+
+.kids-hope-pill__val {
+    font-family: var(--font-mono);
+    font-size: .78rem;
+}
+
+/* Badges */
+.kids-badge-info,
+.kids-badge-highlight,
+.kids-badge-done {
+    display: inline-block;
+    padding: .2rem .65rem;
+    border-radius: var(--radius-lg);
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.kids-badge-info {
+    background: var(--color-info-soft);
+    color: var(--color-info);
+}
+
+.kids-badge-highlight {
+    background: var(--color-highlight-soft);
+    color: var(--ink);
+}
+
+.kids-badge-done {
+    background: var(--color-success-soft);
+    color: var(--color-brand-strong);
+}
+
+.kids-text-brand {
+    color: var(--color-brand-strong);
+}
+
+.kids-breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    font-size: .88rem;
+}
+
+.kids-intro-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: var(--color-info-soft);
+    border: 1px solid color-mix(in srgb, var(--color-info) 35%, transparent);
+    border-radius: var(--radius-lg);
+    padding: .9rem 1.2rem;
+}
+
+.kids-intro-banner__body {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .85rem;
+}
+
+.kids-intro-banner__actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+/* World screen (Tunisia map) */
+.kids-world-panel {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-info-soft) 72%, var(--surface)) 0%,
+        var(--surface) 100%
+    );
+    padding: 1.35rem;
+    overflow: hidden;
+}
+
+.kids-world-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.kids-world-globe {
+    width: 3.4rem;
+    height: 3.4rem;
+    flex-shrink: 0;
+}
+
+.kids-world-scroll {
+    max-height: 33rem;
+    overflow-y: auto;
+    padding: .75rem .35rem 3.25rem;
+}
+
+.kids-world-panel__fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3.5rem;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--surface));
+}
+
+.kids-path-track {
+    position: relative;
+    min-height: 55rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.4rem;
+    padding: 1rem .5rem;
+}
+
+.kids-path-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.kids-path-svg__line {
+    stroke: var(--ink);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 2 12;
+    opacity: .65;
+}
+
+.kids-stop {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: .95rem;
+    padding: 0 .75rem;
+}
+
+.kids-stop--left {
+    justify-content: flex-start;
+    padding-left: 14%;
+}
+
+.kids-stop--right {
+    justify-content: flex-start;
+    padding-left: 24%;
+}
+
+.kids-stop__marker {
+    position: relative;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.kids-stop__cat {
+    position: relative;
+    width: 3.1rem;
+    height: 3.1rem;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.kids-stop__cat--pointing {
+    display: inline-flex;
+    align-items: center;
+    filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--color-highlight) 45%, transparent));
+    animation: kidsPointNudge 1.8s ease-in-out infinite;
+}
+
+.kids-stop__pointer {
+    position: absolute;
+    right: -.55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: .05rem .3rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-highlight);
+    color: var(--ink);
+    font-size: .72rem;
+    font-weight: 800;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.kids-node--selected {
+    outline: 4px solid color-mix(in srgb, var(--color-highlight) 75%, transparent);
+    outline-offset: 2px;
+}
+
+.kids-stop__card--selected {
+    border-color: var(--color-highlight);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-highlight) 32%, transparent);
+}
+
+@keyframes kidsPointNudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+}
+
+.kids-node {
+    width: 3.65rem;
+    height: 3.65rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    text-decoration: none;
+    border: 3px solid var(--surface);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--ink) 12%, transparent);
+    transition: transform .15s ease;
+}
+
+a.kids-node:hover {
+    transform: scale(1.06);
+}
+
+.kids-node--active,
+.kids-node--done {
+    background: var(--color-brand);
+    color: var(--surface);
+}
+
+.kids-node--village {
+    background: var(--surface);
+    border: 2.5px dashed var(--color-info);
+    color: var(--color-info);
+}
+
+.kids-node--locked {
+    background: color-mix(in srgb, var(--border) 85%, var(--surface));
+    color: var(--ink-muted);
+}
+
+.kids-node__icon {
+    width: 1.65rem;
+    height: 1.65rem;
+}
+
+.kids-stop__card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: .7rem 1rem;
+    min-width: 12.5rem;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.kids-stop__card--locked {
+    opacity: .82;
+}
+
+.kids-stop__link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.kids-stop__title {
+    display: block;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.kids-stop__sub {
+    display: block;
+    font-size: .8rem;
+    color: var(--ink-muted);
+}
+
+/* Quest list & party */
+.kids-place-eyebrow {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--color-brand-strong);
+    margin-bottom: .15rem;
+}
+
+.kids-quest-list {
+    display: grid;
+    gap: .55rem;
+}
+
+.kids-quest-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .65rem .9rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    font-size: .92rem;
+    transition: transform .12s ease, border-color .15s ease;
+}
+
+a.kids-quest-row:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-info);
+}
+
+.kids-quest-row--done {
+    background: var(--color-success-soft);
+    border-color: color-mix(in srgb, var(--color-brand) 30%, transparent);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.kids-quest-row--done .kids-quest-row__status {
+    color: var(--color-brand-strong);
+    font-weight: 700;
+}
+
+.kids-quest-row--next {
+    background: var(--surface);
+    border: 1.5px solid var(--color-info);
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.kids-quest-row--next .kids-quest-row__status {
+    color: var(--color-info);
+}
+
+.kids-quest-row--locked {
+    background: var(--surface-page);
+    color: var(--ink-muted);
+}
+
+.kids-boss-pill {
+    margin-left: .4rem;
+    padding: .1rem .45rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-highlight-soft);
+    color: var(--ink);
+    font-size: .7rem;
+    font-weight: 700;
+}
+
+.kids-party-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.kids-party-member {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .55rem .65rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface-page);
+    min-width: 0;
+}
+
+.kids-party-member--active {
+    background: var(--color-success-soft);
+    border-color: color-mix(in srgb, var(--color-brand) 30%, transparent);
+}
+
+.kids-party-member__avatar {
+    width: 2.85rem;
+    height: 2.85rem;
+    flex-shrink: 0;
+}
+
+.kids-party-member__meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.kids-party-member__name {
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.kids-party-member__role {
+    font-size: .72rem;
+    color: var(--ink-muted);
+}
+
+.kids-party-member--locked {
+    opacity: .55;
+    filter: grayscale(1);
+}
+
+/* Full-screen Theater Stage for Intro Story & Quest Scenes */
+.kids-theater {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-height: clamp(32rem, 76dvh, 48rem);
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    background: var(--surface-code);
+    overflow: hidden;
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.kids-theater__art {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: clamp(26rem, 64dvh, 44rem);
+    margin: 0 auto;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kids-theater__hud {
+    position: absolute;
+    top: 1rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
+    pointer-events: none;
+}
+
+.kids-theater__hud > * {
+    pointer-events: auto;
+}
+
+.kids-theater__dots {
+    display: grid;
+    grid-template-columns: repeat(4, 2.25rem);
+    gap: .4rem;
+}
+
+.kids-cinema-dot {
+    height: .38rem;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--surface) 35%, transparent);
+    cursor: pointer;
+    padding: 0;
+}
+
+.kids-cinema-dot.is-done {
+    background: var(--color-brand);
+}
+
+.kids-cinema-dot.is-active {
+    background: var(--color-highlight);
+}
+
+.kids-theater__skip,
+.kids-theater__title-pill,
+.kids-theater__counter-pill {
+    background: color-mix(in srgb, var(--ink) 72%, transparent);
+    color: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--surface) 25%, transparent);
+    border-radius: var(--radius-lg);
+    padding: .35rem .85rem;
+    font-size: .82rem;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+}
+
+.kids-theater__skip:hover {
+    color: var(--surface);
+    background: color-mix(in srgb, var(--ink) 90%, transparent);
+}
+
+.kids-theater__viewport,
+.kids-theater__frame {
+    position: relative;
+    width: 100%;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.kids-theater__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.kids-actor-slot {
+    position: absolute;
+    z-index: 2;
+    width: clamp(3.4rem, 11vw, 8rem);
+    height: clamp(3.4rem, 11vw, 8rem);
+}
+
+.kids-actor-slot--tiny-gate {
+    left: 20%;
+    bottom: 18%;
+    width: clamp(2.8rem, 8vw, 5.25rem);
+    height: clamp(2.8rem, 8vw, 5.25rem);
+}
+
+.kids-actor-slot--left-low {
+    left: 16%;
+    bottom: 18%;
+}
+
+.kids-actor-slot--center-low {
+    left: 44%;
+    bottom: 18%;
+}
+
+.kids-actor-slot--right-low {
+    right: 16%;
+    bottom: 18%;
+}
+
+.kids-actor-slot--right-mid {
+    right: 22%;
+    bottom: 24%;
+    width: clamp(3.2rem, 10vw, 7rem);
+    height: clamp(3.2rem, 10vw, 7rem);
+}
+
+.kids-theater__footer {
+    position: relative;
+}
+
+/* Soft bottom gradient only — keeps the full illustrated scene visible */
+.kids-theater__scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 7.5rem;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        color-mix(in srgb, var(--ink) 88%, transparent) 0%,
+        color-mix(in srgb, var(--ink) 52%, transparent) 55%,
+        transparent 100%
+    );
+}
+
+/* Movie-style centered subtitles at the very bottom */
+.kids-theater__subtitles {
+    position: absolute;
+    left: 8.5rem;
+    right: 8.5rem;
+    bottom: .95rem;
+    z-index: 4;
+    text-align: center;
+    color: var(--surface);
+    pointer-events: none;
+}
+
+.kids-theater__sub-tag {
+    display: inline-block;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--color-highlight);
+    text-shadow: 0 1px 4px var(--ink);
+    margin-bottom: .1rem;
+}
+
+.kids-theater__sub-line {
+    font-size: .98rem;
+    font-weight: 600;
+    line-height: 1.38;
+    text-shadow: 0 1px 6px var(--ink), 0 0 12px var(--ink);
+}
+
+/* Extreme left & right controls */
+.kids-theater__edge-left {
+    position: absolute;
+    left: 1.15rem;
+    bottom: 1.05rem;
+    z-index: 5;
+}
+
+.kids-theater__edge-right {
+    position: absolute;
+    right: 1.15rem;
+    bottom: 1.05rem;
+    z-index: 5;
+}
+
+.kids-theater__edge-btn {
+    border: 1px solid color-mix(in srgb, var(--surface) 38%, transparent);
+    background: color-mix(in srgb, var(--ink) 72%, transparent);
+    color: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: .42rem .9rem;
+    font-size: .85rem;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+}
+
+.kids-theater__edge-btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ink) 92%, transparent);
+}
+
+.kids-theater__edge-btn:disabled {
+    opacity: .38;
+}
+
+.kids-theater__edge-cta {
+    border-radius: var(--radius-lg);
+    padding: .45rem 1rem;
+    font-size: .85rem;
+}
+
+@media (max-width: 767.98px) {
+    .kids-theater__scrim {
+        height: 10rem;
+    }
+
+    .kids-theater__subtitles {
+        left: 1rem;
+        right: 1rem;
+        bottom: 3.75rem;
+    }
+
+    .kids-actor-slot {
+        width: 6.25rem;
+        height: 6.25rem;
+    }
+
+    .kids-actor-slot--tiny-gate {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+}
+
+/* Entrance animations */
+@keyframes kidsPopIn {
+    0% { opacity: 0; transform: scale(.78) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes kidsSlideLeft {
+    0% { opacity: 0; transform: translateX(-28px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes kidsSlideRight {
+    0% { opacity: 0; transform: translateX(28px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes kidsStarPop {
+    0% { opacity: .2; transform: scale(.45) rotate(-18deg); }
+    70% { opacity: 1; transform: scale(1.18) rotate(4deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.kids-anim-pop {
+    animation: kidsPopIn .42s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.kids-anim-slide-left {
+    animation: kidsSlideLeft .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.kids-anim-slide-right {
+    animation: kidsSlideRight .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.kids-anim-star-pop {
+    animation: kidsStarPop .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kids-anim-pop,
+    .kids-anim-slide-left,
+    .kids-anim-slide-right,
+    .kids-anim-star-pop,
+    .kids-anim-hover-ufo,
+    .kids-anim-float,
+    .kids-anim-pulse-glow {
+        animation: none;
+    }
+
+    .kids-node,
+    .kids-quest-row {
+        transition: none;
+    }
+}
+
+/* Manuscript screen */
+.kids-lesson-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .35rem;
+}
+
+.kids-lesson-nav__link {
+    display: block;
+    padding: .5rem .7rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: .88rem;
+}
+
+.kids-lesson-nav__link--done {
+    color: var(--color-brand-strong);
+    font-weight: 600;
+}
+
+.kids-lesson-nav__link--current {
+    background: var(--color-info-soft);
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.kids-lesson-nav__link--locked {
+    color: var(--ink-muted);
+}
+
+.kids-manuscript {
+    min-width: 0;
+    max-width: 100%;
+    background-color: color-mix(in srgb, var(--color-highlight-soft) 58%, var(--surface));
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 29px,
+        color-mix(in srgb, var(--color-highlight) 28%, transparent) 30px
+    );
+    border: 1.5px solid color-mix(in srgb, var(--color-highlight) 70%, transparent);
+    border-radius: var(--radius-lg);
+    padding: 1.65rem 1.75rem;
+    min-height: 27rem;
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.kids-manuscript__eyebrow {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: .35rem;
+}
+
+.kids-manuscript__lead {
+    line-height: 1.65;
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.kids-manuscript__analogy {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    border-left: 4px solid var(--color-highlight);
+    border-radius: var(--radius-sm);
+    padding: .75rem 1rem;
+}
+
+.kids-line-guide {
+    min-width: 0;
+    max-width: 100%;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: .85rem 1rem;
+}
+
+.kids-line-guide__row {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    padding-bottom: .45rem;
+    border-bottom: 1px dashed var(--border);
+    overflow-wrap: anywhere;
+}
+
+.kids-line-guide__row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.kids-line-guide__code {
+    font-family: var(--font-mono);
+    font-size: .82rem;
+    color: var(--color-info);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.kids-manuscript-actions {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+}
+
+/* Puzzle & Spell */
+.kids-puzzle-options {
+    display: grid;
+    gap: .6rem;
+}
+
+.kids-puzzle-option {
+    width: 100%;
+    text-align: left;
+    padding: .75rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+
+.kids-puzzle-option:hover,
+.kids-puzzle-option--selected {
+    border-color: var(--color-info);
+    background: var(--color-info-soft);
+}
+
+.kids-puzzle-feedback {
+    padding: .75rem 1rem;
+    border-radius: var(--radius);
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.kids-puzzle-feedback--ok {
+    background: var(--color-success-soft);
+    color: var(--color-brand-strong);
+}
+
+.kids-puzzle-feedback--hint {
+    background: var(--color-highlight-soft);
+    color: var(--ink);
+}
+
+/* Spell Night Scene */
+.kids-spell-scene {
+    background: var(--surface-code);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    min-height: 29rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    color: var(--surface);
+}
+
+.kids-lantern-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 0 .5rem 1.5rem;
+}
+
+.kids-lantern-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.kids-lantern-cord {
+    width: 3px;
+    height: 4.5rem;
+    background: color-mix(in srgb, var(--surface) 45%, transparent);
+}
+
+.kids-lantern-orb {
+    width: 3.1rem;
+    height: 3.1rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+.kids-lantern-orb--lit {
+    background: var(--color-highlight);
+    color: var(--ink);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--color-highlight) 55%, transparent);
+}
+
+.kids-lantern-orb--dim {
+    background: color-mix(in srgb, var(--ink-muted) 65%, var(--surface-code));
+    color: var(--surface);
+}
+
+.kids-night-prop-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    min-height: 11rem;
+}
+
+.kids-night-prop-badge {
+    padding: 1.1rem;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--surface) 10%, transparent);
+}
+
+.kids-night-prop-badge--lit {
+    box-shadow: 0 0 26px color-mix(in srgb, var(--color-highlight) 45%, transparent);
+    background: color-mix(in srgb, var(--color-highlight) 20%, transparent);
+}
+
+.kids-night-prop-img {
+    width: 6rem;
+    height: 6rem;
+}
+
+.kids-night-wide-scene {
+    width: 100%;
+    max-height: 15rem;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in srgb, var(--surface) 22%, transparent);
+}
+
+.kids-night-wide-scene--lit {
+    border-color: var(--color-highlight);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--color-highlight) 35%, transparent);
+}
+
+.kids-night-ally {
+    width: 5.5rem;
+    height: 5.5rem;
+}
+
+.kids-scene-dialogue-panel {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: color-mix(in srgb, var(--surface) 7%, transparent);
+    border-radius: var(--radius);
+    padding: 1rem;
+}
+
+.kids-scene-dialogue-panel__mascot {
+    width: 3.75rem;
+    height: 3.75rem;
+    flex-shrink: 0;
+}
+
+/* Stars & Spell Scroll */
+.kids-stars-row {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    flex-shrink: 0;
+}
+
+.kids-star-svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.kids-star-svg--lit {
+    fill: var(--color-highlight);
+}
+
+.kids-star-svg--dim {
+    fill: var(--border);
+}
+
+.kids-spell-code {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    background: var(--surface-code);
+    color: var(--surface);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+}
+
+.kids-spell-code__pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: .95rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.kids-spell-blank {
+    display: inline-block;
+    min-width: 2.2rem;
+    text-align: center;
+    padding: .05rem .45rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-highlight);
+    color: var(--ink);
+    font-weight: 800;
+}
+
+.kids-choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+
+.kids-choice-chip {
+    min-width: 3rem;
+    padding: .45rem .95rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kids-choice-chip--active {
+    border-color: var(--color-brand);
+    background: var(--color-success-soft);
+    color: var(--color-brand-strong);
+}
+
+.kids-result-card--ok {
+    border-color: color-mix(in srgb, var(--color-brand) 40%, transparent);
+    background: color-mix(in srgb, var(--color-success-soft) 50%, var(--surface));
+}
+
+.kids-result-card--retry {
+    border-color: color-mix(in srgb, var(--color-highlight) 55%, transparent);
+    background: color-mix(in srgb, var(--color-highlight-soft) 45%, var(--surface));
+}
+
+.kids-toolbox-unlock {
+    border-top: 1px solid var(--border);
+    padding-top: .75rem;
+}
+
+.kids-hint-box {
+    background: var(--color-info-soft);
+    border-radius: var(--radius-sm);
+    padding: .65rem .85rem;
+    font-size: .88rem;
+}
+
+/* Backpack, Village, Training */
+.kids-note-summary {
+    background: var(--color-highlight-soft);
+    border-radius: var(--radius-sm);
+    padding: .75rem .95rem;
+}
+
+.kids-village-steps {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: .55rem;
+}
+
+.kids-lock-hero {
+    width: 4rem;
+    height: 4rem;
+}
+
+.kids-letter-box {
+    background: color-mix(in srgb, var(--color-highlight-soft) 50%, var(--surface));
+    border-left: 4px solid var(--color-highlight);
+    border-radius: var(--radius-sm);
+    padding: .85rem 1rem;
+}
+
+.kids-code-textarea {
+    font-family: var(--font-mono);
+    font-size: .9rem;
+    background: var(--surface-code);
+    color: var(--surface);
+    border-color: var(--surface-code);
+}
+
+.kids-code-textarea:focus {
+    background: var(--surface-code);
+    color: var(--surface);
+}
+
+.kids-training-result {
+    padding: .75rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+/* Rich manuscript sections, diagrams, screen preview, resources */
+.kids-pre-line {
+    white-space: pre-line;
+}
+
+.kids-manuscript-sections {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.kids-manuscript-sections > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.kids-manuscript-section {
+    min-width: 0;
+    max-width: 100%;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.25rem;
+}
+
+.kids-manuscript__section-body {
+    line-height: 1.65;
+    margin-bottom: .9rem;
+    overflow-wrap: anywhere;
+}
+
+.kids-diagram {
+    min-width: 0;
+    max-width: 100%;
+    margin: .75rem 0 1rem;
+    padding: .65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.kids-diagram__img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+}
+
+.kids-diagram__caption {
+    margin-top: .5rem;
+    font-size: .8rem;
+    color: var(--ink-muted);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.kids-screen-preview {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    background: var(--surface-code);
+    color: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: .65rem .9rem;
+    border-left: 4px solid var(--color-brand);
+}
+
+.kids-screen-preview__label {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--color-brand-soft);
+    margin-bottom: .25rem;
+}
+
+.kids-screen-preview__pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: .88rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+}
+
+.kids-resource-item {
+    padding-bottom: .75rem;
+    border-bottom: 1px dashed var(--border);
+}
+
+.kids-resource-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.kids-resource-item__link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-info);
+}
+
+.kids-resource-item__link:hover {
+    text-decoration: underline;
+}
+
+/* Multi-question puzzle & multi-blank spell */
+.kids-puzzle-question {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface-page);
+}
+
+.kids-puzzle-question--solved {
+    border-color: color-mix(in srgb, var(--color-brand) 45%, transparent);
+    background: color-mix(in srgb, var(--color-success-soft) 35%, var(--surface));
+}
+
+.kids-puzzle-question__num {
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: .35rem;
+}
+
+.kids-puzzle-next--locked {
+    opacity: .55;
+    pointer-events: none;
+}
+
+.kids-spell-slot-group {
+    padding: .75rem .9rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-page);
+    border: 1px solid var(--border);
+}
+
+.kids-review-alert {
+    background: var(--color-highlight-soft);
+    border: 1.5px solid var(--color-highlight);
+    border-left: 5px solid var(--color-danger);
+    border-radius: var(--radius);
+    padding: .95rem 1.15rem;
+    color: var(--ink);
+}
+
+.kids-puzzle-option--correct {
+    border-color: var(--color-brand);
+    background: var(--color-success-soft);
+    color: var(--color-brand-strong);
+    font-weight: 700;
+}
+
+.kids-puzzle-option--wrong {
+    border-color: var(--color-danger);
+    background: var(--color-danger-soft);
+    color: var(--ink);
+}
+
+/* Full-width animated Spell Theater stage */
+.kids-spell-theater {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface-code);
+    border: 1px solid var(--border);
+    min-height: 25rem;
+    height: clamp(25rem, 56dvh, 36rem);
+}
+
+.kids-gate-stage,
+.kids-spell-theater__backdrop-stage,
+.kids-spell-theater__lantern-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.kids-spell-theater__lantern-stage {
+    padding: 2rem 1.5rem 6rem;
+}
+
+.kids-spell-theater__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.kids-spell-theater__backdrop-stage--lit .kids-spell-theater__bg {
+    filter: brightness(1.06);
+}
+
+.kids-spell-theater__actor {
+    position: absolute;
+    left: 16%;
+    bottom: 18%;
+    width: 5.5rem;
+    height: 5.5rem;
+    z-index: 4;
+}
+
+.kids-spell-theater__ally {
+    position: absolute;
+    right: 18%;
+    bottom: 20%;
+    width: 5.5rem;
+    height: 5.5rem;
+    z-index: 4;
+}
+
+.kids-spell-theater__subtitles {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: .95rem;
+    z-index: 5;
+    text-align: center;
+    color: var(--surface);
+    pointer-events: none;
+}
+
+/* Medina Gate Doors, Light & Dust */
+.kids-gate-doors {
+    position: absolute;
+    left: 50%;
+    top: 31%;
+    width: 28.5%;
+    height: 52%;
+    transform: translateX(-50%);
+    display: flex;
+    overflow: hidden;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.kids-gate-door {
+    width: 50%;
+    height: 100%;
+    object-fit: fill;
+    transition: transform .85s cubic-bezier(.22, 1, .36, 1), opacity .6s ease;
+}
+
+.kids-gate-door--left {
+    transform-origin: left center;
+}
+
+.kids-gate-door--right {
+    transform-origin: right center;
+}
+
+.kids-gate-stage--open .kids-gate-door--left {
+    transform: translateX(-78%) scaleX(.22);
+}
+
+.kids-gate-stage--open .kids-gate-door--right {
+    transform: translateX(78%) scaleX(.22);
+}
+
+.kids-gate-light {
+    position: absolute;
+    left: 50%;
+    top: 26%;
+    width: 36%;
+    height: 60%;
+    transform: translateX(-50%);
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--color-highlight) 70%, var(--surface)) 0%,
+        color-mix(in srgb, var(--color-highlight) 28%, transparent) 48%,
+        transparent 75%
+    );
+    transition: opacity .75s ease;
+}
+
+.kids-gate-stage--open .kids-gate-light {
+    opacity: 1;
+    animation: kidsLightPulse 2.4s ease-in-out infinite;
+}
+
+.kids-gate-tablet {
+    position: absolute;
+    left: 50%;
+    top: 15%;
+    transform: translateX(-50%);
+    z-index: 5;
+    min-width: 12.5rem;
+    max-width: 20rem;
+    padding: .45rem .85rem;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--surface-code) 94%, transparent);
+    border: 2.5px solid var(--color-highlight);
+    color: var(--color-highlight);
+    text-align: center;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+.kids-gate-tablet--ok {
+    border-color: var(--color-brand);
+    color: var(--color-brand-soft);
+    box-shadow: 0 0 26px color-mix(in srgb, var(--color-brand) 55%, transparent);
+}
+
+.kids-gate-tablet--fail {
+    border-color: var(--color-danger);
+    color: var(--color-danger-soft);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--color-danger) 50%, transparent);
+}
+
+.kids-gate-tablet__eyebrow {
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    opacity: .88;
+    margin-bottom: .1rem;
+}
+
+.kids-gate-tablet__text {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: .86rem;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: pre-wrap;
+}
+
+.kids-gate-dust {
+    position: absolute;
+    bottom: 17%;
+    width: 10rem;
+    height: 4.5rem;
+    z-index: 4;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.kids-gate-dust--left {
+    left: 33%;
+}
+
+.kids-gate-dust--right {
+    right: 33%;
+}
+
+.kids-gate-dust__img {
+    width: 100%;
+    height: 100%;
+}
+
+.kids-gate-stage--shut-shake {
+    animation: kidsGateShake .55s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+.kids-gate-stage--shut-shake .kids-gate-dust--left {
+    animation: kidsDustLeft 1.2s ease-out forwards;
+}
+
+.kids-gate-stage--shut-shake .kids-gate-dust--right {
+    animation: kidsDustRight 1.2s ease-out forwards;
+}
+
+@keyframes kidsGateShake {
+    0%, 100% { transform: translateX(0); }
+    18% { transform: translateX(-7px); }
+    36% { transform: translateX(7px); }
+    54% { transform: translateX(-5px); }
+    72% { transform: translateX(4px); }
+}
+
+@keyframes kidsDustLeft {
+    0% { opacity: 0; transform: translate(18px, 6px) scale(.55); }
+    25% { opacity: .95; transform: translate(-8px, -4px) scale(1.02); }
+    100% { opacity: 0; transform: translate(-34px, -16px) scale(1.28); }
+}
+
+@keyframes kidsDustRight {
+    0% { opacity: 0; transform: translate(-18px, 6px) scale(.55); }
+    25% { opacity: .95; transform: translate(8px, -4px) scale(1.02); }
+    100% { opacity: 0; transform: translate(34px, -16px) scale(1.28); }
+}
+
+@keyframes kidsLightPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.06); }
+}
+
+/* Problem-specific interactive Spell FX overlays */
+.kids-lantern-overlay {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: 2.25rem;
+    padding: 0 1rem;
+}
+
+.kids-fx-stage-center {
+    position: absolute;
+    inset: 0 1rem 5.5rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .85rem;
+    pointer-events: none;
+}
+
+.kids-fx-stage-center .kids-gate-tablet {
+    position: static;
+    transform: none;
+}
+
+.kids-scale-beam {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .55rem 1rem;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--surface-code) 88%, transparent);
+    border: 2px solid var(--color-highlight);
+    color: var(--surface);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    transition: transform .5s ease;
+}
+
+.kids-scale-beam--balanced {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--color-brand) 45%, transparent);
+}
+
+.kids-scale-beam--tilted {
+    transform: rotate(-7deg);
+    border-color: var(--color-danger);
+}
+
+.kids-scale-pan {
+    padding: .25rem .55rem;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--surface) 14%, transparent);
+}
+
+.kids-scale-fulcrum {
+    color: var(--color-highlight);
+}
+
+.kids-loom-rows,
+.kids-gear-steps,
+.kids-trail-signs,
+.kids-array-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+}
+
+.kids-loom-row,
+.kids-gear-chip,
+.kids-trail-sign,
+.kids-array-cell,
+.kids-boat-badge {
+    padding: .4rem .8rem;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--surface-code) 90%, transparent);
+    border: 2px solid color-mix(in srgb, var(--surface) 35%, transparent);
+    color: var(--surface);
+    font-family: var(--font-mono);
+    font-size: .88rem;
+    font-weight: 700;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.kids-loom-row--lit,
+.kids-gear-chip--lit,
+.kids-trail-sign--go,
+.kids-array-cell--hit {
+    border-color: var(--color-highlight);
+    background: color-mix(in srgb, var(--color-brand) 85%, var(--surface-code));
+    color: var(--surface);
+    transform: translateY(-4px);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--color-highlight) 55%, transparent);
+}
+
+.kids-trail-sign--stop {
+    border-color: var(--color-danger);
+    background: color-mix(in srgb, var(--color-danger) 70%, var(--surface-code));
+}
+
+.kids-gear-arrow {
+    color: var(--color-highlight);
+    font-weight: 800;
+}
+
+.kids-mirage-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--color-highlight-soft) 45%, transparent),
+        color-mix(in srgb, var(--color-info-soft) 35%, transparent)
+    );
+    backdrop-filter: blur(2px);
+    transition: opacity .75s ease;
+}
+
+.kids-mirage-veil--clear {
+    opacity: 0;
+}
+
+.kids-boat-badge--sail {
+    border-color: var(--color-brand);
+    background: var(--color-brand);
+    animation: kidsBoatGlide 1.1s ease-out forwards;
+}
+
+.kids-lighthouse-beam {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    width: 70%;
+    height: 75%;
+    transform: translateX(-50%);
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--color-highlight) 62%, var(--surface)) 0%,
+        color-mix(in srgb, var(--color-highlight) 22%, transparent) 45%,
+        transparent 75%
+    );
+    transition: opacity .65s ease;
+}
+
+.kids-lighthouse-beam--on {
+    opacity: 1;
+    animation: kidsLightPulse 2.4s ease-in-out infinite;
+}
+
+/* Training hall & Course Trial Practice split workbench */
+.kids-sample-box {
+    background: var(--surface-page);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .55rem .75rem;
+}
+
+.kids-sample-box__label {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--ink-muted);
+    margin-bottom: .25rem;
+}
+
+.kids-sample-box__pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: .84rem;
+    color: var(--ink);
+    white-space: pre-wrap;
+}
+
+@keyframes kidsBoatGlide {
+    0% { transform: translateX(-28px); }
+    100% { transform: translateX(28px); }
+}
+
+@media (max-width: 991.98px) {
+    .kids-theater {
+        width: 100%;
+        margin-left: 0;
+        border-radius: var(--radius-lg);
+        min-height: clamp(30rem, 76dvh, 44rem);
+        height: auto;
+    }
+
+    .kids-theater__hud {
+        position: static;
+        padding: .75rem .85rem;
+        background: color-mix(in srgb, var(--ink) 92%, var(--surface-code));
+        border-bottom: 1px solid color-mix(in srgb, var(--surface) 14%, transparent);
+    }
+
+    .kids-theater__art {
+        flex: 1 1 auto;
+        min-height: clamp(18rem, 48dvh, 34rem);
+        height: auto;
+        max-height: none;
+    }
+
+    .kids-theater__scrim {
+        display: none;
+    }
+
+    .kids-theater__footer {
+        background: var(--surface-code);
+        padding: .95rem 1rem 1.05rem;
+        border-top: 1px solid color-mix(in srgb, var(--surface) 14%, transparent);
+        display: grid;
+        gap: .75rem;
+    }
+
+    .kids-theater__subtitles {
+        position: static;
+        text-align: center;
+        pointer-events: auto;
+    }
+
+    .kids-theater__controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+    }
+
+    .kids-theater__edge-left,
+    .kids-theater__edge-right {
+        position: static;
+    }
+
+    .kids-spell-theater {
+        height: auto;
+        min-height: clamp(22rem, 52dvh, 32rem);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .kids-gate-stage,
+    .kids-spell-theater__backdrop-stage {
+        flex: 1 1 auto;
+        min-height: clamp(16rem, 38dvh, 25rem);
+        height: auto;
+    }
+
+    .kids-spell-theater__bg {
+        object-fit: contain;
+    }
+
+    .kids-spell-theater__subtitles {
+        position: static;
+        padding: .85rem 1rem .95rem;
+        background: var(--surface-code);
+        border-top: 1px solid color-mix(in srgb, var(--surface) 14%, transparent);
+        pointer-events: auto;
+    }
+
+    .kids-spell-theater__lantern-stage {
+        min-height: 18rem;
+        padding: 1.5rem .5rem 2.5rem;
+    }
+}
+
+/* Course Trial Cards & Radio Options */
+.kids-trial-banner {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: .85rem 1rem;
+    background: var(--surface-page);
+}
+
+.kids-trial-banner--ready {
+    border-color: var(--color-highlight);
+    background: color-mix(in srgb, var(--color-highlight-soft) 45%, var(--surface));
+}
+
+.kids-trial-banner--done {
+    border-color: color-mix(in srgb, var(--color-brand) 38%, transparent);
+    background: color-mix(in srgb, var(--color-success-soft) 45%, var(--surface));
+}
+
+.kids-trial-banner--locked {
+    opacity: .78;
+}
+
+.kids-trial-radio {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    padding: .75rem .95rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+
+.kids-trial-radio:hover,
+.kids-trial-radio--checked {
+    border-color: var(--color-info);
+    background: var(--color-info-soft);
+}
+
+.kids-trial-radio--correct {
+    border-color: var(--color-brand);
+    background: var(--color-success-soft);
+}
+
+.kids-trial-radio--wrong {
+    border-color: var(--color-danger);
+    background: var(--color-danger-soft);
+}
+
+.kids-badge-wrong {
+    display: inline-block;
+    padding: .2rem .65rem;
+    border-radius: var(--radius-lg);
+    font-size: .75rem;
+    font-weight: 700;
+    background: var(--color-danger-soft);
+    color: var(--ink);
+}
+
+/* Ask a mentor message threads */
+.kids-mentor-thread {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: .9rem 1rem;
+    background: var(--surface-page);
+}
+
+.kids-mentor-reply {
+    background: color-mix(in srgb, var(--color-success-soft) 65%, var(--surface));
+    border-left: 4px solid var(--color-brand);
+    border-radius: var(--radius-sm);
+    padding: .65rem .85rem;
+}
+
+.kids-mentor-pending {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: .55rem .8rem;
+}
+
+@media (max-width: 767.98px) {
+    .kids-manuscript {
+        padding: 1rem .95rem;
+        min-height: 0;
+    }
+
+    .kids-manuscript-section {
+        padding: .9rem;
+    }
+
+    .kids-diagram {
+        padding: .45rem;
+    }
+
+    .kids-world-panel {
+        padding: 1rem .85rem;
+    }
+
+    .kids-stop--left,
+    .kids-stop--right {
+        padding-left: .25rem;
+        padding-right: .25rem;
+    }
+
+    .kids-stop__card {
+        min-width: 0;
+        flex: 1 1 auto;
+        padding: .6rem .75rem;
+    }
+
+    .kids-node {
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.05rem;
+    }
+
+    .kids-stop__cat {
+        width: 2.35rem;
+        height: 2.35rem;
+    }
+
+    .kids-theater__dots {
+        grid-template-columns: repeat(4, 1.4rem);
+        gap: .25rem;
+    }
+
+    .kids-theater__skip,
+    .kids-theater__title-pill,
+    .kids-theater__counter-pill {
+        padding: .28rem .6rem;
+        font-size: .74rem;
+    }
+
+    .kids-theater__sub-line {
+        font-size: .88rem;
+    }
+
+    .kids-lantern-overlay {
+        gap: .55rem;
+    }
+
+    .kids-lantern-cord {
+        height: 2.4rem;
+    }
+
+    .kids-lantern-orb {
+        width: 2.3rem;
+        height: 2.3rem;
+        font-size: .9rem;
+    }
+
+    .kids-fx-stage-center {
+        inset: .35rem .4rem;
+        gap: .35rem;
+    }
+
+    .kids-spell-theater__actor {
+        left: 4%;
+        bottom: 14%;
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .kids-gate-tablet {
+        min-width: 8rem;
+        max-width: calc(100% - 1rem);
+        top: 8%;
+        padding: .3rem .55rem;
+    }
+
+    .kids-gate-tablet__text {
+        font-size: .74rem;
+    }
+
+    .kids-choice-chip {
+        font-size: .84rem;
+        padding: .4rem .75rem;
+        max-width: 100%;
+        white-space: normal;
+        text-align: left;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .kids-party-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kids-hope-progress {
+        width: 4.5rem;
+    }
+
+    .kids-quest-row {
+        flex-wrap: wrap;
+    }
+
+    .kids-manuscript-actions > a,
+    .kids-manuscript-actions > button {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .kids-spell-code {
+        padding: .75rem .85rem;
+    }
+
+    .kids-spell-code__pre {
+        font-size: .82rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kids-gate-door,
+    .kids-gate-light,
+    .kids-mirage-veil,
+    .kids-lighthouse-beam {
+        transition: none;
+    }
+
+    .kids-gate-stage--open .kids-gate-light,
+    .kids-gate-stage--shut-shake,
+    .kids-gate-stage--shut-shake .kids-gate-dust--left,
+    .kids-gate-stage--shut-shake .kids-gate-dust--right,
+    .kids-boat-badge--sail,
+    .kids-lighthouse-beam--on {
+        animation: none;
+    }
+
+    .kids-stop__cat--pointing {
+        animation: none;
+    }
 }

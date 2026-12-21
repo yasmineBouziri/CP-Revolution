@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="620" fill="#FFF4CC"/>
+  <!-- Towering Sandstone Dune Fortress -->
+  <rect x="200" y="80" width="800" height="420" fill="#FFFFFF" stroke="#1E2430" stroke-width="4"/>
+  <path d="M200 80 V45 H270 V80 H350 V45 H420 V80 H500 V45 H700 V80 H780 V45 H850 V80 H930 V45 H1000 V80" fill="#FFF4CC" stroke="#1E2430" stroke-width="4"/>
+  <rect x="470" y="295" width="260" height="205" rx="130" fill="#1E2430"/>
+
+  <!-- 5 Array Shields above gate -->
+  <g>
+    <rect x="255" y="150" width="110" height="84" rx="14" fill="#E8F0FB" stroke="#1E2430" stroke-width="3"/>
+    <text x="310" y="202" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="28" font-weight="bold">4</text>
+
+    <rect x="395" y="150" width="110" height="84" rx="14" fill="#E8F0FB" stroke="#1E2430" stroke-width="3"/>
+    <text x="450" y="202" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="28" font-weight="bold">19</text>
+
+    <rect x="545" y="150" width="110" height="84" rx="14" fill="#E8F0FB" stroke="#1E2430" stroke-width="3"/>
+    <text x="600" y="202" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="28" font-weight="bold">7</text>
+
+    <rect x="695" y="140" width="110" height="94" rx="14" fill="#F4B400" stroke="#1E2430" stroke-width="4"/>
+    <text x="750" y="198" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="30" font-weight="bold">25</text>
+
+    <rect x="835" y="150" width="110" height="84" rx="14" fill="#E8F0FB" stroke="#1E2430" stroke-width="3"/>
+    <text x="890" y="202" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="28" font-weight="bold">11</text>
+  </g>
+  <rect x="0" y="495" width="1200" height="125" fill="#E3E7EC" stroke="#1E2430" stroke-width="3"/>
+</svg>

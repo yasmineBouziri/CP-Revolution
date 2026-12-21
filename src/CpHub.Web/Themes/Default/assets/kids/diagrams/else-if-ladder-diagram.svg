@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" fill="none">
+  <rect width="640" height="220" rx="16" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="2"/>
+  <text x="320" y="30" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#1E2430">else if Ladder: Only the FIRST True Gate Runs (score = 85)</text>
+
+  <rect x="24" y="48" width="180" height="50" rx="10" fill="#FCE6E9" stroke="#D7263D" stroke-width="1.5"/>
+  <text x="114" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1E2430">if (score &gt;= 90)</text>
+  <text x="114" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#D7263D">85 &gt;= 90? FALSE -> skip</text>
+
+  <line x1="204" y1="73" x2="226" y2="73" stroke="#1E2430" stroke-width="2.5"/>
+  <polygon points="224,68 233,73 224,78" fill="#1E2430"/>
+
+  <rect x="236" y="48" width="184" height="50" rx="10" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="2.5"/>
+  <text x="328" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#167A44">else if (score &gt;= 75)</text>
+  <text x="328" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#167A44">85 &gt;= 75? TRUE ✓ -> Print "B"</text>
+
+  <line x1="420" y1="73" x2="442" y2="73" stroke="#5E6878" stroke-width="2" stroke-dasharray="3 3"/>
+
+  <rect x="446" y="48" width="170" height="50" rx="10" fill="#F6F8FA" stroke="#E3E7EC" stroke-width="1.5"/>
+  <text x="531" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5E6878">else { ... }</text>
+  <text x="531" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E6878">Skipped completely!</text>
+
+  <rect x="24" y="120" width="592" height="80" rx="12" fill="#FFF4CC" stroke="#F4B400" stroke-width="1.5"/>
+  <text x="42" y="146" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1E2430">Order matters in else if!</text>
+  <text x="42" y="166" font-family="Inter, sans-serif" font-size="11.5" fill="#1E2430">If you put (score &gt;= 75) FIRST, then score = 95 stops at "B" and NEVER reaches (score &gt;= 90)!</text>
+  <text x="42" y="185" font-family="Inter, sans-serif" font-size="11.5" fill="#5E6878">Always test the strictest (highest) threshold first when chaining else if.</text>
+</svg>

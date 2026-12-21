@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="mirageSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4B400" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#FFF4CC"/>
+      <stop offset="100%" stop-color="#E8F0FB"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="620" fill="url(#mirageSky)"/>
+  <!-- Blazing desert sun -->
+  <circle cx="960" cy="115" r="68" fill="#F4B400" opacity="0.85"/>
+  <circle cx="960" cy="115" r="95" fill="#F4B400" opacity="0.2"/>
+
+  <!-- Shimmering canyon gap & wooden suspension bridge -->
+  <path d="M0 440 H360 L410 620 H0 Z" fill="#FFF4CC" stroke="#1E2430" stroke-width="3"/>
+  <path d="M840 440 H1200 V620 H790 Z" fill="#FFF4CC" stroke="#1E2430" stroke-width="3"/>
+  <rect x="355" y="455" width="490" height="24" rx="6" fill="#5E6878" stroke="#1E2430" stroke-width="3"/>
+  <path d="M360 410 Q600 445 840 410" stroke="#1E2430" stroke-width="4" fill="none"/>
+
+  <!-- Wind & Temp rule stones -->
+  <rect x="425" y="185" width="350" height="66" rx="12" fill="#1E2430" stroke="#1A73C8" stroke-width="3"/>
+  <text x="600" y="226" text-anchor="middle" fill="#E8F0FB" font-family="monospace" font-size="22" font-weight="bold">temp &lt;= 40 &amp;&amp; wind &lt; 20</text>
+  <!-- Wind gusts -->
+  <path d="M120 265 Q210 245 290 270 T430 260" stroke="#1A73C8" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M770 300 Q860 280 950 305" stroke="#1A73C8" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+</svg>

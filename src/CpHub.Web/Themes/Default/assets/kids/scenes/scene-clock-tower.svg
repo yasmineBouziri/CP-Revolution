@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="620" fill="#1E2430"/>
+
+  <!-- Grand Clock Tower arched window -->
+  <path d="M350 520 V175 C350 45 850 45 850 175 V520 Z" fill="#27324D" stroke="#F4B400" stroke-width="5"/>
+  <!-- Giant illuminated clock face -->
+  <circle cx="600" cy="235" r="145" fill="#FFF4CC" stroke="#F4B400" stroke-width="8"/>
+  <circle cx="600" cy="235" r="122" fill="#FFFFFF" stroke="#1E2430" stroke-width="3"/>
+  <path d="M600 135 V155 M600 315 V335 M500 235 H520 M680 235 H700" stroke="#1E2430" stroke-width="6" stroke-linecap="round"/>
+  <line x1="600" y1="235" x2="600" y2="160" stroke="#1E2430" stroke-width="7" stroke-linecap="round"/>
+  <line x1="600" y1="235" x2="665" y2="265" stroke="#D7263D" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="600" cy="235" r="10" fill="#F4B400" stroke="#1E2430" stroke-width="3"/>
+
+  <!-- Giant interlocking brass gears -->
+  <g stroke="#F4B400" stroke-width="6" fill="#5E6878" opacity="0.85">
+    <circle cx="240" cy="250" r="88"/>
+    <circle cx="240" cy="250" r="28" fill="#1E2430"/>
+    <circle cx="960" cy="250" r="88"/>
+    <circle cx="960" cy="250" r="28" fill="#1E2430"/>
+    <circle cx="385" cy="410" r="62"/>
+    <circle cx="815" cy="410" r="62"/>
+  </g>
+
+  <!-- Halving gauge display -->
+  <rect x="495" y="405" width="210" height="52" rx="10" fill="#1E2430" stroke="#1E9E5A" stroke-width="3"/>
+  <text x="600" y="439" text-anchor="middle" fill="#E3F4EA" font-family="monospace" font-size="22" font-weight="bold">8 -&gt; 4 -&gt; 2 -&gt; 1</text>
+
+  <!-- Tower stone floor -->
+  <rect x="0" y="505" width="1200" height="115" fill="#5E6878" stroke="#1E2430" stroke-width="3"/>
+</svg>

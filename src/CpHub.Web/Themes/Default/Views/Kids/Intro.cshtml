@@ -1,0 +1,77 @@
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.IntroStoryVm
+@{
+    ViewData["Title"] = "The Story";
+}
+
+<section class="kids-theater" data-story-deck aria-label="Opening story">
+  <div class="kids-theater__hud">
+    <div class="kids-theater__dots" aria-hidden="true">
+      @for (var i = 0; i < Model.Beats.Count; i++)
+      {
+        <button type="button" class="kids-cinema-dot @(i == 0 ? "is-active" : "")" data-story-dot="@i" aria-label="Scene @(i + 1)"></button>
+      }
+    </div>
+    <span class="kids-theater__counter-pill" data-story-counter>1 / @Model.Beats.Count</span>
+    <form method="post" action="/kids/intro/complete">
+      @Html.AntiForgeryToken()
+      <button type="submit" class="kids-theater__skip">Skip story</button>
+    </form>
+  </div>
+
+  <div class="kids-theater__viewport">
+    @for (var i = 0; i < Model.Beats.Count; i++)
+    {
+      var beat = Model.Beats[i];
+      var entranceClass = beat.Entrance switch
+      {
+          "slide-left" => "kids-anim-slide-left",
+          "slide-right" => "kids-anim-slide-right",
+          _ => "kids-anim-pop"
+      };
+      var actorSlotClass = beat.SceneMood switch
+      {
+          "portal" => "kids-actor-slot--center-low",
+          "medina" => "kids-actor-slot--left-low",
+          "hopelight" => "kids-actor-slot--left-low",
+          _ => "kids-actor-slot--right-low"
+      };
+
+      <div class="kids-theater__frame @(i == 0 ? "" : "d-none")" data-story-slide="@i">
+        <div class="kids-theater__art">
+          <img src="~/theme/assets/kids/scenes/@(beat.PropKey).svg" alt="" class="kids-theater__bg" />
+
+          <div class="kids-actor-slot @actorSlotClass @entranceClass">
+            @await Html.PartialAsync("_Mascot", beat.MascotKey)
+          </div>
+
+          <div class="kids-theater__scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="kids-theater__footer">
+          <div class="kids-theater__subtitles">
+            <div class="kids-theater__sub-tag">@beat.Title</div>
+            <p class="kids-theater__sub-line mb-0">@beat.Caption</p>
+          </div>
+
+          <div class="kids-theater__controls">
+            <div class="kids-theater__edge-left">
+              <button type="button" class="kids-theater__edge-btn" data-story-prev disabled aria-label="Previous scene">&larr; Back</button>
+            </div>
+
+            <div class="kids-theater__edge-right">
+              <button type="button" class="btn--brand btn-sm kids-theater__edge-cta" data-story-next>Next &rarr;</button>
+              <form method="post" action="/kids/intro/complete" class="d-none" data-story-finish>
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn--brand btn-sm kids-theater__edge-cta">Enter Medina &rarr;</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+@section Scripts {
+  <script src="~/theme/js/kids/kids.js"></script>
+}

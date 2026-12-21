@@ -1,0 +1,906 @@
+[
+  {
+    "id": 6,
+    "order": 1,
+    "placeId": 3,
+    "slug": "oasis-crossroads",
+    "storyTitle": "Oasis Crossroads",
+    "manuscriptTitle": "Decisions with if and else",
+    "manuscriptPage": 6,
+    "isBoss": false,
+    "companionJoinedKey": null,
+    "introScene": {
+      "backdropKey": "oasis-crossroads",
+      "moodLabel": "Twin desert trails under swaying date palms",
+      "beats": [
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "pop",
+          "dialogue": "The Oasis gate splits into two trails! One leads to cool water, the other into hot sand."
+        },
+        {
+          "speakerName": "Tech-Fennec",
+          "mascotKey": "tech-fennec",
+          "position": "right",
+          "entrance": "slide-right",
+          "dialogue": "Wait! We only take the oasis path IF our canteen has at least 5 cups! What if it has 5? What if it has 4?!"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "slide-left",
+          "dialogue": "Calm down, Tech-Fennec! Page 6 of the manuscript shows how C++ chooses between two paths."
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 6,
+      "pedagogicalTitle": "Decisions with if and else",
+      "summary": "Until now, every line inside main() ran one after another. With if and else, your program can ask a true-or-false question and choose between two paths — just like taking a fork in a desert trail!",
+      "analogyTitle": "Analogy: A guarded fork in the desert road",
+      "analogyText": "At the fork, a sign asks a yes/no question. If the answer is TRUE, you walk down the left path (the if block) and skip the right path. If the answer is FALSE, you walk down the right path (the else block) instead. You never walk down both!",
+      "sections": [
+        {
+          "heading": "1. How if and else pick one branch",
+          "body": "When C++ reaches if (condition) { ... } else { ... }:\n• If the condition is TRUE, ONLY the if { ... } block runs.\n• If the condition is FALSE, ONLY the else { ... } block runs.",
+          "diagramAsset": "diagrams/if-else-fork-diagram.svg",
+          "diagramAlt": "Branching flowchart showing if (coins >= 10) splitting into TRUE (if block) and FALSE (else block).",
+          "diagramCaption": "Exactly ONE branch executes — never both!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int coins = 10;\nif (coins >= 10) {\n    cout << \"Buy ticket\" << endl;\n} else {\n    cout << \"Save more\" << endl;\n}",
+          "screenOutput": "Buy ticket"
+        },
+        {
+          "heading": "2. All 6 comparison operators (& = vs ==)",
+          "body": "You have 6 comparison signs in C++, and every one produces a bool (true or false):\n• == (equal to)   • != (not equal to)\n• >  (greater than)  • >= (greater than or equal to)\n• <  (less than)     • <= (less than or equal to)\n\nWarning: single = PUTS a value into a variable (x = 10), while double == COMPARES two values (x == 10)!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int age = 12;\nif (age != 10) {\n    cout << \"Not ten!\" << endl;\n}",
+          "screenOutput": "Not ten!",
+          "calloutTitle": "Always test the exact boundary!",
+          "calloutText": "If a rule says \"at least 10\", plug in 10 itself: 10 > 10 is false, whereas 10 >= 10 is true!"
+        },
+        {
+          "heading": "3. Choosing between 3+ paths with else if",
+          "body": "What if you have 3 grades (A, B, C) instead of 2? Chain else if between if and else! C++ walks down the ladder from top to bottom and runs ONLY the FIRST true branch.",
+          "diagramAsset": "diagrams/else-if-ladder-diagram.svg",
+          "diagramAlt": "else if ladder showing score = 85 skipping score >= 90, matching score >= 75, and skipping else.",
+          "diagramCaption": "Always put the strictest (highest) rule first in an else if ladder!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int score = 85;\nif (score >= 90) cout << \"A\";\nelse if (score >= 75) cout << \"B\";\nelse cout << \"C\";",
+          "screenOutput": "B"
+        },
+        {
+          "heading": "4. Multiple independent ifs vs else if",
+          "body": "Compare:\n• Use if ... else if ... else when ONLY ONE outcome should happen.\n• Use separate if statements when MORE THAN ONE check can be true at the same time (e.g. checking if a number is positive AND checking if it is even!)."
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int coins = 10;\n    if (coins >= 10) {\n        cout << \"Buy ticket\" << endl;\n    } else {\n        cout << \"Save more\" << endl;\n    }\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "if (coins >= 10) {",
+          "meaning": "Tests whether coins is 10 or larger. Because 10 >= 10 is true, it enters this block."
+        },
+        {
+          "code": "cout << \"Buy ticket\" << endl;",
+          "meaning": "Runs only when the if condition is true."
+        },
+        {
+          "code": "} else {",
+          "meaning": "Starts the backup path that runs only when the if condition was false."
+        },
+        {
+          "code": "cout << \"Save more\" << endl;",
+          "meaning": "Runs when coins is 9 or less."
+        }
+      ],
+      "thinkPrompt": "Suppose score = 50. What does if (score > 50) print compared to if (score >= 50)?",
+      "resources": [
+        {
+          "title": "Khan Academy: If Statements",
+          "kind": "Video",
+          "url": "https://www.khanacademy.org/computing/computer-programming/programming/logic-if-statements/p/if-statements",
+          "source": "Khan Academy",
+          "description": "Beginner video showing how programs make yes/no decisions."
+        },
+        {
+          "title": "C++ Conditions (if / else)",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_conditions.asp",
+          "source": "W3Schools",
+          "description": "Interactive examples for if, else, else if, and comparison operators."
+        },
+        {
+          "title": "C++ If...else (With Examples)",
+          "kind": "Guide",
+          "url": "https://www.programiz.com/cpp-programming/if-else",
+          "source": "Programiz",
+          "description": "Visual flowcharts showing true and false paths."
+        },
+        {
+          "title": "Practice: Conditional Statements",
+          "kind": "Training",
+          "url": "https://www.hackerrank.com/challenges/c-tutorial-conditional-if-else/problem",
+          "source": "HackerRank",
+          "description": "Practice writing if / else branches on real test inputs."
+        },
+        {
+          "title": "Home Village: Edge Cases & Boundaries",
+          "kind": "Village",
+          "url": "/kids/village",
+          "source": "CpHub",
+          "description": "Tech-Fennec's non-code checklist for testing boundaries."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: test the fork & boundaries",
+      "prompt": "Check every branch and boundary carefully.",
+      "options": [ "water >= 5 (5 or more)" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Exact!",
+      "retryHint": "Plug in the exact boundary number!",
+      "questions": [
+        {
+          "prompt": "An oasis sign reads: \"Travellers with AT LEAST 5 cups of water may enter.\"\nYour canteen holds exactly 5 cups.\nWhat happens if you write water > 5 instead of water >= 5?",
+          "options": [
+            "You enter the Oasis because 5 > 5 is true",
+            "You get turned away! Because 5 is NOT strictly greater than 5",
+            "Both branches run at once",
+            "The canteen doubles to 10"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Yes! 5 > 5 is false, so > wrongly blocks travellers with 5 cups. You need >=!",
+          "RetryHint": "Plug 5 into 5 > 5: is 5 strictly bigger than 5?"
+        },
+        {
+          "prompt": "Trace these lines carefully when x = 3:\nif (x > 10) {\n    Print \"A\"\n} else {\n    Print \"B\"\n}\nPrint \"C\"\n\nWhat appears on screen?",
+          "options": [
+            "A then C",
+            "Only B",
+            "B then C",
+            "A then B then C"
+          ],
+          "correctOptionIndex": 2,
+          "SuccessMessage": "Spot on! Since 3 > 10 is false, it runs the else branch (\"B\"), then continues after the if/else to print \"C\".",
+          "RetryHint": "Notice \"C\" is AFTER the closing brace of else — it always runs after either branch finishes!"
+        },
+        {
+          "prompt": "Which operator in C++ ASKS whether two numbers are equal (without overwriting the variable)?",
+          "options": [
+            "= (single equals)",
+            "== (double equals)",
+            "=> (equals arrow)",
+            "><"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Right! == compares two values, whereas single = assigns a new value.",
+          "RetryHint": "Remember: one = puts a value in a box; two == checks if two values match."
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "oasis",
+      "mascotKey": "tech-fennec",
+      "mascotPrompt": "We have water = 5! Check '5 or more' to print \"Oasis\", otherwise print \"Rest\" in the fallback branch!",
+      "codeBeforeBlank": "if (water ",
+      "codeAfterBlank": " 5) {\n    cout << \"Oasis\";\n} else {\n    cout << \"Rest\";\n}",
+      "blankPlaceholder": "__",
+      "choices": [ ">=", "else", "\"Oasis\"" ],
+      "expectedValue": ">=||else||\"Oasis\"",
+      "codeTemplate": "if (water {{BLANK_1}} 5) {\n    cout << {{BLANK_2}};\n} {{BLANK_3}} {\n    cout << \"Rest\";\n}",
+      "blanks": [
+        {
+          "placeholder": "[ Compare ]",
+          "label": "Blank 1: Include 5 and anything larger ('5 or more')",
+          "choices": [ ">", ">=", "==", "<" ],
+          "expectedValue": ">="
+        },
+        {
+          "placeholder": "[ True text ]",
+          "label": "Blank 2: Print the word Oasis when condition is true",
+          "choices": [ "Oasis", "\"Oasis\"", "\"Rest\"" ],
+          "expectedValue": "\"Oasis\""
+        },
+        {
+          "placeholder": "[ Fallback ]",
+          "label": "Blank 3: Keyword for the false branch",
+          "choices": [ "if", "else", "then" ],
+          "expectedValue": "else"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\nint main() {\n    int water = 5;\n    if (water {{BLANK_1}} 5) {\n        cout << {{BLANK_2}};\n    } {{BLANK_3}} {\n        cout << \"Rest\";\n    }\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, water = 5 enters Oasis", "input": "", "ExpectedOutput": "Oasis", "hidden": false },
+        { "name": "Hidden test, includes boundary 5 and uses else", "input": "", "ExpectedOutput": "Oasis", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Check the boundary sign for 5 itself, quotes around text, and the C++ keyword for the backup branch.",
+        "clue": ">= includes 5; \"Oasis\" needs double quotes; else starts the false branch.",
+        "almost": "Pick >= for Blank 1, \"Oasis\" for Blank 2, and else for Blank 3."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: What does this print when n = 8?\nif (n > 10) {\n    cout << \"Big \";\n}\nif (n > 5) {\n    cout << \"Medium\";\n}",
+        "options": [ "Big", "Medium", "Big Medium", "Nothing" ],
+        "correctIndex": 1,
+        "Explanation": "8 > 10 is false so \"Big \" is skipped. Then the second if checks 8 > 5, which is true, so \"Medium\" prints!"
+      },
+      "successHeadline": "The Oasis gate opens for both of you!",
+      "failHeadline": "Watch out — 5 cups got turned away or a branch broke!"
+    },
+    "toolboxCard": {
+      "id": "card-if-else",
+      "questId": 6,
+      "title": "if / else & >=, ==",
+      "conceptTag": "Course 2 · Decisions",
+      "summary": "Pick between two code paths using if (condition) and else.",
+      "syntaxSnippet": "if (x >= 5) {\n    // runs when true\n} else {\n    // runs when false\n}",
+      "Tip": "Always check boundary values like x == 5 — decide between > and >= carefully!"
+    }
+  },
+  {
+    "id": 7,
+    "order": 2,
+    "placeId": 3,
+    "slug": "mirage-edge",
+    "storyTitle": "Mirage Edge",
+    "manuscriptTitle": "Edge cases and combining conditions",
+    "manuscriptPage": 7,
+    "isBoss": false,
+    "companionJoinedKey": null,
+    "introScene": {
+      "backdropKey": "mirage-edge",
+      "moodLabel": "Shimmering desert horizon at noon",
+      "beats": [
+        {
+          "speakerName": "Tech-Fennec",
+          "mascotKey": "tech-fennec",
+          "position": "right",
+          "entrance": "pop",
+          "dialogue": "Oh no, oh no! A mirage! The bridge only holds if temperature is AT MOST 40 AND wind is LESS THAN 20!"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "slide-left",
+          "dialogue": "Good catch checking both rules, Tech-Fennec! Let's check page 7 to see how C++ joins two conditions with &&."
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 7,
+      "pedagogicalTitle": "Edge cases and combining conditions",
+      "summary": "Real problems often require checking MORE than one rule at the same time — like \"age is at least 10 AND height is over 120 cm\". In C++, you join conditions with && (AND) or || (OR) without writing messy nested ifs.",
+      "analogyTitle": "Analogy: Two-key vault vs either-key door",
+      "analogyText": "Think of && (AND) like a treasure vault with TWO locks: BOTH keys must turn to open it. Think of || (OR) like a house with a front key AND a spare key: turning EITHER key opens the door!",
+      "sections": [
+        {
+          "heading": "1. Truth table for && (AND) vs || (OR)",
+          "body": "Test every combination of two rules:\n• Rule A && Rule B is TRUE only when BOTH A and B are true.\n• Rule A || Rule B is TRUE whenever AT LEAST ONE of A or B is true.",
+          "diagramAsset": "diagrams/and-or-gates-diagram.svg",
+          "diagramAlt": "Truth table comparing AND (&&) where both must be true versus OR (||) where at least one must be true.",
+          "diagramCaption": "With &&, one false ruins the whole check; with ||, one true saves it!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int hp = 50, shield = 0;\nif (hp > 0 && shield > 0) cout << \"Armored\";\nif (hp > 0 || shield > 0) cout << \"Alive\";",
+          "screenOutput": "Alive",
+          "calloutTitle": "Write BOTH sides completely!",
+          "calloutText": "In English we say \"x is between 1 and 10\". In C++, you MUST write (x >= 1 && x <= 10) — never (1 <= x <= 10)!"
+        },
+        {
+          "heading": "2. Using bool variables & the NOT (!) operator",
+          "body": "You can save a true/false result inside a bool variable, and flip any condition using ! (NOT):\n• !true is false, and !false is true.\n• !(age >= 18) means the person is NOT 18 or older.",
+          "codeLanguage": "C++17",
+          "codeSnippet": "bool hasKey = false;\nif (!hasKey) {\n    cout << \"Find the key first!\" << endl;\n}",
+          "screenOutput": "Find the key first!"
+        },
+        {
+          "heading": "3. Precedence, parentheses, and short-circuit safety",
+          "body": "Two subtle rules make you a pro at C++ conditions:\n1. && binds tighter than ||, so ALWAYS wrap mixed conditions in parentheses: (a && b) || c.\n2. Short-circuiting: C++ checks the LEFT side first! In (n > 0 && sum / n >= 5), if n is 0, C++ stops immediately on the left side and NEVER crashes by dividing by 0!"
+        },
+        {
+          "heading": "4. Tech-Fennec's Edge Case Checklist",
+          "body": "Edge cases are sneaky inputs right on the border. Before submitting any solution, test these 4 cases by hand:\n• Smallest input: n = 0 or n = 1.\n• Negative numbers or zeros.\n• Ties (what if two values are equal?).\n• Exact limit: \"at most 40\" (<= 40) vs \"less than 20\" (< 20).",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int n = 0, total = 10;\nif (n > 0 && total / n >= 2) {\n    cout << \"Safe average\" << endl;\n} else {\n    cout << \"No items\" << endl;\n}",
+          "screenOutput": "No items"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int hp = 50, mana = 20;\n    if (hp >= 10 && mana >= 15) {\n        cout << \"Cast!\" << endl;\n    }\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "hp >= 10",
+          "meaning": "First rule: hp must be 10 or more."
+        },
+        {
+          "code": "&&",
+          "meaning": "Logical AND: BOTH the left rule and the right rule must be true."
+        },
+        {
+          "code": "mana >= 15",
+          "meaning": "Second rule: mana must be 15 or more."
+        }
+      ],
+      "thinkPrompt": "If temp = 40 and wind = 20, is (temp <= 40 && wind < 20) true or false — and why?",
+      "resources": [
+        {
+          "title": "Khan Academy: Logic & Booleans",
+          "kind": "Video",
+          "url": "https://www.khanacademy.org/computing/computer-programming/programming/logic-if-statements/p/logical-operators",
+          "source": "Khan Academy",
+          "description": "Visual explanation of AND, OR, and combining conditions."
+        },
+        {
+          "title": "6.8 — Logical Operators (&&, ||, !)",
+          "kind": "Guide",
+          "url": "https://www.learncpp.com/cpp-tutorial/logical-operators/",
+          "source": "LearnCpp.com",
+          "description": "Complete reference for logical AND, OR, and NOT in C++."
+        },
+        {
+          "title": "C++ Logical Operators",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_operators_logical.asp",
+          "source": "W3Schools",
+          "description": "Interactive examples for && and ||."
+        },
+        {
+          "title": "Home Village: Why Edge Cases Hide in Plain Sight",
+          "kind": "Village",
+          "url": "/kids/village",
+          "source": "CpHub",
+          "description": "Read Tech-Fennec's 3-step edge case checklist."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: test edge cases & connectors",
+      "prompt": "Check both rules and exact boundary values carefully.",
+      "options": [ "Not safe — because BOTH rules must be true" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Right!",
+      "retryHint": "Check both rules at once.",
+      "questions": [
+        {
+          "prompt": "Bridge rule: Safe ONLY when temp <= 40 AND wind < 20.\nToday temp is 40 and wind is 20.\nIs the bridge safe?",
+          "options": [
+            "Yes, both 40 and 20 are right on the limit",
+            "No — temp <= 40 is true, but 20 < 20 is FALSE!",
+            "Yes, because 40 is true and AND only needs one rule",
+            "No, because temp is 40"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Sharp! 40 <= 40 passes, but 'wind < 20' means STRICTLY under 20, so wind = 20 fails!",
+          "RetryHint": "Test both sides separately: is 40 <= 40 true? Now is 20 < 20 true?"
+        },
+        {
+          "prompt": "A gate opens if you have a Golden Key OR a Secret Password.\nYou do NOT have the key, but you DO know the password.\nWhich operator matches this rule?",
+          "options": [
+            "hasKey && hasPassword",
+            "hasKey || hasPassword",
+            "hasKey == hasPassword",
+            "hasKey + hasPassword"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Exact! || (OR) succeeds when at least ONE of the two rules is true.",
+          "RetryHint": "You only have ONE of the two items — which operator allows either one?"
+        },
+        {
+          "prompt": "Suppose temp = 25 and wind = 10.\nWhat happens if you accidentally wrote (temp <= 40 || wind < 20) when the bridge needed BOTH rules — and then tomorrow wind jumps to 50?",
+          "options": [
+            "Everything still works fine",
+            "With ||, tomorrow's 25 <= 40 makes it STILL say Safe even during a 50-knot storm!",
+            "It refuses to cross today",
+            "|| checks both rules twice"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Spot on! That's why using || when you meant && is a dangerous bug on edge cases!",
+          "RetryHint": "Test temp = 25, wind = 50 with OR (||): is 25 <= 40 true?"
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "mirage",
+      "mascotKey": "tech-fennec",
+      "mascotPrompt": "Guard the Mirage Bridge! Temperature must be AT MOST 40 AND wind must be STRICTLY LESS THAN 20!",
+      "codeBeforeBlank": "if (temp <= 40 ",
+      "codeAfterBlank": " wind < 20)\n    cout << \"Safe\";",
+      "blankPlaceholder": "__",
+      "choices": [ "<=", "&&", "<" ],
+      "expectedValue": "<=||&&||<",
+      "codeTemplate": "if (temp {{BLANK_1}} 40 {{BLANK_2}} wind {{BLANK_3}} 20) {\n    cout << \"Safe\";\n}",
+      "blanks": [
+        {
+          "placeholder": "[ temp rule ]",
+          "label": "Blank 1: 'At most 40' (40 is allowed!)",
+          "choices": [ "<", "<=", ">=" ],
+          "expectedValue": "<="
+        },
+        {
+          "placeholder": "[ Join ]",
+          "label": "Blank 2: Require BOTH temperature and wind rules to hold",
+          "choices": [ "||", "&&", "+" ],
+          "expectedValue": "&&"
+        },
+        {
+          "placeholder": "[ wind rule ]",
+          "label": "Blank 3: 'Strictly less than 20' (20 is too windy!)",
+          "choices": [ "<=", "<", ">" ],
+          "expectedValue": "<"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\nint main() {\n    int temp = 35, wind = 15;\n    if (temp {{BLANK_1}} 40 {{BLANK_2}} wind {{BLANK_3}} 20) cout << \"Safe\";\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, temp=35 wind=15 -> Safe", "input": "", "ExpectedOutput": "Safe", "hidden": false },
+        { "name": "Hidden test, <= 40 && < 20 edge cases", "input": "", "ExpectedOutput": "Safe", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Pay attention to 'at most 40' vs 'strictly less than 20', plus the AND connector.",
+        "clue": "'At most 40' includes 40 (<=); BOTH rules together uses &&; 'less than 20' excludes 20 (<).",
+        "almost": "Pick <= for Blank 1, && for Blank 2, and < for Blank 3."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: In C++, what does !(5 > 10) evaluate to?",
+        "options": [ "false", "true", "0", "Error" ],
+        "correctIndex": 1,
+        "Explanation": "5 > 10 is false, and the ! (NOT) operator flips false into true!"
+      },
+      "successHeadline": "The mirage clears — safe crossing!",
+      "failHeadline": "Check your boundary signs or && connector — the bridge trembled!"
+    },
+    "toolboxCard": {
+      "id": "card-logic-edges",
+      "questId": 7,
+      "title": "AND (&&) & OR (||)",
+      "conceptTag": "Course 2 · Logic",
+      "summary": "Join conditions with && (both true) or || (at least one true).",
+      "syntaxSnippet": "if (a >= 0 && a <= 10) { ... }",
+      "Tip": "Test edge cases (0, exact limit, one condition false) every time!"
+    }
+  },
+  {
+    "id": 8,
+    "order": 3,
+    "placeId": 3,
+    "slug": "palm-grove",
+    "storyTitle": "Date Palm Grove",
+    "manuscriptTitle": "Arrays and zero-based indexing",
+    "manuscriptPage": 8,
+    "isBoss": false,
+    "companionJoinedKey": null,
+    "introScene": {
+      "backdropKey": "palm-grove",
+      "moodLabel": "Numbered baskets beneath five date palms",
+      "beats": [
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "pop",
+          "dialogue": "Look! Five baskets of dates sit in a row: {12, 8, 25, 4, 15}. How do we store all five without naming five variables?"
+        },
+        {
+          "speakerName": "Tech-Fennec",
+          "mascotKey": "tech-fennec",
+          "position": "right",
+          "entrance": "slide-right",
+          "dialogue": "An array! Careful though — in C++, the very first basket is index 0, NOT index 1!"
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 8,
+      "pedagogicalTitle": "Arrays and zero-based indexing",
+      "summary": "Imagine holding 100 student scores: making variables s1, s2, ..., s100 would be a nightmare! An array stores a whole row of values of the same type under ONE name, numbered starting at 0.",
+      "analogyTitle": "Analogy: A row of numbered lockers starting at 0",
+      "analogyText": "Writing int pts[5] = {10, 40, 25, 7, 90}; builds 5 lockers side by side. The catch? Locker numbers (indices) ALWAYS start at 0, so the 5 lockers are pts[0], pts[1], pts[2], pts[3], and pts[4]!",
+      "sections": [
+        {
+          "heading": "1. Inside a 0-indexed array",
+          "body": "Look at how positions map to values in int pts[5] = {10, 40, 25, 7, 90};\n• pts[0] is the 1st item (10)\n• pts[1] is the 2nd item (40)\n• pts[4] is the 5th (last) item (90)\n• There is NO pts[5] — asking for pts[5] steps outside the lockers!",
+          "diagramAsset": "diagrams/array-indices-diagram.svg",
+          "diagramAlt": "Row of 5 array lockers pts[0] through pts[4] holding 10, 40, 25, 7, 90, highlighting First = 0 and Last = N - 1.",
+          "diagramCaption": "An array of size N always uses indices 0, 1, ..., N - 1!",
+          "calloutTitle": "Why index = position - 1?",
+          "calloutText": "Want the 1st item? Use [0]. Want the 3rd item? Use [2]. Want the Nth item? Use [N - 1]!"
+        },
+        {
+          "heading": "2. Reading N numbers into an array with a for loop",
+          "body": "Instead of writing cin >> a[0] >> a[1] >> a[2]... by hand, combine an array with a for loop!\nNotice we can also initialize all slots to 0 with int a[5] = {0};, and read or print all elements in 2 lines.",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int a[4];\nfor (int i = 0; i < 4; i++) cin >> a[i];\nfor (int i = 3; i >= 0; i--) cout << a[i] << \" \"; // prints backwards!",
+          "calloutTitle": "Printing in reverse",
+          "calloutText": "Notice how i = 3 down to 0 prints the array backwards — without touching indices < 0 or >= 4!"
+        },
+        {
+          "heading": "3. Updating slots & avoiding out-of-bounds bugs",
+          "body": "Every slot acts just like a normal variable: a[1] += 10; adds 10 to slot 1.\nNever access a[-1] or a[N] on an array of size N — C++ does not warn you, it silently reads garbage memory or crashes!"
+        },
+        {
+          "heading": "4. Sneak peek: vector<int> for unknown sizes",
+          "body": "When the problem gives you n at runtime (like n up to 100,000), competitive programmers use vector<int> a(n); (with #include <vector>). It works just like an array with a[i], plus a.size() tells you its length!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int pts[5] = {10, 40, 25, 7, 90};\npts[1] += 10; // now 50\ncout << pts[0] << \" and \" << pts[1] << endl;",
+          "screenOutput": "10 and 50"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int pts[5] = {10, 40, 25, 7, 90};\n    cout << pts[0] << endl;\n    cout << pts[4] << endl;\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "int pts[5] = {10, 40, 25, 7, 90};",
+          "meaning": "Creates an array named pts with 5 integer slots (indices 0 through 4)."
+        },
+        {
+          "code": "pts[0]",
+          "meaning": "Reads the 1st slot (value 10)."
+        },
+        {
+          "code": "pts[4]",
+          "meaning": "Reads the 5th and final slot (value 90). Index 5 would be out of bounds!"
+        }
+      ],
+      "thinkPrompt": "If you declare int scores[10];, what is the index of the 1st score, and what is the index of the 10th (last) score?",
+      "resources": [
+        {
+          "title": "C++ Arrays Tutorial",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_arrays.asp",
+          "source": "W3Schools",
+          "description": "Beginner guide to creating, reading, and looping through arrays."
+        },
+        {
+          "title": "C++ Arrays With Examples",
+          "kind": "Guide",
+          "url": "https://www.programiz.com/cpp-programming/arrays",
+          "source": "Programiz",
+          "description": "Visual memory layout of arrays and zero-based indexing."
+        },
+        {
+          "title": "17.7 — Introduction to C-style Arrays",
+          "kind": "Guide",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-c-style-arrays/",
+          "source": "LearnCpp.com",
+          "description": "Detailed guide on how array indexing and bounds work in C++."
+        },
+        {
+          "title": "Course 1 Recap: Counting from 0 at Lantern Souk",
+          "kind": "Village",
+          "url": "/kids/quests/lantern-souk/manuscript",
+          "source": "CpHub",
+          "description": "Revisit why C++ loops and indices both love starting at 0."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: index & bounds check",
+      "prompt": "Trace zero-based array indices carefully.",
+      "options": [ "Index 2" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Yes!",
+      "retryHint": "Count indices starting from 0!",
+      "questions": [
+        {
+          "prompt": "Given baskets = {12, 8, 25, 4, 15}:\nWhat is baskets[1] + baskets[3]?",
+          "options": [
+            "12 + 25 = 37",
+            "8 + 4 = 12",
+            "8 + 25 = 33",
+            "25 + 15 = 40"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Spot on! baskets[0]=12, baskets[1]=8, baskets[2]=25, baskets[3]=4, so 8 + 4 = 12!",
+          "RetryHint": "Count from 0: index 0 is 12, index 1 is 8, index 2 is 25, index 3 is 4."
+        },
+        {
+          "prompt": "You create an array of 6 palm trees: int palms[6];.\nWhich index tries to reach PAST the end of the array (out of bounds)?",
+          "options": [
+            "palms[0]",
+            "palms[5]",
+            "palms[6]",
+            "palms[3]"
+          ],
+          "correctOptionIndex": 2,
+          "SuccessMessage": "Yes! With 6 slots, valid indices are 0, 1, 2, 3, 4, 5 — palms[6] is out of bounds!",
+          "RetryHint": "The valid indices for size N are 0 up to N - 1."
+        },
+        {
+          "prompt": "If int a[4] = {5, 10, 15, 20}; and then you run:\na[2] = a[0] + a[1];\nWhat is inside a[2] now?",
+          "options": [
+            "15 (unchanged, and 5 + 10 is also 15!)",
+            "10",
+            "25",
+            "30"
+          ],
+          "correctOptionIndex": 0,
+          "SuccessMessage": "Nice check! a[0] is 5 and a[1] is 10, so a[0] + a[1] = 15 replaces slot a[2].",
+          "RetryHint": "Look up a[0] and a[1] using 0-based indexing, then add them."
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "palms",
+      "mascotKey": "tech-fennec",
+      "mascotPrompt": "We want the 3rd basket (25 dates) AND the 5th basket (15 dates) from dates[5] = {12, 8, 25, 4, 15} to print 40!",
+      "codeBeforeBlank": "int dates[5] = {12, 8, 25, 4, 15};\ncout << dates[",
+      "codeAfterBlank": "] << endl;",
+      "blankPlaceholder": "_",
+      "choices": [ "dates", "2", "4" ],
+      "expectedValue": "dates||2||4",
+      "codeTemplate": "int dates[5] = {12, 8, 25, 4, 15};\ncout << {{BLANK_1}}[{{BLANK_2}}] + dates[{{BLANK_3}}] << endl;",
+      "blanks": [
+        {
+          "placeholder": "[ Array ]",
+          "label": "Blank 1: Name of the array",
+          "choices": [ "int", "dates", "palm" ],
+          "expectedValue": "dates"
+        },
+        {
+          "placeholder": "[ Idx 25 ]",
+          "label": "Blank 2: Index of the 3rd basket (25 dates)",
+          "choices": [ "1", "2", "3" ],
+          "expectedValue": "2"
+        },
+        {
+          "placeholder": "[ Idx 15 ]",
+          "label": "Blank 3: Index of the last basket (15 dates)",
+          "choices": [ "3", "4", "5" ],
+          "expectedValue": "4"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\nint main() {\n    int dates[5] = {12, 8, 25, 4, 15};\n    cout << {{BLANK_1}}[{{BLANK_2}}] + dates[{{BLANK_3}}] << endl;\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, dates[2] + dates[4] = 25 + 15 = 40", "input": "", "ExpectedOutput": "40", "hidden": false },
+        { "name": "Hidden test, valid 0-based indices 2 and 4", "input": "", "ExpectedOutput": "40", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Count from 0: 12 is [0], 8 is [1], 25 is [2], 4 is [3], 15 is [4].",
+        "clue": "The array is named dates; 25 is at index 2; the last of 5 items is at index 4 (not 5!).",
+        "almost": "Pick dates, then 2, then 4."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: If int arr[5] = {3, 6, 9, 12, 15};, what is arr[arr[0]]?",
+        "options": [ "3", "9", "12", "6" ],
+        "correctIndex": 2,
+        "Explanation": "First look inside: arr[0] is 3! Plug 3 into the outer brackets: arr[3] is 12!"
+      },
+      "successHeadline": "Sweet! dates[2] + dates[4] = 40!",
+      "failHeadline": "Wrong basket or out-of-bounds index — remember arrays start at 0!"
+    },
+    "toolboxCard": {
+      "id": "card-arrays",
+      "questId": 8,
+      "title": "Arrays (0-indexed)",
+      "conceptTag": "Course 2 · Arrays",
+      "summary": "Store N values together in int a[N]; and access them with indices 0..N-1.",
+      "syntaxSnippet": "int a[4] = {10, 20, 30, 40};\ncout << a[0]; // 10",
+      "Tip": "For an array of size N, valid indices run from 0 to N - 1."
+    }
+  },
+  {
+    "id": 9,
+    "order": 4,
+    "placeId": 3,
+    "slug": "dune-fortress",
+    "storyTitle": "Dune Fortress",
+    "manuscriptTitle": "Finding the maximum in an array",
+    "manuscriptPage": 9,
+    "isBoss": true,
+    "companionJoinedKey": "tech-fennec",
+    "introScene": {
+      "backdropKey": "dune-fortress",
+      "moodLabel": "Sandstone fortress guarding the southern pass",
+      "beats": [
+        {
+          "speakerName": "Tech-Fennec",
+          "mascotKey": "tech-fennec",
+          "position": "right",
+          "entrance": "pop",
+          "dialogue": "To open the Dune Fortress, we must scan all 5 array shields and find the STRONGEST (maximum) number!"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "slide-left",
+          "dialogue": "Combine a loop with if! Let's read page 9, defeat the Oasis boss, and travel together!"
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 9,
+      "pedagogicalTitle": "Finding the maximum in an array",
+      "summary": "Now we combine arrays (Lesson 8), for loops (Lesson 3), and if decisions (Lesson 6) to solve one of the most useful patterns in programming: finding the largest value inside a list of numbers.",
+      "analogyTitle": "Analogy: Crown the current champion",
+      "analogyText": "Pick the first contender a[0] and put the crown on them (int best = a[0];). Then walk through the remaining contenders from i = 1 to N - 1. Whenever challenger a[i] beats the champion (a[i] > best), pass the crown to a[i]!",
+      "sections": [
+        {
+          "heading": "1. Why best = a[0] beats best = 0 (Edge case!)",
+          "body": "Many beginners start with int best = 0;. That breaks if every number in the array is negative, like {-8, -2, -15}!\n\nStarting with best = a[0] guarantees best is always a real value from the array.",
+          "diagramAsset": "diagrams/array-max-scan-diagram.svg",
+          "diagramAlt": "Step-by-step maximum scan on {-8, -2, -15} starting best = -8, updating to -2, and keeping -2 over -15.",
+          "diagramCaption": "best = a[0] works for positive, zero, AND negative numbers!",
+          "calloutTitle": "Start loop at i = 1",
+          "calloutText": "Since best already holds a[0], the loop can start right at i = 1 and check i < N."
+        },
+        {
+          "heading": "2. Finding the MINIMUM & tracking WHERE (index) the champion is",
+          "body": "Two easy twists on the same pattern:\n• Flip > to < to find the MINIMUM.\n• Track bestIdx = 0; instead of just the value: if (a[i] > a[bestIdx]) bestIdx = i; tells you BOTH the max value AND its position!\n(Using > keeps the FIRST tie; using >= switches to the LAST tie.)",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int arr[4] = {10, 25, 25, 7};\nint bestIdx = 0;\nfor (int i = 1; i < 4; i++) {\n    if (arr[i] > arr[bestIdx]) bestIdx = i;\n}\ncout << \"Max \" << arr[bestIdx] << \" at index \" << bestIdx << endl;",
+          "screenOutput": "Max 25 at index 1"
+        },
+        {
+          "heading": "3. Linear Search: checking if a target exists",
+          "body": "How do you check if a number target appears anywhere inside an array? Start bool found = false;, loop through the array, and set found = true; (with break;) as soon as a[i] == target!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int a[4] = {5, 12, 8, 20}, target = 8;\nbool found = false;\nfor (int i = 0; i < 4; i++) {\n    if (a[i] == target) { found = true; break; }\n}\ncout << (found ? \"Yes\" : \"No\") << endl;",
+          "screenOutput": "Yes"
+        },
+        {
+          "heading": "4. Counting elements matching a condition",
+          "body": "Combine an array scan with a counter to answer questions like \"how many scores are at least 50?\" — the exact building block you'll master in Course 3!"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int arr[3] = {-8, -2, -15};\n    int best = arr[0];\n    for (int i = 1; i < 3; i++) {\n        if (arr[i] > best) best = arr[i];\n    }\n    cout << best << endl;\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "int best = arr[0];",
+          "meaning": "Crowns the first element as the initial champion."
+        },
+        {
+          "code": "for (int i = 1; i < 3; i++)",
+          "meaning": "Visits every remaining index from 1 up to N - 1."
+        },
+        {
+          "code": "if (arr[i] > best) best = arr[i];",
+          "meaning": "Only updates best when a strictly bigger challenger appears."
+        }
+      ],
+      "thinkPrompt": "Suppose you forgot the if and just wrote best = a[i]; inside the loop. What would best hold at the end?",
+      "resources": [
+        {
+          "title": "Programiz: Find Largest Element in an Array",
+          "kind": "Guide",
+          "url": "https://www.programiz.com/cpp-programming/examples/array-largest-element",
+          "source": "Programiz",
+          "description": "Worked C++ program finding the maximum element using a loop."
+        },
+        {
+          "title": "Think C++: Arrays & Searching (Chapter 10)",
+          "kind": "Book",
+          "url": "https://greenteapress.com/thinkcpp/index.html",
+          "source": "Green Tea Press",
+          "description": "Free textbook chapter covering vectors, arrays, and traversal patterns."
+        },
+        {
+          "title": "Online C++ Compiler — Test negative arrays",
+          "kind": "Training",
+          "url": "https://www.programiz.com/online-compiler/cpp",
+          "source": "Programiz",
+          "description": "Test best = 0 vs best = a[0] on negative inputs."
+        },
+        {
+          "title": "Home Village: Edge Cases Checklist",
+          "kind": "Village",
+          "url": "/kids/village",
+          "source": "CpHub",
+          "description": "Revisit negative and single-element edge cases."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: trace the champion scan",
+      "prompt": "Check every line of the max-finding pattern.",
+      "options": [ "Update best to 25 because 25 > 19" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Yes!",
+      "retryHint": "Trace best step by step!",
+      "questions": [
+        {
+          "prompt": "An array holds {-9, -3, -12}.\nSomeone starts best = 0 instead of best = a[0], then checks if (a[i] > best) best = a[i].\nWhat does it print?",
+          "options": [
+            "-3",
+            "0 (wrong, because 0 isn't even in the array!)",
+            "-9",
+            "-12"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Exact! None of {-9, -3, -12} is bigger than 0, so best wrongly stays 0!",
+          "RetryHint": "Is -9 > 0? Is -3 > 0? If none are true, what stays in best?"
+        },
+        {
+          "prompt": "Trace a = {4, 19, 7, 25, 11}.\nIf you forget the if check and write best = a[i]; unconditionally on every round, what is best at the end?",
+          "options": [
+            "25",
+            "11 (always the last element!)",
+            "4",
+            "19"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Yes! Without the if condition, best just keeps overwriting until the final element 11.",
+          "RetryHint": "If best = a[i] runs on i = 4 without checking > best, what is a[4]?"
+        },
+        {
+          "prompt": "In int a[5] = {4, 19, 7, 25, 11};, after best = a[0], which range of i visits all remaining elements safely?",
+          "options": [
+            "i = 1 while i <= 5",
+            "i = 1 while i < 5",
+            "i = 0 while i < 4",
+            "i = 1 while i < 4"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Spot on! i = 1..4 checks indices 1, 2, 3, and 4 — without going out of bounds at 5 or skipping 4!",
+          "RetryHint": "Remember valid indices of a[5] are 0, 1, 2, 3, 4."
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "fortress",
+      "mascotKey": "tech-fennec",
+      "mascotPrompt": "Defeat the Dune Fortress! Initialize best safely, scan the rest of the 5 shields, and crown the strongest shield!",
+      "codeBeforeBlank": "int best = a[0];\nfor (int i = 1; i < 5; i++) {\n    if (a[i] ",
+      "codeAfterBlank": " best) best = a[i];\n}\ncout << best << endl;",
+      "blankPlaceholder": "__",
+      "choices": [ "a[0]", "i < 5", ">" ],
+      "expectedValue": "a[0]||i < 5||>",
+      "codeTemplate": "int best = {{BLANK_1}};\nfor (int i = 1; {{BLANK_2}}; i++) {\n    if (a[i] {{BLANK_3}} best) best = a[i];\n}\ncout << best << endl;",
+      "blanks": [
+        {
+          "placeholder": "[ Initial ]",
+          "label": "Blank 1: Start best with the first shield (safe even for negatives)",
+          "choices": [ "0", "a[0]", "a[5]" ],
+          "expectedValue": "a[0]"
+        },
+        {
+          "placeholder": "[ Bound ]",
+          "label": "Blank 2: Scan up through index 4 without going out of bounds",
+          "choices": [ "i < 4", "i < 5", "i <= 5" ],
+          "expectedValue": "i < 5"
+        },
+        {
+          "placeholder": "[ Compare ]",
+          "label": "Blank 3: Replace best only when a[i] is larger",
+          "choices": [ "<", ">", "==" ],
+          "expectedValue": ">"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\nint main() {\n    int a[5] = {4, 19, 7, 25, 11};\n    int best = {{BLANK_1}};\n    for (int i = 1; {{BLANK_2}}; i++) {\n        if (a[i] {{BLANK_3}} best) best = a[i];\n    }\n    cout << best << endl;\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, max of {4,19,7,25,11} is 25", "input": "", "ExpectedOutput": "25", "hidden": false },
+        { "name": "Hidden test, safe start a[0] and valid bound < 5", "input": "", "ExpectedOutput": "25", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Start with the first element a[0], stop before index 5, and look for bigger values (>).",
+        "clue": "a[0] avoids negative bugs; i < 5 visits 1,2,3,4; > checks if a[i] beats best.",
+        "almost": "Pick a[0], then i < 5, then >."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: How would you change ONLY ONE line to track the INDEX of the maximum shield instead of its value?",
+        "options": [
+          "Store int bestIdx = 0; and check if (a[i] > a[bestIdx]) bestIdx = i;",
+          "Print i instead of best",
+          "Start the loop at i = 5"
+        ],
+        "correctIndex": 0,
+        "Explanation": "Keeping bestIdx = 0 lets you compare a[i] > a[bestIdx] and remember WHICH position held the champion!"
+      },
+      "successHeadline": "Dune Fortress conquered — Tech-Fennec joins your party!",
+      "failHeadline": "That didn't crown the right maximum shield!"
+    },
+    "toolboxCard": {
+      "id": "card-array-max",
+      "questId": 9,
+      "title": "Array Maximum",
+      "conceptTag": "Course 2 · Patterns",
+      "summary": "Start best = a[0], loop i from 1 to n-1, and update when a[i] > best.",
+      "syntaxSnippet": "int best = a[0];\nfor (int i = 1; i < n; i++)\n    if (a[i] > best) best = a[i];",
+      "Tip": "Initialize best = a[0] so negative numbers never break your maximum!"
+    }
+  }
+]

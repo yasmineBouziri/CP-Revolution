@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="dawnSpace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1321"/>
+      <stop offset="55%" stop-color="#1A73C8"/>
+      <stop offset="100%" stop-color="#E8F0FB"/>
+    </linearGradient>
+    <linearGradient id="hopeRay" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#F4B400" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#FFF4CC" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#F4B400" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="620" fill="url(#dawnSpace)"/>
+
+  <!-- Stars and protected home planet at the top -->
+  <circle cx="160" cy="70" r="2.5" fill="#FFFFFF"/>
+  <circle cx="310" cy="110" r="2" fill="#FFF4CC"/>
+  <circle cx="890" cy="95" r="2.5" fill="#FFFFFF"/>
+  <circle cx="1040" cy="65" r="3" fill="#FFF4CC"/>
+
+  <!-- Home Planet glowing with Hope Light -->
+  <circle cx="600" cy="108" r="84" fill="#F4B400" opacity="0.25"/>
+  <circle cx="600" cy="108" r="62" fill="#1E9E5A" stroke="#FFF4CC" stroke-width="4"/>
+  <path d="M565 88 Q605 68 638 98 Q618 134 574 128 Z" fill="#167A44"/>
+
+  <!-- Retreating alien saucers pushed away by light -->
+  <g opacity="0.75" transform="translate(-40, -10)">
+    <ellipse cx="265" cy="128" rx="52" ry="13" fill="#5E6878" stroke="#1E2430" stroke-width="2.5"/>
+    <path d="M235 120 C235 96 295 96 295 120 Z" fill="#E8F0FB" stroke="#1E2430" stroke-width="2"/>
+  </g>
+  <g opacity="0.75" transform="translate(40, 10)">
+    <ellipse cx="935" cy="138" rx="52" ry="13" fill="#5E6878" stroke="#1E2430" stroke-width="2.5"/>
+    <path d="M905 130 C905 106 965 106 965 130 Z" fill="#E8F0FB" stroke="#1E2430" stroke-width="2"/>
+  </g>
+
+  <!-- Massive Hope Light beam shooting from the Medina to the planet -->
+  <path d="M525 505 L475 130 H725 L675 505 Z" fill="url(#hopeRay)"/>
+  <path d="M570 505 L560 155 H640 L630 505 Z" fill="#FFF4CC" opacity="0.75"/>
+
+  <!-- Shining stars inside beam -->
+  <path d="M600 220 L609 242 L632 244 L615 259 L620 282 L600 270 L580 282 L585 259 L568 244 L591 242 Z" fill="#F4B400" stroke="#1E2430" stroke-width="2"/>
+  <path d="M600 320 L606 335 L622 337 L610 347 L614 363 L600 355 L586 363 L590 347 L578 337 L594 335 Z" fill="#FFFFFF" stroke="#F4B400" stroke-width="2"/>
+
+  <!-- Medina terrace silhouettes at bottom -->
+  <rect x="60" y="385" width="230" height="125" fill="#FFFFFF" stroke="#1E2430" stroke-width="3"/>
+  <rect x="910" y="385" width="230" height="125" fill="#FFFFFF" stroke="#1E2430" stroke-width="3"/>
+  <rect x="0" y="495" width="1200" height="125" fill="#E3E7EC" stroke="#1E2430" stroke-width="3"/>
+  <!-- Glowing C++ Beacon terminal -->
+  <rect x="540" y="430" width="120" height="72" rx="10" fill="#1E2430" stroke="#F4B400" stroke-width="3"/>
+  <text x="600" y="472" text-anchor="middle" fill="#1E9E5A" font-family="monospace" font-size="22" font-weight="bold">AC!</text>
+</svg>

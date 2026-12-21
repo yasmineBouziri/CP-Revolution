@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="oasisSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A73C8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFF4CC"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="620" fill="url(#oasisSky)"/>
+  <!-- Rolling desert dunes -->
+  <path d="M0 390 Q280 310 560 395 Q880 315 1200 385 V620 H0 Z" fill="#F4B400" opacity="0.45"/>
+  <path d="M0 440 Q360 395 720 450 Q980 415 1200 445 V620 H0 Z" fill="#FFF4CC" stroke="#1E2430" stroke-width="3"/>
+
+  <!-- Left Oasis Pool & Palm Trees -->
+  <ellipse cx="250" cy="515" rx="170" ry="38" fill="#1A73C8" stroke="#1E2430" stroke-width="3"/>
+  <path d="M125 460 Q145 310 120 185" stroke="#5E6878" stroke-width="14" stroke-linecap="round"/>
+  <path d="M120 185 Q65 155 40 195 M120 185 Q95 120 140 115 M120 185 Q175 140 198 180" stroke="#1E9E5A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M295 450 Q285 325 310 215" stroke="#5E6878" stroke-width="12" stroke-linecap="round"/>
+  <path d="M310 215 Q255 185 235 225 M310 215 Q295 160 335 155 M310 215 Q360 175 380 215" stroke="#1E9E5A" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Wooden Crossroads Signpost in center -->
+  <rect x="588" y="210" width="24" height="240" rx="6" fill="#5E6878" stroke="#1E2430" stroke-width="3"/>
+  <path d="M395 235 H595 L615 262 L595 289 H395 L370 262 Z" fill="#1E9E5A" stroke="#1E2430" stroke-width="3"/>
+  <text x="492" y="269" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="20" font-weight="bold">water &gt;= 5</text>
+
+  <path d="M605 305 H815 L840 332 L815 359 H605 Z" fill="#D7263D" stroke="#1E2430" stroke-width="3"/>
+  <text x="715" y="339" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="20" font-weight="bold">else Rest</text>
+</svg>

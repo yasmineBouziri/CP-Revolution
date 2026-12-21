@@ -1,0 +1,121 @@
+@using CpHub.Contracts
+@using CpHub.UiKit.ViewModels
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.KidsCommunityVm
+@{
+    ViewData["Title"] = "Community";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div>
+    <span class="kids-badge-info">Kids-safe feed</span>
+    <h1 class="h3 mt-1 mb-1">Community</h1>
+    <p class="text-muted small mb-0">Club sessions, mentor answers, and coding tips shared for kids.</p>
+  </div>
+  <a href="/kids" class="btn btn-sm btn-outline-secondary">&larr; Back to The world</a>
+</div>
+
+<partial name="_StatusBanner" model="Model.Status" />
+
+@if (Model.Posted)
+{
+  <div class="kids-card kids-result-card--ok mb-4" role="status">
+    <div class="fw-bold small kids-text-brand">Post published!</div>
+    <p class="small mb-0">Your post is now visible in the Kids Community feed below.</p>
+  </div>
+}
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-8">
+    <section class="card-surface mb-4" aria-label="Share with the community">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm(Model.AuthorInitials, LevelKey.Beginner, 1, "sm"))
+        <div>
+          <h2 class="h6 mb-0">Share a question or tip</h2>
+          <p class="small text-muted mb-0">Posting as @Model.AuthorName &middot; Visible to kids &amp; mentors</p>
+        </div>
+      </div>
+
+      <form method="post" action="/kids/community" class="d-grid gap-3">
+        @Html.AntiForgeryToken()
+        <div class="row g-2">
+          <div class="col-sm-8">
+            <label for="comm-title" class="form-label small fw-semibold">Title</label>
+            <input id="comm-title" name="title" type="text" class="form-control" required
+                   placeholder="e.g. Why did my for loop skip the last lantern?" />
+          </div>
+          <div class="col-sm-4">
+            <label for="comm-category" class="form-label small fw-semibold">Category</label>
+            <select id="comm-category" name="category" class="form-select">
+              <option value="Help with a lesson">Help with a lesson</option>
+              <option value="Tips & tricks">Tips &amp; tricks</option>
+              <option value="Club events">Club events</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="comm-body" class="form-label small fw-semibold">Message</label>
+          <textarea id="comm-body" name="body" rows="3" class="form-control" required
+                    placeholder="Explain what you tried or share a tip with other explorers..."></textarea>
+        </div>
+
+        <details class="small">
+          <summary class="text-muted fw-semibold">Optional: attach a C++ snippet</summary>
+          <textarea name="codeSnippet" rows="3" class="form-control kids-code-textarea mt-2" spellcheck="false"
+                    placeholder="for (int i = 0; i < 3; i++) { ... }"></textarea>
+        </details>
+
+        <div class="text-end">
+          <button type="submit" class="btn--brand">Post to community</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mb-3" role="navigation" aria-label="Filter community posts">
+      @foreach (var cat in Model.Categories)
+      {
+        var active = string.Equals(cat, Model.ActiveCategory, StringComparison.OrdinalIgnoreCase);
+        var href = cat == "All" ? "/kids/community" : $"/kids/community?category={Uri.EscapeDataString(cat)}";
+        <a href="@href" class="btn btn-sm @(active ? "btn-primary" : "btn-outline-secondary")">@cat</a>
+      }
+    </div>
+
+    <div class="d-flex flex-column gap-3">
+      @if (Model.Posts.Count == 0)
+      {
+        @await Html.PartialAsync("_EmptyState", new EmptyStateVm(
+            "No posts here yet",
+            "Share your first coding question, tip, or project with other explorers above!",
+            null,
+            null))
+      }
+      else
+      {
+        @foreach (var post in Model.Posts)
+        {
+          <partial name="_PostCard" model="post" />
+        }
+      }
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <section class="kids-card mb-3">
+      <h2 class="h6 mb-2">Kids Community rules</h2>
+      <ul class="small text-muted mb-0 ps-3 d-grid gap-1">
+        <li>Only posts tagged <strong>Visible to kids</strong> appear here.</li>
+        <li>Be kind and encourage fellow coders!</li>
+        <li>Need private 1-on-1 help on a quest? Use <a href="/kids/ask-mentor">Ask a mentor</a>.</li>
+      </ul>
+    </section>
+
+    <section class="kids-card">
+      <h2 class="h6 mb-2">Quick links</h2>
+      <div class="d-grid gap-2">
+        <a href="/kids/ask-mentor" class="btn btn-sm btn-outline-secondary">Ask a mentor privately</a>
+        <a href="/kids/backpack" class="btn btn-sm btn-outline-secondary">Review saved manuscripts</a>
+        <a href="/kids/training" class="btn btn-sm btn-outline-secondary">Visit Training hall</a>
+      </div>
+    </section>
+  </div>
+</div>

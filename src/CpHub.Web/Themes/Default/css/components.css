@@ -19,6 +19,7 @@
     justify-content: space-between;
     gap: 1.65rem;
     flex-wrap: wrap;
+    min-width: 0;
 }
 
 .cphub-navbar__controls {
@@ -599,6 +600,8 @@
     gap: .95rem;
     align-items: flex-start;
     padding: .85rem 1rem;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
 }
 
@@ -611,6 +614,7 @@
     font-size: .83rem;
     line-height: 1.55;
     min-width: 1.25rem;
+    flex-shrink: 0;
 }
 
 .code-panel__pre {
@@ -619,7 +623,9 @@
     font-size: .84rem;
     line-height: 1.55;
     color: var(--surface);
-    flex: 1;
+    min-width: 0;
+    width: 0;
+    flex: 1 1 0%;
 }
 
 .code-tok--pre { color: var(--color-brand); font-weight: 600; }
@@ -813,6 +819,9 @@
 
 /* NoteCallout & CheckQuestion */
 .note-callout {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     background: var(--color-highlight-soft);
     border: 1px solid color-mix(in srgb, var(--color-highlight) 45%, transparent);
     border-left: 4px solid var(--color-highlight);
@@ -1840,6 +1849,15 @@
 
     .code-panel__body {
         padding: .75rem .8rem;
+        gap: .65rem;
+    }
+
+    .code-panel__pre {
+        font-size: .78rem;
+    }
+
+    .cphub-navbar__inner {
+        gap: .65rem;
     }
 
     .paper-calendar__head {

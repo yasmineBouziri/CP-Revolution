@@ -1,0 +1,733 @@
+[
+  {
+    "placeId": 1,
+    "placeSlug": "the-medina",
+    "courseTitle": "The Medina",
+    "trialTitle": "Grand Trial of The Medina",
+    "formatBadge": "Course Quiz · 5 questions",
+    "description": "Show what you mastered across output, variables & data types, for loops, accumulators, and while loops. Score at least 4 out of 5 to unlock the road to The Oasis!",
+    "passingPercentage": 80,
+    "hopeLightReward": 2,
+    "variants": [
+      {
+        "id": "medina-a",
+        "title": "Medina Parchment · Set A",
+        "subtitle": "Output, data types, division & loop sums",
+        "items": [
+          {
+            "id": "m-a-1",
+            "kind": "Quiz",
+            "prompt": "What does this C++ line print to the screen?",
+            "codeSnippet": "cout << \"3 + 4\" << \"=\" << 3 + 4;",
+            "options": [
+              "7=7",
+              "3 + 4=7",
+              "3 + 4=3 + 4",
+              "3 + 4 = 7"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Text inside quotes \"3 + 4\" and \"=\" prints literally, while unquoted 3 + 4 is calculated as 7.",
+            "points": 1
+          },
+          {
+            "id": "m-a-2",
+            "kind": "Quiz",
+            "prompt": "You want to store whether a lantern is lit (true or false) and a half-kilogram spice weight (1.5). Which types should you pick?",
+            "options": [
+              "int and char",
+              "bool and int",
+              "bool and double",
+              "string and char"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "bool holds true/false flags, and double holds decimal numbers like 1.5.",
+            "points": 1
+          },
+          {
+            "id": "m-a-3",
+            "kind": "Quiz",
+            "prompt": "What value gets stored in half?",
+            "codeSnippet": "int coins = 9;\ndouble half = coins / 2;",
+            "options": [
+              "4.5",
+              "4",
+              "5",
+              "Compile error"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Both coins (int) and 2 (int) are integers, so coins / 2 does integer division first (4) before assigning to double!",
+            "points": 1
+          },
+          {
+            "id": "m-a-4",
+            "kind": "Quiz",
+            "prompt": "What does this loop print at the end?",
+            "codeSnippet": "int total = 0;\nfor (int i = 1; i <= 4; i++) {\n    total += i;\n}\ncout << total;",
+            "options": [
+              "4",
+              "6",
+              "10",
+              "15"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "total adds 1 + 2 + 3 + 4 = 10.",
+            "points": 1
+          },
+          {
+            "id": "m-a-5",
+            "kind": "Quiz",
+            "prompt": "Why does this while loop run forever instead of stopping?",
+            "codeSnippet": "int gears = 8;\nwhile (gears > 1) {\n    cout << gears << \" \";\n}",
+            "options": [
+              "while loops cannot check > 1",
+              "gears never changes inside the loop body",
+              "cout cannot be inside a while loop",
+              "8 is too small for while"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Without updating gears (for example gears /= 2;), gears stays 8 forever and the condition stays true!",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "medina-b",
+        "title": "Medina Parchment · Set B",
+        "subtitle": "Quotes, cin input, countdown loops & accumulators",
+        "items": [
+          {
+            "id": "m-b-1",
+            "kind": "Quiz",
+            "prompt": "What appears on screen when this program runs?",
+            "codeSnippet": "cout << \"Salam\";\ncout << \"Medina\";",
+            "options": [
+              "Salam\nMedina",
+              "Salam Medina",
+              "SalamMedina",
+              "MedinaSalam"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Without endl or a space inside quotes, cout glues output right next to the previous output: SalamMedina.",
+            "points": 1
+          },
+          {
+            "id": "m-b-2",
+            "kind": "Quiz",
+            "prompt": "Which variable declaration is valid in C++ for a single letter grade?",
+            "options": [
+              "char grade = \"A\";",
+              "char grade = 'A';",
+              "string grade = 'A';",
+              "int grade = 'AB';"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "char stores one character inside single quotes ('A'), while string uses double quotes.",
+            "points": 1
+          },
+          {
+            "id": "m-b-3",
+            "kind": "Quiz",
+            "prompt": "If the user types 6 10, what does this code print?",
+            "codeSnippet": "int x, y;\ncin >> x >> y;\ncout << x * 2 + y;",
+            "options": [
+              "16",
+              "22",
+              "32",
+              "x * 2 + y"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "x = 6 and y = 10, so x * 2 + y = 12 + 10 = 22.",
+            "points": 1
+          },
+          {
+            "id": "m-b-4",
+            "kind": "Quiz",
+            "prompt": "How many numbers does this countdown loop print?",
+            "codeSnippet": "for (int i = 5; i >= 2; i--) {\n    cout << i << \" \";\n}",
+            "options": [
+              "3 numbers (5 4 3)",
+              "4 numbers (5 4 3 2)",
+              "5 numbers (5 4 3 2 1)",
+              "0 numbers"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "i takes the values 5, 4, 3, and 2 before dropping to 1 and stopping.",
+            "points": 1
+          },
+          {
+            "id": "m-b-5",
+            "kind": "Quiz",
+            "prompt": "You want to multiply 1 * 2 * 3 * 4 in a variable prod. What value MUST prod start at?",
+            "options": [
+              "0",
+              "1",
+              "4",
+              "10"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "For multiplication, starting at 0 makes every product stay 0! Products must start at 1.",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "medina-c",
+        "title": "Medina Parchment · Set C",
+        "subtitle": "Types, steps, zero-turn loops & digit counting",
+        "items": [
+          {
+            "id": "m-c-1",
+            "kind": "Quiz",
+            "prompt": "Which variable name follows C++ naming rules?",
+            "options": [
+              "2nd_lantern",
+              "spice weight",
+              "lantern_count",
+              "int"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "Variable names cannot start with a digit, contain spaces, or use C++ keywords like int.",
+            "points": 1
+          },
+          {
+            "id": "m-c-2",
+            "kind": "Quiz",
+            "prompt": "When multiplying big numbers like 100000 * 100000, int overflows. What C++ type holds 10^10 safely?",
+            "options": [
+              "char",
+              "long long",
+              "bool",
+              "short"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "int only goes up to about 2 * 10^9; long long reaches about 9 * 10^18.",
+            "points": 1
+          },
+          {
+            "id": "m-c-3",
+            "kind": "Quiz",
+            "prompt": "What does this stepped loop print?",
+            "codeSnippet": "for (int i = 0; i <= 6; i += 2) {\n    cout << i << \" \";\n}",
+            "options": [
+              "0 2 4",
+              "0 2 4 6",
+              "2 4 6",
+              "0 1 2 3 4 5 6"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Starting at 0 and stepping by += 2 while i <= 6 visits 0, 2, 4, and 6.",
+            "points": 1
+          },
+          {
+            "id": "m-c-4",
+            "kind": "Quiz",
+            "prompt": "How many times does cout run here?",
+            "codeSnippet": "for (int i = 10; i < 5; i++) {\n    cout << \"Hi\";\n}",
+            "options": [
+              "0 times",
+              "1 time",
+              "5 times",
+              "Forever"
+            ],
+            "correctOptionIndex": 0,
+            "explanation": "10 < 5 is false right at the start, so the loop body executes 0 times.",
+            "points": 1
+          },
+          {
+            "id": "m-c-5",
+            "kind": "Quiz",
+            "prompt": "If n starts at 472, what is n after n /= 10; runs once?",
+            "options": [
+              "2",
+              "47",
+              "47.2",
+              "470"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Integer division by 10 chops off the last digit (2), leaving 47.",
+            "points": 1
+          }
+        ]
+      }
+    ],
+    "transitionStory": {
+      "title": "Leaving the Medina for The Oasis",
+      "backdropAsset": "transition-medina-to-oasis.svg",
+      "nextCtaLabel": "Enter The Oasis ->",
+      "nextUrl": "/kids?place=the-oasis",
+      "beats": [
+        {
+          "speakerName": "Zitouna-bot",
+          "mascotKey": "zitouna",
+          "entrance": "slide-left",
+          "dialogue": "Clock gears aligned, Medina trial passed! Now my compass points south across the golden dunes.",
+          "position": "left"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "entrance": "pop",
+          "dialogue": "Look out past the southern arch! The Hope Lanterns are lighting a path straight toward The Oasis!",
+          "position": "center"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "entrance": "slide-right",
+          "dialogue": "They say a clever desert fox awaits at the crossroads — ready to test our if-statements and arrays!",
+          "position": "right"
+        }
+      ]
+    }
+  },
+  {
+    "placeId": 3,
+    "placeSlug": "the-oasis",
+    "courseTitle": "The Oasis",
+    "trialTitle": "Grand Trial of The Oasis",
+    "formatBadge": "Quiz + Code Repair Mix · 5 tasks",
+    "description": "Combine logic quizzes with real C++ code repairs across if/else if ladders, &&/||/! rules, array indexing, and min/max search. Score at least 4 out of 5 to cross into The Island!",
+    "passingPercentage": 80,
+    "hopeLightReward": 2,
+    "variants": [
+      {
+        "id": "oasis-a",
+        "title": "Oasis Trial · Mix A",
+        "subtitle": "Comparison bugs, short-circuit safety & array max repair",
+        "items": [
+          {
+            "id": "o-a-1",
+            "kind": "Quiz",
+            "prompt": "Why does if (water = 5) NOT behave like comparing water to 5?",
+            "options": [
+              "Single = assigns 5 into water instead of comparing; we need ==",
+              "5 cannot be inside an if statement",
+              "water needs quotes around it",
+              "C++ requires === for integers"
+            ],
+            "correctOptionIndex": 0,
+            "explanation": "= assigns a value; == compares two values for equality.",
+            "points": 1
+          },
+          {
+            "id": "o-a-2",
+            "kind": "Quiz",
+            "prompt": "What does this else-if chain print when score = 95?",
+            "codeSnippet": "if (score >= 50) cout << \"Pass\";\nelse if (score >= 90) cout << \"Gold\";\nelse cout << \"Retry\";",
+            "options": [
+              "Gold",
+              "Pass",
+              "PassGold",
+              "Retry"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "else-if stops at the FIRST true branch! Because 95 >= 50 is checked first, it prints \"Pass\" and skips >= 90. Put strictest thresholds first!",
+            "points": 1
+          },
+          {
+            "id": "o-a-3",
+            "kind": "Quiz",
+            "prompt": "If n = 0, why is if (n > 0 && sum / n >= 5) safe from dividing by zero?",
+            "options": [
+              "C++ automatically turns 0 into 1",
+              "Because n > 0 is false, && short-circuits and never runs sum / n",
+              "&& always runs the right side first",
+              "Integers ignore division by zero"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Short-circuit && stops immediately if the left condition is false, protecting sum / n.",
+            "points": 1
+          },
+          {
+            "id": "o-a-4",
+            "kind": "CodeBlanks",
+            "prompt": "Repair this Oasis function snippet so it finds the MAXIMUM value in a[0..4] (including negative numbers!).",
+            "codeTemplate": "int best = {{BLANK_1}};\nfor (int i = 1; i < 5; i++) {\n    if ({{BLANK_2}}) best = a[i];\n}",
+            "blanks": [
+              {
+                "placeholder": "___",
+                "label": "Start best from the first element instead of 0",
+                "choices": [ "0", "a[0]", "a[5]", "5" ],
+                "expectedValue": "a[0]"
+              },
+              {
+                "placeholder": "___",
+                "label": "Condition to beat the current maximum",
+                "choices": [ "a[i] < best", "a[i] > best", "a[i] == best" ],
+                "expectedValue": "a[i] > best"
+              }
+            ],
+            "points": 1
+          },
+          {
+            "id": "o-a-5",
+            "kind": "CodeBlanks",
+            "prompt": "Repair this loop so it visits EVERY valid box of a 6-element array dates[6] without going out of bounds.",
+            "codeTemplate": "for (int i = {{BLANK_1}}; {{BLANK_2}}; i++) {\n    cout << dates[i] << \" \";\n}",
+            "blanks": [
+              {
+                "placeholder": "___",
+                "label": "First valid index in C++",
+                "choices": [ "0", "1", "6" ],
+                "expectedValue": "0"
+              },
+              {
+                "placeholder": "___",
+                "label": "Safe loop boundary for 6 items",
+                "choices": [ "i <= 6", "i < 6", "i < 5" ],
+                "expectedValue": "i < 6"
+              }
+            ],
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "oasis-b",
+        "title": "Oasis Trial · Mix B",
+        "subtitle": "Array bounds, compound ranges & minimum search repair",
+        "items": [
+          {
+            "id": "o-b-1",
+            "kind": "Quiz",
+            "prompt": "You declare int palms[7];. What are the first and last valid indices?",
+            "options": [
+              "1 and 7",
+              "0 and 7",
+              "0 and 6",
+              "1 and 6"
+            ],
+            "correctOptionIndex": 2,
+            "explanation": "C++ arrays of size N use valid indices 0 through N - 1, so size 7 has 0..6.",
+            "points": 1
+          },
+          {
+            "id": "o-b-2",
+            "kind": "Quiz",
+            "prompt": "Which condition correctly checks if x is OUTSIDE the safe range 1..10 (either too low or too high)?",
+            "options": [
+              "x < 1 && x > 10",
+              "x < 1 || x > 10",
+              "x >= 1 && x <= 10",
+              "!(x < 1 || x > 10)"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "A number cannot be both < 1 AND > 10 at once; use || (OR) when either danger triggers.",
+            "points": 1
+          },
+          {
+            "id": "o-b-3",
+            "kind": "Quiz",
+            "prompt": "In linear search, why do we add break; right after setting foundIdx = i; when looking for the FIRST match?",
+            "options": [
+              "Because C++ won't compile without break",
+              "So the loop stops at the first match instead of overwriting with a later duplicate",
+              "To double the array size",
+              "To sort the array backwards"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Stopping with break; keeps the earliest matching index!",
+            "points": 1
+          },
+          {
+            "id": "o-b-4",
+            "kind": "CodeBlanks",
+            "prompt": "Repair this snippet to find the MINIMUM value in a[0..n-1].",
+            "codeTemplate": "int mn = a[0];\nfor (int i = {{BLANK_1}}; i < n; i++) {\n    if ({{BLANK_2}}) mn = a[i];\n}",
+            "blanks": [
+              {
+                "placeholder": "___",
+                "label": "Start checking from index 1",
+                "choices": [ "1", "n", "-1" ],
+                "expectedValue": "1"
+              },
+              {
+                "placeholder": "___",
+                "label": "Update mn when a[i] is smaller",
+                "choices": [ "a[i] > mn", "a[i] < mn", "a[i] == mn" ],
+                "expectedValue": "a[i] < mn"
+              }
+            ],
+            "points": 1
+          },
+          {
+            "id": "o-b-5",
+            "kind": "CodeBlanks",
+            "prompt": "Fill the blanks to count how many wells in w[0..n-1] have at least 10 liters.",
+            "codeTemplate": "int cnt = {{BLANK_1}};\nfor (int i = 0; i < n; i++) {\n    if (w[i] >= 10) {{BLANK_2}};\n}",
+            "blanks": [
+              {
+                "placeholder": "___",
+                "label": "Starting count before scanning",
+                "choices": [ "0", "1", "n" ],
+                "expectedValue": "0"
+              },
+              {
+                "placeholder": "___",
+                "label": "Add 1 to the count",
+                "choices": [ "cnt++", "cnt = i", "w[i]++" ],
+                "expectedValue": "cnt++"
+              }
+            ],
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "oasis-c",
+        "title": "Oasis Trial · Mix C",
+        "subtitle": "Boolean flags, tie-breaking & reverse scan repair",
+        "items": [
+          {
+            "id": "o-c-1",
+            "kind": "Quiz",
+            "prompt": "When tracking the best index, what is the difference between if (a[i] > best) and if (a[i] >= best)?",
+            "options": [
+              "There is no difference",
+              "> keeps the first tie; >= replaces it with the later tie",
+              ">= refuses equal values",
+              "> only checks index 0"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Strict > only updates when strictly larger, keeping the earliest index on ties; >= updates on equal values too.",
+            "points": 1
+          },
+          {
+            "id": "o-c-2",
+            "kind": "Quiz",
+            "prompt": "Suppose you want to reward BOTH high speed AND high accuracy (two independent badges). Which structure fits?",
+            "options": [
+              "One if followed by else if",
+              "Two separate if statements",
+              "A single while loop",
+              "Only else"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Separate if statements let both conditions trigger independently; else if only ever runs at most one branch.",
+            "points": 1
+          },
+          {
+            "id": "o-c-3",
+            "kind": "Quiz",
+            "prompt": "Given bool hasMap = false;, what does !hasMap evaluate to?",
+            "options": [
+              "false",
+              "true",
+              "0",
+              "Error"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "The NOT operator ! flips false into true.",
+            "points": 1
+          },
+          {
+            "id": "o-c-4",
+            "kind": "CodeBlanks",
+            "prompt": "Repair this loop so it prints all n elements of arr in REVERSE order (from last index to 0).",
+            "codeTemplate": "for (int i = {{BLANK_1}}; i >= 0; {{BLANK_2}}) {\n    cout << arr[i] << \" \";\n}",
+            "blanks": [
+              {
+                "placeholder": "___",
+                "label": "Last valid index in arr of size n",
+                "choices": [ "n", "n - 1", "0" ],
+                "expectedValue": "n - 1"
+              },
+              {
+                "placeholder": "___",
+                "label": "Move backwards one slot each turn",
+                "choices": [ "i++", "i--", "i += 2" ],
+                "expectedValue": "i--"
+              }
+            ],
+            "points": 1
+          },
+          {
+            "id": "o-c-5",
+            "kind": "CodeBlanks",
+            "prompt": "Complete the safe bridge rule: wind must be under 20 AND visibility must be true.",
+            "codeTemplate": "if (wind < 20 {{BLANK_1}} {{BLANK_2}}) {\n    cout << \"Cross\";\n}",
+            "blanks": [
+              {
+                "placeholder": "___",
+                "label": "Operator meaning BOTH conditions must be true",
+                "choices": [ "||", "&&", "!" ],
+                "expectedValue": "&&"
+              },
+              {
+                "placeholder": "___",
+                "label": "Check that bool clear is true",
+                "choices": [ "clear", "!clear", "clear = true" ],
+                "expectedValue": "clear"
+              }
+            ],
+            "points": 1
+          }
+        ]
+      }
+    ],
+    "transitionStory": {
+      "title": "From the Dunes to Coral Island",
+      "backdropAsset": "transition-oasis-to-island.svg",
+      "nextCtaLabel": "Sail to The Island ->",
+      "nextUrl": "/kids?place=the-island",
+      "beats": [
+        {
+          "speakerName": "Tech-Fennec",
+          "mascotKey": "tech-fennec",
+          "entrance": "pop",
+          "dialogue": "Impressive edge-case radar! You conquered the Dune Fortress and balanced every array and condition in The Oasis!",
+          "position": "left"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "entrance": "slide-left",
+          "dialogue": "Look over the eastern ridge — blue Mediterranean waves! And there's a white lighthouse flashing on Coral Island!",
+          "position": "center"
+        },
+        {
+          "speakerName": "Tech-Fennec",
+          "mascotKey": "tech-fennec",
+          "entrance": "slide-right",
+          "dialogue": "Our next teammate Felfel is waiting at Coral Pier. Pack your modulo, functions, and string skills — let's sail!",
+          "position": "right"
+        }
+      ]
+    }
+  },
+  {
+    "placeId": 5,
+    "placeSlug": "the-island",
+    "courseTitle": "The Island",
+    "trialTitle": "Grand Trial of The Island",
+    "formatBadge": "C++ Problem Challenge",
+    "description": "Write and submit a complete C++17 program using what you learned in The Island (modulo, functions, or strings) plus one mastery check. Reach 75% (3/4 points) to ignite the Grand Beacon story!",
+    "passingPercentage": 75,
+    "hopeLightReward": 2,
+    "variants": [
+      {
+        "id": "island-a",
+        "title": "Island Coding Trial · Harbor Digits",
+        "subtitle": "Modulo & integer division C++ challenge + function scope check",
+        "items": [
+          {
+            "id": "i-a-code",
+            "kind": "CodeProblem",
+            "prompt": "Write a complete C++17 program that reads a positive integer n from cin and prints the sum of its digits using % 10 and / 10 (example: for input 1234, print 10).",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int sum = 0;\n    // Peel digits while n > 0 using n % 10 and n /= 10\n    \n    cout << sum << endl;\n    return 0;\n}",
+            "sampleInput": "1234",
+            "expectedOutput": "10",
+            "hint": "Inside while (n > 0), write sum += n % 10; and then n /= 10;!",
+            "points": 3
+          },
+          {
+            "id": "i-a-q1",
+            "kind": "Quiz",
+            "prompt": "What does cout << x; print after calling addFive(x)?",
+            "codeSnippet": "void addFive(int& a) { a += 5; }\nint main() {\n    int x = 7;\n    addFive(x);\n    cout << x;\n}",
+            "options": [
+              "7 (copy only)",
+              "12 (modified via reference int&)",
+              "5",
+              "Nothing, void cannot change variables"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "Because the parameter is int& a (pass by reference), a modifies the original x directly, turning 7 into 12!",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "island-b",
+        "title": "Island Coding Trial · Beacon Counter",
+        "subtitle": "String traversal C++ challenge + function return check",
+        "items": [
+          {
+            "id": "i-b-code",
+            "kind": "CodeProblem",
+            "prompt": "Write a complete C++17 program that reads a sky code string s from cin and prints how many uppercase 'S' star characters appear in s (example: for S.SS., print 3).",
+            "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    int stars = 0;\n    // Loop over s[i] and count every 'S'\n    \n    cout << stars << endl;\n    return 0;\n}",
+            "sampleInput": "S.SS.",
+            "expectedOutput": "3",
+            "hint": "Loop for (int i = 0; i < (int)s.size(); i++) { if (s[i] == 'S') stars++; }",
+            "points": 3
+          },
+          {
+            "id": "i-b-q1",
+            "kind": "Quiz",
+            "prompt": "Why does calling square(4) inside int y = square(4) + 1; require return instead of cout inside square?",
+            "options": [
+              "return sends a number back into the math expression; cout only prints text on screen",
+              "cout cannot print integers",
+              "return runs faster than loops",
+              "Square functions forbid parameters"
+            ],
+            "correctOptionIndex": 0,
+            "explanation": "A function with a return type like int sends an actual value back to the caller so you can store or add it!",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "island-c",
+        "title": "Island Coding Trial · Even Boats Harbor",
+        "subtitle": "Loops + modulo C++ challenge + string input check",
+        "items": [
+          {
+            "id": "i-c-code",
+            "kind": "CodeProblem",
+            "prompt": "Write a complete C++17 program that reads integer n, then reads n boat numbers, and prints how many of them are EVEN (boat % 2 == 0). For input 5 followed by 11 14 7 20 8, print 3.",
+            "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int evenCount = 0;\n    // Read n boats in a loop and count those with boat % 2 == 0\n    \n    cout << evenCount << endl;\n    return 0;\n}",
+            "sampleInput": "5\n11 14 7 20 8",
+            "expectedOutput": "3",
+            "hint": "Loop n times, cin >> boat;, and if (boat % 2 == 0) evenCount++;",
+            "points": 3
+          },
+          {
+            "id": "i-c-q1",
+            "kind": "Quiz",
+            "prompt": "If the user types \"Hello Medina\", why does cin >> s; only store \"Hello\"?",
+            "options": [
+              "string can hold at most 5 characters",
+              "cin >> stops at spaces; use getline(cin, s) to read a whole line with spaces",
+              "Medina is a reserved word",
+              "You need char instead of string"
+            ],
+            "correctOptionIndex": 1,
+            "explanation": "cin >> reads whitespace-delimited words; getline(cin, s) reads the whole line including spaces.",
+            "points": 1
+          }
+        ]
+      }
+    ],
+    "transitionStory": {
+      "title": "The Beacon Beams Beyond the Horizon",
+      "backdropAsset": "transition-island-beyond.svg",
+      "nextCtaLabel": "Return to The World Map ->",
+      "nextUrl": "/kids",
+      "beats": [
+        {
+          "speakerName": "Felfel",
+          "mascotKey": "felfel",
+          "entrance": "pop",
+          "dialogue": "WHOA! Look at that golden beam shooting straight from the Grand Beacon across the Mediterranean night sky!",
+          "position": "left"
+        },
+        {
+          "speakerName": "Zitouna-bot",
+          "mascotKey": "zitouna",
+          "entrance": "slide-left",
+          "dialogue": "All three islands — Medina, Oasis, and Coral Island — are bright with Hope Light now!",
+          "position": "center"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "entrance": "slide-right",
+          "dialogue": "And look on the far horizon — new worlds wait beyond the waves for our next chapters. You've built a real C++ foundation!",
+          "position": "right"
+        }
+      ]
+    }
+  }
+]

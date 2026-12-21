@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "kids-hello-medina",
+    "order": 1,
+    "letterFrom": "From: Little Sister Lina at Home",
+    "letterTitle": "Letter 1 · Send a greeting across the stars",
+    "letterBody": "Dear translator, the sky outside our window is dark tonight. Tell the Medina signal tower to broadcast \"Salam Medina!\" so we know you arrived safely.",
+    "problemTitle": "Print a sentence",
+    "problemPrompt": "Write a C++ program that prints exactly: Salam Medina!",
+    "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Print Salam Medina! below\n    cout << \"Salam Medina!\" << endl;\n    return 0;\n}",
+    "sampleInput": "",
+    "expectedOutput": "Salam Medina!",
+    "hint": "Use cout << \"Salam Medina!\" << endl; inside main(). Make sure the exclamation mark and capital letters match.",
+    "hopeLightReward": 5
+  },
+  {
+    "slug": "kids-two-stars-sum",
+    "order": 2,
+    "letterFrom": "From: Grandfather Ali at Home",
+    "letterTitle": "Letter 2 · Count two signal beacons",
+    "letterBody": "Two beacons blinked from the hills: one flashed A times and the other flashed B times. Add them together so our sky map stays bright.",
+    "problemTitle": "A + B",
+    "problemPrompt": "Read two whole numbers a and b from cin, and print their sum a + b.",
+    "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << (a + b) << endl;\n    return 0;\n}",
+    "sampleInput": "4 7",
+    "expectedOutput": "11",
+    "hint": "Read both numbers with cin >> a >> b; and print a + b with cout.",
+    "hopeLightReward": 5
+  },
+  {
+    "slug": "kids-sum-one-to-n",
+    "order": 3,
+    "letterFrom": "From: The Village Choir at Home",
+    "letterTitle": "Letter 3 · Light up 1 to n lanterns",
+    "letterBody": "Tonight we light 1 lantern on row 1, 2 lanterns on row 2, up to n lanterns on row n. Help us find the total number of lanterns!",
+    "problemTitle": "Sum of 1 to n",
+    "problemPrompt": "Read one integer n (for example 5) and print the sum 1 + 2 + ... + n (for 5, print 15).",
+    "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int sum = 0;\n    for (int i = 1; i <= n; i++) {\n        sum += i;\n    }\n    cout << sum << endl;\n    return 0;\n}",
+    "sampleInput": "5",
+    "expectedOutput": "15",
+    "hint": "Start sum at 0, then loop i from 1 to n inclusive (i <= n) and add sum += i.",
+    "hopeLightReward": 5
+  }
+]

@@ -1,0 +1,1245 @@
+[
+  {
+    "id": 1,
+    "order": 1,
+    "placeId": 1,
+    "slug": "gate-of-the-medina",
+    "storyTitle": "Gate of the Medina",
+    "manuscriptTitle": "What is a program? Output with cout",
+    "manuscriptPage": 1,
+    "isBoss": false,
+    "companionJoinedKey": null,
+    "introScene": {
+      "backdropKey": "medina-gate",
+      "moodLabel": "Golden morning at the city gate",
+      "beats": [
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "pop",
+          "dialogue": "Whoa! That tall stone gate only opens when someone speaks to it in a computer program.",
+          "propKey": "gate"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "center",
+          "entrance": "slide-left",
+          "dialogue": "Wait — what IS a program, and what is C++? Let's open page 1 of my ancestors' manuscript!",
+          "propKey": "manuscript"
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 1,
+      "pedagogicalTitle": "What is a program? Output with cout",
+      "summary": "A computer can run millions of steps per second, yet it cannot guess what you mean. A computer program is a step-by-step list of exact instructions written in a strict language like C++. When you press Run, the computer reads your instructions one by one from top to bottom and follows every rule literally.",
+      "analogyTitle": "Analogy: Teaching a super-fast, literal robot",
+      "analogyText": "If you tell a human friend \"make a snack\", they understand right away. If you tell a robot the same thing, it freezes — which snack? where is the plate? how many slices? Writing a program is like writing a crystal-clear recipe where nothing is left to guess.",
+      "sections": [
+        {
+          "heading": "1. What is a program?",
+          "body": "Humans understand hints, tone, and context. Computers do not have imagination at all — they only do what you explicitly write down, in the exact order you wrote it.\n\nA program is simply a saved list of tiny, clear steps. If step 1 comes before step 2, step 1 always happens first.",
+          "diagramAsset": "diagrams/program-steps-diagram.svg",
+          "diagramAlt": "Comparison showing a human understanding a vague request, a robot getting confused by a vague request, and the robot succeeding when given numbered steps.",
+          "diagramCaption": "Computers never guess: a program gives exact steps in exact order.",
+          "calloutTitle": "Important rule",
+          "calloutText": "If you skip a step or put two steps in the wrong order, the computer won't fix it for you — it will follow your mistake faithfully!"
+        },
+        {
+          "heading": "2. Why do we use C++?",
+          "body": "Deep inside, a computer only understands tiny electrical switches (0s and 1s). Writing an entire game in 0s and 1s would take forever!\n\nSo humans invented programming languages like C++. You write readable instructions in C++, and a special helper program called a compiler checks your punctuation and translates your C++ code into machine steps the computer can run.",
+          "diagramAsset": "diagrams/cpp-translator-diagram.svg",
+          "diagramAlt": "Three-step pipeline showing C++ code written by a human, checked and translated by a compiler into binary, and displayed on screen.",
+          "diagramCaption": "Your C++ code goes through a compiler (rule-checker & translator) before running on screen."
+        },
+        {
+          "heading": "3. The 5 parts of a starter C++ program",
+          "body": "Every C++ program has a small frame around your instructions — just like a house has a front door, rooms inside, and an exit door.\n\nThe computer ALWAYS starts executing at the front door int main() { and runs each line inside { } from top to bottom until it hits return 0;.",
+          "diagramAsset": "diagrams/cpp-anatomy-diagram.svg",
+          "diagramAlt": "Labelled anatomy of a C++ program highlighting include iostream, using namespace std, int main, cout, and return 0.",
+          "diagramCaption": "Every piece of the starter frame has a specific job.",
+          "calloutTitle": "Watch out for return 0;",
+          "calloutText": "return 0; means \"My program finished with 0 errors — stop here!\" Anything written after return 0; inside main() will never run."
+        },
+        {
+          "heading": "4. Talking to the screen with cout << and ;",
+          "body": "To show words or numbers on the screen, C++ uses cout (pronounced \"see-out\", short for character output).\n\nLook closely at the two arrows <<: they point from your message out toward cout (the screen). And every C++ instruction ends with a semicolon ; — just like a period at the end of a sentence. Forget the ; and the compiler will stop and ask where the step ended!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "cout << \"Marhaba!\";",
+          "screenOutput": "Marhaba!"
+        },
+        {
+          "heading": "5. Quotes \"...\", math, spaces, and new lines (endl)",
+          "body": "Double quotes \"...\" act like a protective bubble around text. Anything inside \"...\" is printed literally, letter by letter — and the quote marks themselves do NOT appear on the screen!\n\nWithout quotes, C++ tries to calculate math (like 2 + 3 becoming 5) or treat a word as a command. Also, cout does NOT press Enter or add spaces for you automatically: if you print two things without a space or endl, they glue right together!",
+          "diagramAsset": "diagrams/cout-rules-diagram.svg",
+          "diagramAlt": "Side-by-side examples comparing quoted 2 + 3 vs unquoted 2 + 3, and printing without endl versus with endl.",
+          "diagramCaption": "Quotes keep text literal; endl moves the cursor to a fresh line.",
+          "codeLanguage": "C++17",
+          "codeSnippet": "cout << \"Stars: \" << 2 + 3 << endl;\ncout << \"Ready!\";",
+          "screenOutput": "Stars: 5\nReady!",
+          "calloutTitle": "Chaining << arrows",
+          "calloutText": "Notice how you can chain several << pieces on one line: first \"Stars: \" (including the space!), then 2 + 3 (which computes 5), then endl to start a new line."
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Marhaba, traveler!\" << endl;\n    cout << \"Stars: \" << 2 + 3 << endl;\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "#include <iostream>",
+          "meaning": "Packs the input/output toolkit so your program knows what cout and endl are."
+        },
+        {
+          "code": "using namespace std;",
+          "meaning": "Lets us write short names like cout and endl instead of std::cout and std::endl."
+        },
+        {
+          "code": "int main() { ... }",
+          "meaning": "The front door of every C++ program — the computer always starts reading inside { } from top to bottom."
+        },
+        {
+          "code": "cout << \"Marhaba, traveler!\" << endl;",
+          "meaning": "Sends the exact words inside quotes out to the screen, then starts a new line. Ends with ;."
+        },
+        {
+          "code": "cout << \"Stars: \" << 2 + 3 << endl;",
+          "meaning": "Prints \"Stars: \" literally, then calculates 2 + 3 to print 5, then jumps to a new line."
+        },
+        {
+          "code": "return 0;",
+          "meaning": "Tells the computer: \"All steps finished without any trouble!\""
+        }
+      ],
+      "thinkPrompt": "Look at cout << \"10\"; and cout << 4 + 6;. Both print 10 on the screen, yet C++ treats them differently. Why — and what would cout << \"4 + 6\"; print instead?",
+      "resources": [
+        {
+          "title": "How Computers Work: What Makes a Computer, a Computer?",
+          "kind": "Video",
+          "url": "https://www.youtube.com/watch?v=2hXG8v8p0KM",
+          "source": "Code.org",
+          "description": "Short animated video showing how computers take input, follow instructions, and produce output."
+        },
+        {
+          "title": "What is Programming?",
+          "kind": "Video",
+          "url": "https://www.khanacademy.org/computing/computer-programming/programming/drawing-basics/v/what-is-programming",
+          "source": "Khan Academy",
+          "description": "Beginner-friendly 2-minute introduction to what programs are and why languages exist."
+        },
+        {
+          "title": "Think C++: The Way of the Program (Chapter 1)",
+          "kind": "Book",
+          "url": "https://greenteapress.com/thinkcpp/index.html",
+          "source": "Green Tea Press",
+          "description": "Free classic textbook explaining programs, compilers, and writing your first C++ output."
+        },
+        {
+          "title": "C++ Output & New Lines (Interactive Try-It)",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_output.asp",
+          "source": "W3Schools",
+          "description": "Clear examples of cout, quotes, numbers, and new lines with a live browser editor."
+        },
+        {
+          "title": "Introduction to iostream: cout & endl",
+          "kind": "Guide",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-iostream-cout-cin-and-endl/",
+          "source": "LearnCpp.com",
+          "description": "Detailed guide explaining how iostream and cout stream characters to the console."
+        },
+        {
+          "title": "Online C++ Playground — Test your own cout lines",
+          "kind": "Training",
+          "url": "https://www.programiz.com/online-compiler/cpp",
+          "source": "Programiz",
+          "description": "Run real C++ code in your browser and experiment with quotes, spaces, and endl."
+        },
+        {
+          "title": "Say \"Hello, World!\" With C++",
+          "kind": "Training",
+          "url": "https://www.hackerrank.com/challenges/cpp-hello-world/problem",
+          "source": "HackerRank",
+          "description": "Your first real online judge challenge using cout."
+        },
+        {
+          "title": "Home Village: Pure theory in plain words",
+          "kind": "Village",
+          "url": "/kids/village",
+          "source": "CpHub",
+          "description": "Extra non-code computer science stories and thinking puzzles."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: trace like a computer",
+      "prompt": "Trace each scenario step by step without guessing.",
+      "options": [
+        "Line 1: 5 + 4 | Line 2: 9 | Line 3: 10"
+      ],
+      "correctOptionIndex": 0,
+      "successMessage": "Exact! Quoted text prints literally, while unquoted math is calculated.",
+      "retryHint": "Check what quotes \"...\" do and remember computers never guess.",
+      "questions": [
+        {
+          "prompt": "A robot reads these three lines from top to bottom and prints each one on its own line:\nLine 1: Print \"5 + 4\"\nLine 2: Print 5 + 4\nLine 3: Print \"10\"\n\nWhat appears on the screen?",
+          "options": [
+            "Line 1: 9  |  Line 2: 9  |  Line 3: 10",
+            "Line 1: 5 + 4  |  Line 2: 9  |  Line 3: 10",
+            "Line 1: 5 + 4  |  Line 2: 5 + 4  |  Line 3: 10",
+            "Line 1: \"5 + 4\"  |  Line 2: 9  |  Line 3: \"10\""
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Yes! Quotes print \"5 + 4\" literally without showing the quote marks, while unquoted 5 + 4 calculates 9.",
+          "RetryHint": "Remember two rules: quotes protect text from being calculated, and the quote marks themselves never appear on screen."
+        },
+        {
+          "prompt": "A messenger runs two print instructions with NO new-line command between them:\nStep 1: Print \"Medina\"\nStep 2: Print \"Gate\"\n\nWhat appears on the screen?",
+          "options": [
+            "Medina Gate (with a space automatically added)",
+            "Medina on line 1, and Gate on line 2",
+            "MedinaGate (glued together on one line with no space)",
+            "Only Gate, because Step 2 erases Step 1"
+          ],
+          "correctOptionIndex": 2,
+          "SuccessMessage": "Spot on! A computer does not add spaces or press Enter unless you tell it to.",
+          "RetryHint": "Does cout add spaces or new lines by itself? Re-check Section 5 of the manuscript!"
+        },
+        {
+          "prompt": "A gate robot always starts at the Front Door and stops immediately when it sees Stop:\nBefore Front Door: \"Unlock\"\nInside Front Door — Step 1: Print \"Ready\"\nInside Front Door — Step 2: Stop\nInside Front Door — Step 3: Print \"Go\"\n\nWhat does the robot print?",
+          "options": [
+            "Unlock, then Ready, then Go",
+            "Only Ready",
+            "Ready, then Go",
+            "Nothing at all, because Step 3 never runs"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Exactly right! Execution starts at the Front Door (int main) and stops as soon as it reaches Stop (return 0).",
+          "RetryHint": "Follow the robot's path from the Front Door line by line — what happens right after Step 1?"
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "gate",
+      "mascotKey": "sidi-bou-cat",
+      "mascotPrompt": "The gatekeeper wants TWO exact lines:\nLine 1: Gate: 3   (calculated using 1 + 2, not written as \"3\"!)\nLine 2: Enter!\n\nFill all 3 blanks — watch your arrows, quotes, and semicolons!",
+      "codeBeforeBlank": "cout << ",
+      "codeAfterBlank": " << endl;",
+      "blankPlaceholder": "__",
+      "choices": [ "cout <<", "1 + 2", "\"Enter!\";" ],
+      "expectedValue": "cout <<||1 + 2||\"Enter!\";",
+      "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    {{BLANK_1}} \"Gate: \" << {{BLANK_2}} << endl;\n    cout << {{BLANK_3}}\n    return 0;\n}",
+      "blanks": [
+        {
+          "placeholder": "[ Blank 1 ]",
+          "label": "Blank 1: Start sending output to the screen",
+          "choices": [ "cout >>", "cout <<", "cin <<", "print <<" ],
+          "expectedValue": "cout <<"
+        },
+        {
+          "placeholder": "[ Blank 2 ]",
+          "label": "Blank 2: Print the calculated sum 3 (from 1 + 2)",
+          "choices": [ "\"1 + 2\"", "1 + 2", "\"Gate: 3\"" ],
+          "expectedValue": "1 + 2"
+        },
+        {
+          "placeholder": "[ Blank 3 ]",
+          "label": "Blank 3: Print Enter! and finish the C++ statement",
+          "choices": [ "Enter!;", "\"Enter!\"", "\"Enter!\";", "\"Enter!\" << endl" ],
+          "expectedValue": "\"Enter!\";"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\nint main() {\n    {{BLANK_1}} \"Gate: \" << {{BLANK_2}} << endl;\n    cout << {{BLANK_3}}\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, prints Gate: 3 on line 1 and Enter! on line 2", "input": "", "ExpectedOutput": "Gate: 3\nEnter!", "hidden": false },
+        { "name": "Hidden test, valid C++ syntax & exact spacing", "input": "", "ExpectedOutput": "Gate: 3\nEnter!", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Check three things: which way the << arrows point, whether 1 + 2 needs quotes to calculate, and how every C++ instruction ends.",
+        "clue": "cout << pushes data out; leaving quotes OFF 1 + 2 lets C++ calculate 3; text like \"Enter!\" still needs quotes AND a semicolon ;.",
+        "almost": "Pick cout << for Blank 1, 1 + 2 (no quotes) for Blank 2, and \"Enter!\"; (with quotes and semicolon) for Blank 3."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: What appears on the screen when these 3 lines run?\ncout << \"A\";\ncout << \"B\" << endl;\ncout << \"C\";",
+        "options": [
+          "A on line 1, B on line 2, C on line 3",
+          "AB on line 1, and C on line 2",
+          "A B on line 1, and C on line 2",
+          "ABC all on one single line"
+        ],
+        "correctIndex": 1,
+        "Explanation": "Because there is no endl or space after \"A\", \"B\" glues right next to it as AB! Then endl jumps to a new line before \"C\" prints."
+      },
+      "successHeadline": "The Medina gate swings wide open!",
+      "failHeadline": "The gate stayed closed — check each blank carefully."
+    },
+    "toolboxCard": {
+      "id": "card-cout",
+      "questId": 1,
+      "title": "Output with cout",
+      "conceptTag": "Basics · Output",
+      "summary": "Send text or numbers to the screen using cout << value << endl;.",
+      "syntaxSnippet": "cout << \"Salam!\" << endl;",
+      "Tip": "Wrap literal text in double quotes \"...\" and end every statement with ;."
+    }
+  },
+  {
+    "id": 2,
+    "order": 2,
+    "placeId": 1,
+    "slug": "spice-stall",
+    "storyTitle": "Spice Stall",
+    "manuscriptTitle": "Variables and input in C++",
+    "manuscriptPage": 2,
+    "isBoss": false,
+    "companionJoinedKey": null,
+    "introScene": {
+      "backdropKey": "spice-stall",
+      "moodLabel": "Saffron and cumin jars on wooden shelves",
+      "beats": [
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "slide-left",
+          "dialogue": "Smell that cinnamon! The merchant wants us to weigh two spice bags and tell him the total.",
+          "propKey": "spice-jars"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "right",
+          "entrance": "pop",
+          "dialogue": "How does C++ remember numbers that change every time? Let's open page 2!",
+          "propKey": "manuscript"
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 2,
+      "pedagogicalTitle": "Variables, data types, and input in C++",
+      "summary": "In Lesson 1, our message was always fixed. Real programs react to new values every time someone runs them! A variable is a labelled storage box in memory with a specific Data Type (telling C++ what kind of value fits inside), and cin >> lets the user type values into those boxes from the keyboard.",
+      "analogyTitle": "Analogy: Different shaped storage boxes in a spice shop",
+      "analogyText": "You wouldn't pour water into a paper bag or put a giant jar inside a thimble! In C++, every variable has a TYPE so the computer knows how much memory to reserve and what math or text rules apply: whole numbers use int, decimals use double, single letters use char, words use string, and true/false switches use bool.",
+      "sections": [
+        {
+          "heading": "1. What is a variable? (Type, Name, and Value)",
+          "body": "Every variable has three parts:\n• Type: what kind of data it holds (like int or string).\n• Name: the label you give it (must start with a letter or _, no spaces — e.g. spiceWeight, player_1).\n• Value: what is currently stored inside.\n\nBefore using a box in C++, you declare it with its type once: int coins = 12;.",
+          "diagramAsset": "diagrams/variables-boxes-diagram.svg",
+          "diagramAlt": "Three-step diagram showing int a, b creating empty boxes, cin >> a >> b filling them with 7 and 3, and cout << a + b printing 10.",
+          "diagramCaption": "Declare boxes -> fill them with cin >> -> compute with their names!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int coins = 12;\ncoins = coins + 5;   // updates the same box to 17\ncout << coins << endl;",
+          "screenOutput": "17",
+          "calloutTitle": "Always initialize your variables!",
+          "calloutText": "If you write int coins; and forget to give it a value (via = or cin >>) before printing it, C++ reads random leftover garbage from memory!"
+        },
+        {
+          "heading": "2. The 5 core C++ Data Types explained",
+          "body": "Pick the right type for the job:\n• int — Whole numbers (no decimal point): -10, 0, 42. (Tip: for huge numbers over 2 billion in competitive programming, use long long!)\n• double — Decimal numbers: 3.5, -0.25, 99.9.\n• char — ONE single character wrapped in single quotes '...': 'A', '7', '!'.\n• string — Whole words or sentences wrapped in double quotes \"...\": \"Salam!\" (needs #include <string>).\n• bool — A yes/no light switch holding ONLY true (prints as 1) or false (prints as 0).",
+          "diagramAsset": "diagrams/data-types-diagram.svg",
+          "diagramAlt": "Five C++ data type cards comparing int, double, char, string, and bool with examples and rules.",
+          "diagramCaption": "Each C++ data type has its own shape, quote rule, and math behavior.",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int level = 3;\ndouble price = 4.5;\nchar grade = 'A';\nstring hero = \"Zitouna\";\nbool ready = true;",
+          "calloutTitle": "Single quotes 'A' vs Double quotes \"A\"",
+          "calloutText": "char uses single quotes ('A') and holds 1 character only. string uses double quotes (\"A\") and can hold 0, 1, or thousands of characters!"
+        },
+        {
+          "heading": "3. Input (cin >>) vs Output (cout <<)",
+          "body": "Think of the arrows like data flowing:\n• cin >> x pulls typed input FROM the keyboard INTO variable x.\n• cout << x pushes the value FROM x OUT to the screen.\n\nYou can read different types in one line too: string name; int age; cin >> name >> age;!",
+          "diagramAsset": "diagrams/cin-cout-arrows-diagram.svg",
+          "diagramAlt": "Comparison of cin >> x pulling from keyboard into Box x, versus cout << x pushing from Box x out to the screen.",
+          "diagramCaption": "Arrow direction tells you which way data travels!"
+        },
+        {
+          "heading": "4. Integer division vs Decimal math (& never quote variables!)",
+          "body": "Watch out for two classic traps:\n1. Integer division chops off decimals: with int, 7 / 2 equals 3 (not 3.5!). Use double (or 7.0 / 2) whenever you need fractions.\n2. Never quote variable names: cout << \"x + y\"; prints the text x + y, whereas cout << x + y; reads the values inside x and y!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int a = 7, b = 2;\ndouble exact = 7.0 / 2;\ncout << (a / b) << \" vs \" << exact << endl;",
+          "screenOutput": "3 vs 3.5",
+          "calloutTitle": "Never hardcode sample numbers!",
+          "calloutText": "If a sample gives 7 and 3, writing cout << 10; fails on hidden tests like 20 and 5. Always compute using the variables!"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string item;\n    int qty;\n    double price;\n    cin >> item >> qty >> price;\n    cout << item << \" total: \" << (qty * price) << endl;\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "string item; int qty; double price;",
+          "meaning": "Creates three typed boxes: text (string), whole number (int), and decimal (double)."
+        },
+        {
+          "code": "cin >> item >> qty >> price;",
+          "meaning": "Reads a word, an integer, and a decimal from the keyboard into those three boxes."
+        },
+        {
+          "code": "cout << item << \" total: \" << (qty * price) << endl;",
+          "meaning": "Prints the item name, literal text \" total: \", and the calculated product."
+        }
+      ],
+      "thinkPrompt": "Why does int x = 7 / 2; store 3 instead of 3.5 — and what happens if you store 3.9 inside an int box?",
+      "resources": [
+        {
+          "title": "Code.org: CPU, Memory, Input & Output",
+          "kind": "Video",
+          "url": "https://www.youtube.com/watch?v=DKGZFtHVPGI",
+          "source": "Code.org",
+          "description": "See how computers store values in memory and take input to produce output."
+        },
+        {
+          "title": "C++ Variables & User Input (cin)",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_user_input.asp",
+          "source": "W3Schools",
+          "description": "Interactive examples showing int variables and cin >> from the keyboard."
+        },
+        {
+          "title": "Think C++: Variables and Types (Chapter 2)",
+          "kind": "Book",
+          "url": "https://greenteapress.com/thinkcpp/index.html",
+          "source": "Green Tea Press",
+          "description": "Free textbook chapter explaining variables, assignments, and expressions."
+        },
+        {
+          "title": "4.1 — Fundamental Data Types & Variables",
+          "kind": "Guide",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-fundamental-data-types/",
+          "source": "LearnCpp.com",
+          "description": "Clear explanation of how int and other types live in memory."
+        },
+        {
+          "title": "Practice: Basic Data Types",
+          "kind": "Training",
+          "url": "https://www.hackerrank.com/challenges/c-tutorial-basic-data-types/problem",
+          "source": "HackerRank",
+          "description": "Practice reading multiple inputs and printing them cleanly."
+        },
+        {
+          "title": "Home Village: Plain-word theory & Training hall",
+          "kind": "Village",
+          "url": "/kids/village",
+          "source": "CpHub",
+          "description": "Extra theory stories without code."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: trace jars & input",
+      "prompt": "Think carefully about how variables and cin >> work.",
+      "options": [ "Add the labels a + b" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Spot on!",
+      "retryHint": "Check how boxes store changing inputs.",
+      "questions": [
+        {
+          "prompt": "A merchant types two weights into your program: 6 and 9.\nStep 1: Read first number into bagA\nStep 2: Read second number into bagB\nStep 3: bagA = bagA + 2\nStep 4: Print bagA + bagB\n\nWhat gets printed?",
+          "options": [
+            "15",
+            "17",
+            "8",
+            "bagA + bagB"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Yes! bagA started at 6, increased by 2 to become 8, and 8 + 9 = 17.",
+          "RetryHint": "Trace Step 3 carefully: bagA changes from 6 to 6 + 2 before Step 4 adds bagB!"
+        },
+        {
+          "prompt": "Why would writing \"Print 15\" fail the merchant's test even if bagA = 6 and bagB = 9 today?",
+          "options": [
+            "Because 15 needs double quotes",
+            "Because tomorrow the merchant will weigh different spice bags like 11 and 4",
+            "Because computers cannot print numbers larger than 10",
+            "Because bagA must always equal bagB"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Exactly! Variables let one program solve every possible pair of inputs, not just one sample.",
+          "RetryHint": "Think about what happens on a hidden test with different input numbers!"
+        },
+        {
+          "prompt": "You type 10 then 25 on the keyboard.\nWhich flow direction correctly puts 10 into box a and 25 into box b, then prints 35?",
+          "options": [
+            "keyboard << a << b;  screen >> a + b;",
+            "keyboard >> a >> b;  screen << \"a + b\";",
+            "keyboard >> a >> b;  screen << (a + b);",
+            "keyboard >> a >> a;  screen << (a + b);"
+          ],
+          "correctOptionIndex": 2,
+          "SuccessMessage": "Spot on! >> pulls keyboard input into distinct boxes a and b, and << pushes unquoted (a + b) to the screen.",
+          "RetryHint": "Check all three details: arrow direction >> vs <<, two separate boxes a and b, and NO quotes around (a + b)!"
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "stall",
+      "mascotKey": "sidi-bou-cat",
+      "mascotPrompt": "The merchant needs us to declare jars a and b, read both weights from cin, and print their sum!",
+      "codeBeforeBlank": "int a, b;\ncin >> a >> b;\ncout << (",
+      "codeAfterBlank": ") << endl;",
+      "blankPlaceholder": "___",
+      "choices": [ "int a, b;", ">> a >> b", "a + b" ],
+      "expectedValue": "int a, b;||>> a >> b||a + b",
+      "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    {{BLANK_1}}\n    cin {{BLANK_2}};\n    cout << ({{BLANK_3}}) << endl;\n    return 0;\n}",
+      "blanks": [
+        {
+          "placeholder": "[ Blank 1 ]",
+          "label": "Blank 1: Create whole-number boxes a and b",
+          "choices": [ "a, b;", "int a, b;", "string a, b;", "cout a, b;" ],
+          "expectedValue": "int a, b;"
+        },
+        {
+          "placeholder": "[ Blank 2 ]",
+          "label": "Blank 2: Pull two numbers from cin into a and b",
+          "choices": [ "<< a << b", ">> a >> b", ">> \"a\" >> \"b\"", ">> a + b" ],
+          "expectedValue": ">> a >> b"
+        },
+        {
+          "placeholder": "[ Blank 3 ]",
+          "label": "Blank 3: Print the total weight of both jars",
+          "choices": [ "\"a + b\"", "a + b", "a - b", "8" ],
+          "expectedValue": "a + b"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\nint main() {\n    {{BLANK_1}}\n    cin {{BLANK_2}};\n    cout << ({{BLANK_3}}) << endl;\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, bags 3 and 5 -> 8", "input": "3 5", "ExpectedOutput": "8", "hidden": false },
+        { "name": "Test 2, bags 10 and 14 -> 24", "input": "10 14", "ExpectedOutput": "24", "hidden": false },
+        { "name": "Hidden test, bags 0 and 9 -> 9", "input": "0 9", "ExpectedOutput": "9", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Check all three steps: declare integers with int, pull input with >>, and print unquoted math.",
+        "clue": "int a, b; creates the boxes, cin >> a >> b; fills them, and (a + b) adds them.",
+        "almost": "Pick int a, b; for Blank 1, >> a >> b for Blank 2, and a + b for Blank 3."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: What does this code print if the user types 4 then 7?\nint x, y;\ncin >> x >> y;\nx = y;\ncout << x + y;",
+        "options": [ "11", "8", "14", "47" ],
+        "correctIndex": 2,
+        "Explanation": "x = y; copies y's value (7) into x, replacing 4! So x and y are both 7, and 7 + 7 = 14."
+      },
+      "successHeadline": "The spice scale balances!",
+      "failHeadline": "The scale tipped — check how you declared, read, or added the jars."
+    },
+    "toolboxCard": {
+      "id": "card-vars-cin",
+      "questId": 2,
+      "title": "Variables & cin",
+      "conceptTag": "Basics · Input",
+      "summary": "Store whole numbers in int variables and read them with cin >>.",
+      "syntaxSnippet": "int a, b;\ncin >> a >> b;\ncout << (a + b) << endl;",
+      "Tip": "Leave quotes off when you want the value stored inside a variable."
+    }
+  },
+  {
+    "id": 3,
+    "order": 3,
+    "placeId": 1,
+    "slug": "lantern-souk",
+    "storyTitle": "Lantern Souk",
+    "manuscriptTitle": "Loops in C++",
+    "manuscriptPage": 3,
+    "isBoss": false,
+    "companionJoinedKey": null,
+    "introScene": {
+      "backdropKey": "lantern-souk",
+      "moodLabel": "Dusk falls over the brass lantern alley",
+      "beats": [
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "pop",
+          "dialogue": "Twilight is here, and five brass lanterns hang unlit above the souk!",
+          "propKey": "lanterns"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "right",
+          "entrance": "slide-right",
+          "dialogue": "The lantern keeper says: light lanterns 0, 1, and 2 in one tidy loop. Page 3 of the manuscript shows how!",
+          "propKey": "manuscript"
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 3,
+      "pedagogicalTitle": "Loops in C++",
+      "summary": "Copying the same instruction 10 or 1,000 times is slow and error-prone. A loop lets you tell the computer: repeat this block of instructions automatically while a counter changes step by step.",
+      "analogyTitle": "Analogy: Stamping numbered tickets in order",
+      "analogyText": "A for loop puts all three rules on one line: (1) where the counter starts, (2) the rule for keeping going, and (3) how the counter moves after each round.",
+      "sections": [
+        {
+          "heading": "1. The 3 parts of a for loop",
+          "body": "Look closely at the three pieces inside for ( ... ; ... ; ... ):\n1. Start: int i = 0; runs ONCE at the very beginning.\n2. Check: i < 4; is tested BEFORE each round. If true, the body runs; if false, the loop stops.\n3. Step: i++ (short for i = i + 1) runs AFTER each round.",
+          "diagramAsset": "diagrams/for-loop-parts-diagram.svg",
+          "diagramAlt": "Diagram breaking down for (int i = 0; i < 4; i++) into Start, Check, and Step plus the timeline i=0,1,2,3 and stopping at 4.",
+          "diagramCaption": "Start once -> check condition -> run body -> step i++ -> repeat!",
+          "calloutTitle": "Notice the < sign!",
+          "calloutText": "When i starts at 0 and checks i < 4, it visits 0, 1, 2, 3 (four rounds!). When i reaches 4, is 4 < 4? False — so it stops right before 4."
+        },
+        {
+          "heading": "2. Starting at 0 (< N) vs starting at 1 (<= N)",
+          "body": "You can start your counter anywhere! Compare these two loops:\n• for (int i = 0; i < 4; i++) prints: 0 1 2 3\n• for (int i = 1; i <= 4; i++) prints: 1 2 3 4\n\nBoth run 4 times — the only difference is which numbers i holds!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "for (int i = 1; i <= 4; i++) {\n    cout << i << \" \";\n}",
+          "screenOutput": "1 2 3 4",
+          "calloutTitle": "Watch out for off-by-one bugs!",
+          "calloutText": "If you start at 0 AND write <= 4, you get 0 1 2 3 4 — that's FIVE rounds, not four!"
+        },
+        {
+          "heading": "3. Custom steps: counting by 2s, counting backwards, and 0 rounds",
+          "body": "The 3rd part of a for loop does not have to be i++! You can step by 2s (i += 2), count down (i--), or even write a condition that starts false so the loop runs 0 times:\n• for (int i = 2; i <= 8; i += 2) visits 2, 4, 6, 8.\n• for (int i = 3; i >= 1; i--) visits 3, 2, 1.\n• for (int i = 5; i < 5; i++) runs 0 times because 5 < 5 is false right away!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "for (int i = 10; i >= 4; i -= 3) {\n    cout << i << \" \";\n}",
+          "screenOutput": "10 7 4"
+        },
+        {
+          "heading": "4. Reading N items or computing tables inside a loop",
+          "body": "In competitive programming, the user often types a number n first, and your loop runs n times — either doing math with i (like printing multiples) or reading n new inputs!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int n = 4;\nfor (int i = 1; i <= n; i++) {\n    cout << (i * 5) << \" \";\n}",
+          "screenOutput": "5 10 15 20"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 0; i < 4; i++) {\n        cout << i << \" \";\n    }\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "int i = 0;",
+          "meaning": "Creates the loop counter i starting at 0."
+        },
+        {
+          "code": "i < 4;",
+          "meaning": "Keeps the loop running only while i is strictly less than 4 (0, 1, 2, 3)."
+        },
+        {
+          "code": "i++",
+          "meaning": "Adds 1 to i at the end of every round."
+        },
+        {
+          "code": "cout << i << \" \";",
+          "meaning": "Runs inside the loop once for each value of i."
+        }
+      ],
+      "thinkPrompt": "Suppose you write for (int i = 0; i <= 3; i++). How many times does the loop run, and why is that different from i < 3?",
+      "resources": [
+        {
+          "title": "Khan Academy: Intro to Loops",
+          "kind": "Video",
+          "url": "https://www.khanacademy.org/computing/computer-programming/programming/looping/p/intro-to-while-loops",
+          "source": "Khan Academy",
+          "description": "Visual walkthrough explaining why loops exist and how counters control repetition."
+        },
+        {
+          "title": "C++ For Loop (Interactive Guide)",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_for_loop.asp",
+          "source": "W3Schools",
+          "description": "Step-by-step examples of for loop syntax and counting."
+        },
+        {
+          "title": "8.10 — For statements in C++",
+          "kind": "Guide",
+          "url": "https://www.learncpp.com/cpp-tutorial/for-statements/",
+          "source": "LearnCpp.com",
+          "description": "Deep dive into init, condition, and end-expression execution order."
+        },
+        {
+          "title": "C++ for Loop Examples",
+          "kind": "Guide",
+          "url": "https://www.programiz.com/cpp-programming/for-loop",
+          "source": "Programiz",
+          "description": "Clear visual flowchart and sample C++ for-loop programs."
+        },
+        {
+          "title": "Practice: For Loop Challenge",
+          "kind": "Training",
+          "url": "https://www.hackerrank.com/challenges/c-tutorial-for-loop/problem",
+          "source": "HackerRank",
+          "description": "Practice looping over a range of numbers in C++."
+        },
+        {
+          "title": "Backpack & Village: Quick reference",
+          "kind": "Village",
+          "url": "/kids/village",
+          "source": "CpHub",
+          "description": "Revisit non-code theory anytime."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: trace loop bounds",
+      "prompt": "Count every round carefully without guessing.",
+      "options": [ "Stop before 3" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Exact!",
+      "retryHint": "Count carefully from the start value.",
+      "questions": [
+        {
+          "prompt": "Lanterns are numbered 0, 1, 2, 3, 4.\nA loop starts at i = 0 and repeats while i <= 3, adding 1 each time.\nWhich lanterns light up?",
+          "options": [
+            "0, 1, and 2 (three lanterns)",
+            "0, 1, 2, and 3 (four lanterns)",
+            "1, 2, and 3 (three lanterns)",
+            "0, 1, 2, 3, and 4 (five lanterns)"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Right! Starting at 0 with <= 3 includes 0, 1, 2, AND 3 — four lanterns!",
+          "RetryHint": "Look at the symbol: <= means 'less than OR equal to'. Does 3 pass 3 <= 3?"
+        },
+        {
+          "prompt": "What does this loop print?\nStart at k = 2\nRepeat while k < 8\nAfter each round: k = k + 2",
+          "options": [
+            "2  4  6  8",
+            "2  4  6",
+            "2  3  4  5  6  7",
+            "0  2  4  6"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Spot on! k takes 2, then 4, then 6. When k becomes 8, 8 < 8 is false so it stops!",
+          "RetryHint": "k increases by 2 each round (not 1), and stops BEFORE 8 because of strictly less than (<)."
+        },
+        {
+          "prompt": "Suppose a loop starts at i = 5 and checks i < 5.\nHow many times does the loop body run?",
+          "options": [
+            "1 time (for i = 5)",
+            "5 times",
+            "0 times — it stops immediately",
+            "Forever"
+          ],
+          "correctOptionIndex": 2,
+          "SuccessMessage": "Yes! Because the condition 5 < 5 is tested BEFORE the first round and is false, the body runs 0 times.",
+          "RetryHint": "Remember: a for loop checks the condition BEFORE entering round 1."
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "lanterns",
+      "mascotKey": "sidi-bou-cat",
+      "mascotPrompt": "Light ONLY lanterns 0, 1, and 2 (three lanterns)! Complete the loop header without lighting lantern 3!",
+      "codeBeforeBlank": "for (int i = 0; i < ",
+      "codeAfterBlank": "; i++)\n    lightLantern(i);",
+      "blankPlaceholder": "__",
+      "choices": [ "int i = 0", "3", "i++" ],
+      "expectedValue": "int i = 0||3||i++",
+      "codeTemplate": "for ({{BLANK_1}}; i < {{BLANK_2}}; {{BLANK_3}}) {\n    lightLantern(i);\n}",
+      "blanks": [
+        {
+          "placeholder": "[ Start ]",
+          "label": "Blank 1: Start counter i at lantern 0",
+          "choices": [ "int i = 1", "int i = 0", "i < 0" ],
+          "expectedValue": "int i = 0"
+        },
+        {
+          "placeholder": "[ Limit ]",
+          "label": "Blank 2: Stop right before which lantern number?",
+          "choices": [ "2", "3", "4", "5" ],
+          "expectedValue": "3"
+        },
+        {
+          "placeholder": "[ Step ]",
+          "label": "Blank 3: Move i forward by 1 after each lantern",
+          "choices": [ "i--", "i++", "i = 3" ],
+          "expectedValue": "i++"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\nvoid lightLantern(int i) { cout << i << \" \"; }\nint main() {\n    for ({{BLANK_1}}; i < {{BLANK_2}}; {{BLANK_3}})\n        lightLantern(i);\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, lantern 0 first", "input": "", "ExpectedOutput": "0 1 2", "hidden": false },
+        { "name": "Test 2, lights 0, 1, 2 (three lanterns)", "input": "", "ExpectedOutput": "0 1 2", "hidden": false },
+        { "name": "Hidden test, stops before 3", "input": "", "ExpectedOutput": "0 1 2", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Remember: the first lantern is 0, we want 3 lanterns (0, 1, 2), and i must go UP each round.",
+        "clue": "int i = 0 starts at lantern 0; i < 3 visits 0, 1, 2; i++ moves forward by 1.",
+        "almost": "Pick int i = 0, then 3, then i++."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: What does this loop print?\nfor (int i = 3; i >= 1; i--) {\n    cout << i << \" \";\n}",
+        "options": [ "1 2 3", "3 2 1", "3 2 1 0", "Nothing" ],
+        "correctIndex": 1,
+        "Explanation": "i starts at 3 and i-- subtracts 1 each round while i >= 1, so it counts down: 3 2 1!"
+      },
+      "successHeadline": "The souk glows with lanterns 0, 1, and 2!",
+      "failHeadline": "Wrong lanterns lit — check your start, limit, or step!"
+    },
+    "toolboxCard": {
+      "id": "card-for-loop",
+      "questId": 3,
+      "title": "The for loop",
+      "conceptTag": "Control · Loops",
+      "summary": "Repeat an action N times by starting at 0 and stopping while i < N.",
+      "syntaxSnippet": "for (int i = 0; i < n; i++) {\n    // runs for 0, 1, ..., n-1\n}",
+      "Tip": "Start at 0 with < N to get N rounds; start at 1 with <= N when you need 1..N."
+    }
+  },
+  {
+    "id": 4,
+    "order": 4,
+    "placeId": 1,
+    "slug": "carpet-weaver",
+    "storyTitle": "Carpet Weaver",
+    "manuscriptTitle": "Sums with loops",
+    "manuscriptPage": 4,
+    "isBoss": false,
+    "companionJoinedKey": null,
+    "introScene": {
+      "backdropKey": "carpet-weaver",
+      "moodLabel": "Colourful looms humming in the courtyard",
+      "beats": [
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "slide-left",
+          "dialogue": "The weaver's loom uses 1 thread on row 1, 2 on row 2, 3 on row 3, and 4 on row 4.",
+          "propKey": "loom"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "right",
+          "entrance": "pop",
+          "dialogue": "How do we add each row's number into one running total? Let's turn to page 4!",
+          "propKey": "manuscript"
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 4,
+      "pedagogicalTitle": "Sums with loops",
+      "summary": "Often we want a loop to build ONE combined answer — like adding scores from every level, or counting total coins over several days. To do that, we use an accumulator variable (usually named sum or total) that starts at 0 before the loop and grows on each round.",
+      "analogyTitle": "Analogy: Dropping coins into a piggy bank",
+      "analogyText": "Before you start collecting, the piggy bank must be empty (int total = 0;). On each round of the loop, you drop in the new amount using += (total += x; means total = total + x;). Never empty the piggy bank inside the loop!",
+      "sections": [
+        {
+          "heading": "1. Tracing an accumulator step by step",
+          "body": "Watch what happens inside total when we add 1, then 2, then 3:\n• Before the loop: total = 0\n• Round i = 1: total becomes 0 + 1 = 1\n• Round i = 2: total becomes 1 + 2 = 3\n• Round i = 3: total becomes 3 + 3 = 6",
+          "diagramAsset": "diagrams/accumulator-jar-diagram.svg",
+          "diagramAlt": "Step-by-step trace of int sum = 0 with rounds i=1, 2, 3 updating sum from 0 to 1, 3, and 6.",
+          "diagramCaption": "sum keeps its old value from the previous round and adds the new number!",
+          "calloutTitle": "Why write = 0 first?",
+          "calloutText": "If you write int total; without = 0, C++ leaves random leftover memory inside total — your sum will start from garbage!"
+        },
+        {
+          "heading": "2. Adding i vs adding 1 vs printing inside",
+          "body": "Compare these two common mistakes:\n• total += 1; only counts HOW MANY rounds ran (always adds 1).\n• total += i; adds the VALUE of round i (1, then 2, then 3...).\n\nAlso, print total AFTER the closing } of the loop so you see only the final grand total!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int total = 0;\nfor (int i = 1; i <= 3; i++) {\n    total += i;\n}\ncout << total << endl;",
+          "screenOutput": "6"
+        },
+        {
+          "heading": "3. Summing N numbers typed from cin",
+          "body": "What if the numbers you want to add are NOT 1, 2, 3, but numbers typed by the user (like 10, 4, 25)?\nDeclare a box int x; and read cin >> x; INSIDE the loop on every round, then add total += x;!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int n = 3, total = 0;\nfor (int i = 0; i < n; i++) {\n    int x;\n    cin >> x;     // e.g. 10, then 4, then 25\n    total += x;\n}\ncout << total << endl;",
+          "screenOutput": "39"
+        },
+        {
+          "heading": "4. Products (*=) and long long for big totals",
+          "body": "You can multiply inside a loop too! Just remember:\n• For a SUM, start at 0 (because 0 + x = x).\n• For a PRODUCT (multiplying, like 1 * 2 * 3 * 4), start at 1 (because starting at 0 makes 0 * anything = 0!).\n• When adding big numbers up to 10^9+, use long long instead of int so the box never overflows!",
+          "codeLanguage": "C++17",
+          "codeSnippet": "long long prod = 1;\nfor (int i = 1; i <= 5; i++) {\n    prod *= i;   // 1*2*3*4*5 = 120\n}\ncout << prod << endl;",
+          "screenOutput": "120"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int total = 0;\n    for (int i = 1; i <= 3; i++) {\n        total += i;\n    }\n    cout << total << endl;\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "int total = 0;",
+          "meaning": "Starts the accumulator cleanly at 0 BEFORE the loop begins."
+        },
+        {
+          "code": "for (int i = 1; i <= 3; i++)",
+          "meaning": "Visits i = 1, 2, and 3."
+        },
+        {
+          "code": "total += i;",
+          "meaning": "Shorthand for total = total + i; — adds this round's number to the running total."
+        },
+        {
+          "code": "cout << total << endl;",
+          "meaning": "Placed AFTER the loop so the final sum prints once."
+        }
+      ],
+      "thinkPrompt": "What would print if cout << total << endl; was placed INSIDE the { } of the loop instead of after it?",
+      "resources": [
+        {
+          "title": "Think C++: Iteration & Accumulators (Chapter 6)",
+          "kind": "Book",
+          "url": "https://greenteapress.com/thinkcpp/index.html",
+          "source": "Green Tea Press",
+          "description": "Free textbook chapter on loops, updating variables, and building running sums."
+        },
+        {
+          "title": "C++ Assignment Operators (+=)",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_operators_assignment.asp",
+          "source": "W3Schools",
+          "description": "Quick guide to +=, -=, and shorthand accumulator updates."
+        },
+        {
+          "title": "Programiz: C++ Sum of Natural Numbers Example",
+          "kind": "Guide",
+          "url": "https://www.programiz.com/cpp-programming/examples/sum-natural-number",
+          "source": "Programiz",
+          "description": "Worked example showing how a for loop accumulates 1 + 2 + ... + n."
+        },
+        {
+          "title": "Online C++ Compiler — Trace total inside a loop",
+          "kind": "Training",
+          "url": "https://www.programiz.com/online-compiler/cpp",
+          "source": "Programiz",
+          "description": "Try printing total on each step to watch it grow!"
+        },
+        {
+          "title": "CpHub Training Hall (unlocks after Clock Tower)",
+          "kind": "Training",
+          "url": "/kids/training",
+          "source": "CpHub",
+          "description": "Solve Sum 1 to N when Course 1 finishes."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: trace the thread jar",
+      "prompt": "Trace the running total carefully across every step.",
+      "options": [ "You lose earlier rows and only keep the last row" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Right!",
+      "retryHint": "Trace total step by step.",
+      "questions": [
+        {
+          "prompt": "A weaver runs this plan:\nFor row = 1 to 4:\n    set jar = 0\n    jar = jar + row\nAfter the loop ends, how many threads are in the jar?",
+          "options": [
+            "10 (1 + 2 + 3 + 4)",
+            "4 (only the last row, because jar was reset to 0 every round!)",
+            "0",
+            "1"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Yes! Resetting jar = 0 inside the loop wipes out previous rows, leaving only 4.",
+          "RetryHint": "Look at what happens at the start of row 4: jar is reset to 0 right before adding 4!"
+        },
+        {
+          "prompt": "Suppose you start with sum = 10 BEFORE the loop, then run:\nFor i = 1 to 3:\n    sum = sum + i\nWhat is sum at the end?",
+          "options": [
+            "6",
+            "13",
+            "16",
+            "10"
+          ],
+          "correctOptionIndex": 2,
+          "SuccessMessage": "Spot on! 10 + 1 + 2 + 3 = 16 — that's why starting at 0 matters when you want just 1 + 2 + 3!",
+          "RetryHint": "Start at 10, then add 1, then add 2, then add 3."
+        },
+        {
+          "prompt": "For rows 1 to 4, what is printed if you add + 1 on every round (sum += 1) instead of + i (sum += i)?",
+          "options": [
+            "10",
+            "4 (it just counts the 4 rounds!)",
+            "5",
+            "1"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Exact! Adding 1 four times equals 4, whereas adding i gives 1 + 2 + 3 + 4 = 10.",
+          "RetryHint": "Adding 1 on row 1, row 2, row 3, and row 4 gives 1 + 1 + 1 + 1."
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "carpet",
+      "mascotKey": "sidi-bou-cat",
+      "mascotPrompt": "Row i uses i threads, for rows 1, 2, 3, and 4! Set up sum, visit rows 1..4, and add each row's threads so the carpet totals 10!",
+      "codeBeforeBlank": "int sum = 0;\nfor (int i = 1; i <= 4; i++) {\n    sum += ",
+      "codeAfterBlank": ";\n}\ncout << sum << endl;",
+      "blankPlaceholder": "___",
+      "choices": [ "0", "i <= 4", "i" ],
+      "expectedValue": "0||i <= 4||i",
+      "codeTemplate": "int sum = {{BLANK_1}};\nfor (int i = 1; {{BLANK_2}}; i++) {\n    sum += {{BLANK_3}};\n}\ncout << sum << endl;",
+      "blanks": [
+        {
+          "placeholder": "[ Start sum ]",
+          "label": "Blank 1: Initialize the thread jar cleanly before the loop",
+          "choices": [ "0", "1", "10" ],
+          "expectedValue": "0"
+        },
+        {
+          "placeholder": "[ Condition ]",
+          "label": "Blank 2: Make sure rows 1, 2, 3, AND 4 are all included",
+          "choices": [ "i < 4", "i <= 4", "i == 4" ],
+          "expectedValue": "i <= 4"
+        },
+        {
+          "placeholder": "[ Add ]",
+          "label": "Blank 3: Add the current row's threads on each round",
+          "choices": [ "1", "i", "4" ],
+          "expectedValue": "i"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\nint main() {\n    int sum = {{BLANK_1}};\n    for (int i = 1; {{BLANK_2}}; i++) {\n        sum += {{BLANK_3}};\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, rows 1 to 4 total 10", "input": "", "ExpectedOutput": "10", "hidden": false },
+        { "name": "Hidden test, uses accumulator and <= 4", "input": "", "ExpectedOutput": "10", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Check all three parts: start sum empty (0), include row 4 itself (<=), and add the row number (i).",
+        "clue": "i < 4 stops at 3! You need i <= 4 to include row 4, and sum += i to add 1+2+3+4.",
+        "almost": "Pick 0 for Blank 1, i <= 4 for Blank 2, and i for Blank 3."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: What does this code print?\nint s = 0;\nfor (int i = 2; i <= 6; i += 2) {\n    s += i;\n}\ncout << s;",
+        "options": [ "6", "12", "20", "10" ],
+        "correctIndex": 1,
+        "Explanation": "i steps by 2 (i += 2): 2, 4, then 6. So s = 2 + 4 + 6 = 12!"
+      },
+      "successHeadline": "The woven pattern shines with 10 threads!",
+      "failHeadline": "The thread count is off — check your start, loop bound, or +=."
+    },
+    "toolboxCard": {
+      "id": "card-accumulator",
+      "questId": 4,
+      "title": "Running sums (+=)",
+      "conceptTag": "Patterns · Accumulator",
+      "summary": "Initialize sum = 0 before a loop, then accumulate with sum += i;.",
+      "syntaxSnippet": "int sum = 0;\nfor (int i = 1; i <= n; i++) sum += i;",
+      "Tip": "Never reset your accumulator inside the loop!"
+    }
+  },
+  {
+    "id": 5,
+    "order": 5,
+    "placeId": 1,
+    "slug": "clock-tower",
+    "storyTitle": "Clock Tower",
+    "manuscriptTitle": "The while loop",
+    "manuscriptPage": 5,
+    "isBoss": true,
+    "companionJoinedKey": "zitouna",
+    "introScene": {
+      "backdropKey": "clock-tower",
+      "moodLabel": "Gears spinning atop the Medina clock tower",
+      "beats": [
+        {
+          "speakerName": "Zitouna-bot",
+          "mascotKey": "zitouna",
+          "position": "right",
+          "entrance": "slide-right",
+          "dialogue": "Bzzzt! Help! My gears are stuck repeating forever because nobody told me how to shrink the count!",
+          "propKey": "gears"
+        },
+        {
+          "speakerName": "Sidi-Bou-Cat",
+          "mascotKey": "sidi-bou-cat",
+          "position": "left",
+          "entrance": "pop",
+          "dialogue": "Hang on, Zitouna-bot! Page 5 of the manuscript teaches the while loop — how to repeat until a condition stops being true!",
+          "propKey": "manuscript"
+        }
+      ]
+    },
+    "manuscript": {
+      "pageNumber": 5,
+      "pedagogicalTitle": "The while loop",
+      "summary": "A for loop is great when you know the exact number of steps beforehand. A while loop is used when you want to keep repeating AS LONG AS a condition stays true — even if you don't know upfront how many steps it will take!",
+      "analogyTitle": "Analogy: Folding a sheet of paper in half",
+      "analogyText": "Keep folding while the paper is wider than 1 finger! Every fold cuts the width in half (x = x / 2). Because x shrinks on every step, it eventually reaches 1, the condition (x > 1) becomes false, and the loop stops cleanly.",
+      "sections": [
+        {
+          "heading": "1. How while (condition) decides when to stop",
+          "body": "Before every single round, while checks its condition:\n• If TRUE -> run the { ... } block, then jump back and check again.\n• If FALSE -> skip the block and continue after }.\n\nWatch x = 16 shrink by half until x > 1 turns false:",
+          "diagramAsset": "diagrams/while-halving-diagram.svg",
+          "diagramAlt": "Trace of while (x > 1) starting at x = 16, halving to 8, 4, 2, then 1 where 1 > 1 is false and the loop stops.",
+          "diagramCaption": "16 -> 8 -> 4 -> 2 -> 1 takes 4 halving steps!",
+          "calloutTitle": "Beware infinite loops!",
+          "calloutText": "If nothing inside the while loop moves the variable closer to making the condition false (like dividing by 1 or forgetting to update x), the loop runs FOREVER!"
+        },
+        {
+          "heading": "2. Tracking how many steps it took",
+          "body": "If we want to know HOW MANY rounds the while loop ran, we create a counter int steps = 0; before the loop and add steps++; inside each round.",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int x = 16, steps = 0;\nwhile (x > 1) {\n    x = x / 2;\n    steps++;\n}\ncout << steps << endl;",
+          "screenOutput": "4"
+        },
+        {
+          "heading": "3. When to use for vs while (counting digits & sentinel input)",
+          "body": "Use a for loop when you know the count (like 0..N-1). Use a while loop when you keep going until a condition happens:\n• Peeling digits off a number while (n > 0) { n /= 10; digits++; }\n• Reading values until the user enters -1 or 0: while (cin >> x && x != 0) { ... }",
+          "codeLanguage": "C++17",
+          "codeSnippet": "int n = 472, digits = 0;\nwhile (n > 0) {\n    n = n / 10;\n    digits++;\n}\ncout << digits << endl;",
+          "screenOutput": "3"
+        },
+        {
+          "heading": "4. Controlling loops early with break and continue",
+          "body": "Inside any for or while loop, two special commands give you extra control:\n• break; exits the entire loop immediately (great when you found what you were searching for!).\n• continue; skips the rest of THIS round and jumps straight to the next round.",
+          "codeLanguage": "C++17",
+          "codeSnippet": "for (int i = 1; i <= 5; i++) {\n    if (i == 3) continue; // skips 3\n    if (i == 5) break;    // stops at 5\n    cout << i << \" \";\n}",
+          "screenOutput": "1 2 4"
+        }
+      ],
+      "codeLanguage": "C++17",
+      "codeExample": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 16, steps = 0;\n    while (x > 1) {\n        x = x / 2;\n        steps++;\n    }\n    cout << steps << endl;\n    return 0;\n}",
+      "lineByLine": [
+        {
+          "code": "int x = 16, steps = 0;",
+          "meaning": "Starts with value 16 and 0 steps counted so far."
+        },
+        {
+          "code": "while (x > 1)",
+          "meaning": "Repeats the block only while x is strictly bigger than 1."
+        },
+        {
+          "code": "x = x / 2;",
+          "meaning": "Cuts x in half each round so it moves steadily toward 1."
+        },
+        {
+          "code": "steps++;",
+          "meaning": "Counts each completed halving step."
+        }
+      ],
+      "thinkPrompt": "In integer division (whole numbers), what happens if you start at x = 9 and compute x = x / 2;?",
+      "resources": [
+        {
+          "title": "Khan Academy: While Loops",
+          "kind": "Video",
+          "url": "https://www.khanacademy.org/computing/computer-programming/programming/looping/p/intro-to-while-loops",
+          "source": "Khan Academy",
+          "description": "Animated lesson on how while conditions keep repeating and when they stop."
+        },
+        {
+          "title": "C++ While Loop Tutorial",
+          "kind": "Guide",
+          "url": "https://www.w3schools.com/cpp/cpp_while_loop.asp",
+          "source": "W3Schools",
+          "description": "Clear syntax and interactive browser runner for while loops."
+        },
+        {
+          "title": "8.8 — Introduction to while statements",
+          "kind": "Guide",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-loops-and-while-statements/",
+          "source": "LearnCpp.com",
+          "description": "Explains loop conditions, counters, and avoiding infinite loops."
+        },
+        {
+          "title": "Home Village: Halving & Binary Search",
+          "kind": "Village",
+          "url": "/kids/village",
+          "source": "CpHub",
+          "description": "See why halving is one of the fastest ideas in computer science!"
+        },
+        {
+          "title": "Training Hall (unlocks right after this boss!)",
+          "kind": "Training",
+          "url": "/kids/training",
+          "source": "CpHub",
+          "description": "Write full C++ programs in reply to letters from home."
+        }
+      ]
+    },
+    "puzzle": {
+      "title": "Before the code: unstick the clock gears",
+      "prompt": "Think carefully about when while loops stop and how halving works.",
+      "options": [ "Divide by 2 each step" ],
+      "correctOptionIndex": 0,
+      "successMessage": "Yes!",
+      "retryHint": "Trace the condition before every step.",
+      "questions": [
+        {
+          "prompt": "Zitouna-bot starts with gears = 8 and runs while (gears > 1).\nWhat happens if each step sets gears = gears / 1?",
+          "options": [
+            "It stops after 8 steps",
+            "It loops forever because 8 / 1 is always 8, so 8 > 1 stays true!",
+            "It stops immediately after 0 steps",
+            "It jumps straight to 1"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Exactly! Dividing by 1 never changes gears, so the condition never becomes false — an infinite loop!",
+          "RetryHint": "Calculate 8 / 1 after step 1. Is 8 > 1 still true?"
+        },
+        {
+          "prompt": "If gears = 8 and each step halves gears (gears / 2), what condition stops right when gears reaches 1?\nCompare (gears > 1) vs (gears >= 1):",
+          "options": [
+            "Both stop at 1",
+            "gears > 1 stops at 1; gears >= 1 enters one more time when gears == 1 (1 / 2 becomes 0!)",
+            "gears >= 1 stops at 2",
+            "gears > 1 never stops"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Sharp eye! With >= 1, when gears is 1, 1 >= 1 is STILL true, so it divides 1 / 2 -> 0!",
+          "RetryHint": "Test gears = 1: is 1 > 1 true? Is 1 >= 1 true?"
+        },
+        {
+          "prompt": "Starting at 32, how many halving steps (divide by 2) does it take to reach 1?",
+          "options": [
+            "4 steps",
+            "5 steps (32 -> 16 -> 8 -> 4 -> 2 -> 1)",
+            "6 steps",
+            "16 steps"
+          ],
+          "correctOptionIndex": 1,
+          "SuccessMessage": "Spot on! 32 -> 16 (1) -> 8 (2) -> 4 (3) -> 2 (4) -> 1 (5).",
+          "RetryHint": "Count the arrows: 32 -> 16 -> 8 -> 4 -> 2 -> 1."
+        }
+      ]
+    },
+    "spell": {
+      "sceneKind": "clock-tower",
+      "mascotKey": "zitouna",
+      "mascotPrompt": "My gears start at 8! Keep halving while gears > 1, count the steps, and settle cleanly in 3 steps: 8 -> 4 -> 2 -> 1!",
+      "codeBeforeBlank": "int gears = 8, steps = 0;\nwhile (gears > 1) {\n    gears = gears / ",
+      "codeAfterBlank": ";\n    steps++;\n}\ncout << steps << endl;",
+      "blankPlaceholder": "__",
+      "choices": [ "gears > 1", "2", "steps++" ],
+      "expectedValue": "gears > 1||2||steps++",
+      "codeTemplate": "int gears = 8, steps = 0;\nwhile ({{BLANK_1}}) {\n    gears = gears / {{BLANK_2}};\n    {{BLANK_3}};\n}\ncout << steps << endl;",
+      "blanks": [
+        {
+          "placeholder": "[ Keep going? ]",
+          "label": "Blank 1: Repeat while gears hasn't reached 1 yet",
+          "choices": [ "gears < 1", "gears > 1", "gears >= 1" ],
+          "expectedValue": "gears > 1"
+        },
+        {
+          "placeholder": "[ Divisor ]",
+          "label": "Blank 2: Shrink gears by half each round",
+          "choices": [ "1", "2", "4" ],
+          "expectedValue": "2"
+        },
+        {
+          "placeholder": "[ Count ]",
+          "label": "Blank 3: Add 1 to steps on each round",
+          "choices": [ "steps--", "steps++", "gears++" ],
+          "expectedValue": "steps++"
+        }
+      ],
+      "fullCodeTemplate": "#include <iostream>\nusing namespace std;\nint main() {\n    int gears = 8, steps = 0;\n    while ({{BLANK_1}}) {\n        gears = gears / {{BLANK_2}};\n        {{BLANK_3}};\n    }\n    cout << steps << endl;\n    return 0;\n}",
+      "tests": [
+        { "name": "Test 1, 8 -> 4 -> 2 -> 1 (3 steps)", "input": "", "ExpectedOutput": "3", "hidden": false },
+        { "name": "Hidden test, stops cleanly at gears == 1", "input": "", "ExpectedOutput": "3", "hidden": true }
+      ],
+      "hints": {
+        "nudge": "Check the boundary (> 1 vs >= 1), divide by 2 to halve, and increase steps!",
+        "clue": "while (gears > 1) stops at 1; gears / 2 halves 8 -> 4 -> 2 -> 1; steps++ counts each step.",
+        "almost": "Pick gears > 1, then 2, then steps++."
+      },
+      "riddle": {
+        "prompt": "Master's riddle: How many times does this while loop run?\nint x = 100;\nwhile (x < 50) {\n    x = x - 10;\n}",
+        "options": [ "0 times", "5 times", "Forever" ],
+        "correctIndex": 0,
+        "Explanation": "Right at the start, x is 100. Is 100 < 50? False! So the while loop never enters even once!"
+      },
+      "successHeadline": "Zitouna-bot is free and joins your party!",
+      "failHeadline": "The gears are still jammed — check your condition, divisor, or step counter!"
+    },
+    "toolboxCard": {
+      "id": "card-while-halving",
+      "questId": 5,
+      "title": "The while loop",
+      "conceptTag": "Control · While",
+      "summary": "Repeat until a condition becomes false; halving shrinks a number in log2 steps.",
+      "syntaxSnippet": "while (x > 1) {\n    x /= 2;\n}",
+      "Tip": "Check that every path inside while changes the condition toward stopping."
+    }
+  }
+]

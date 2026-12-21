@@ -16,7 +16,9 @@ public static class NavigationCatalog
         ["mentor-queue"] = ("Mentor queue", "/mentor/queue"),
         ["admin"] = ("Admin", "/admin"),
         ["kids.adventure"] = ("My adventure", "/kids"),
+        ["kids.training"] = ("Training hall", "/kids/training"),
         ["kids.backpack"] = ("Backpack", "/kids/backpack"),
+        ["kids.community"] = ("Community", "/kids/community"),
         ["kids.ask-mentor"] = ("Ask a mentor", "/kids/ask-mentor")
     };
 
@@ -32,13 +34,30 @@ public static class NavigationCatalog
             if (!Targets.TryGetValue(key, out var target))
                 continue;
 
-            var isActive = !string.IsNullOrEmpty(currentPath) &&
-                           currentPath.StartsWith(target.Url, StringComparison.OrdinalIgnoreCase);
+            var isActive = IsTargetActive(key, target.Url, currentPath);
 
             list.Add(new NavItemVm(key, target.Label, target.Url, isActive));
         }
 
         return list;
+    }
+
+    private static bool IsTargetActive(string key, string targetUrl, string currentPath)
+    {
+        if (string.IsNullOrEmpty(currentPath))
+            return false;
+
+        if (string.Equals(key, "kids.adventure", StringComparison.OrdinalIgnoreCase))
+        {
+            return string.Equals(currentPath, "/kids", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(currentPath, "/kids/", StringComparison.OrdinalIgnoreCase) ||
+                   currentPath.StartsWith("/kids/intro", StringComparison.OrdinalIgnoreCase) ||
+                   currentPath.StartsWith("/kids/quests", StringComparison.OrdinalIgnoreCase) ||
+                   currentPath.StartsWith("/kids/village", StringComparison.OrdinalIgnoreCase);
+        }
+
+        return string.Equals(currentPath, targetUrl, StringComparison.OrdinalIgnoreCase) ||
+               currentPath.StartsWith(targetUrl + "/", StringComparison.OrdinalIgnoreCase);
     }
 }
 
@@ -100,7 +119,10 @@ public sealed class KidsNavBarViewComponent(
                 initials = summary.Initials;
         }
 
-        return View(new KidsNavBarVm(items, Stars: 0, Lives: 3, initials));
+        var stars = HttpContext.Items["Kids:Stars"] as int? ?? 0;
+        var lives = HttpContext.Items["Kids:Lives"] as int? ?? 3;
+
+        return View(new KidsNavBarVm(items, Stars: stars, Lives: lives, initials));
     }
 }
 

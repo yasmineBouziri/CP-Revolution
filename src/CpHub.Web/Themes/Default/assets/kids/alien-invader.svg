@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="none">
+  <!-- UFO tractor beam -->
+  <path d="M56 88 L32 136 H128 L104 88 Z" fill="#F4B400" opacity="0.22"/>
+  <!-- Glass dome -->
+  <path d="M46 58 C46 28 114 28 114 58 Z" fill="#E8F0FB" stroke="#1E2430" stroke-width="3.5"/>
+  <!-- Alien inside dome -->
+  <ellipse cx="80" cy="48" rx="17" ry="15" fill="#1E9E5A" stroke="#1E2430" stroke-width="3"/>
+  <!-- Alien antennae -->
+  <path d="M70 35 L63 23" stroke="#1E2430" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M90 35 L97 23" stroke="#1E2430" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="63" cy="22" r="4" fill="#D7263D" stroke="#1E2430" stroke-width="2"/>
+  <circle cx="97" cy="22" r="4" fill="#D7263D" stroke="#1E2430" stroke-width="2"/>
+  <!-- Three big alien eyes -->
+  <circle cx="72" cy="46" r="4.2" fill="#FFFFFF"/>
+  <circle cx="88" cy="46" r="4.2" fill="#FFFFFF"/>
+  <circle cx="80" cy="40" r="3.4" fill="#FFFFFF"/>
+  <circle cx="72" cy="46" r="2.2" fill="#1E2430"/>
+  <circle cx="88" cy="46" r="2.2" fill="#1E2430"/>
+  <circle cx="80" cy="40" r="1.8" fill="#1E2430"/>
+  <path d="M74 55 Q80 51 86 55" stroke="#1E2430" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Saucer hull -->
+  <ellipse cx="80" cy="70" rx="58" ry="16" fill="#5E6878" stroke="#1E2430" stroke-width="3.5"/>
+  <ellipse cx="80" cy="64" rx="44" ry="10" fill="#E3E7EC" stroke="#1E2430" stroke-width="2.5"/>
+  <!-- Warning lights -->
+  <circle cx="40" cy="70" r="4.5" fill="#D7263D"/>
+  <circle cx="60" cy="75" r="4.5" fill="#F4B400"/>
+  <circle cx="80" cy="76" r="4.5" fill="#D7263D"/>
+  <circle cx="100" cy="75" r="4.5" fill="#F4B400"/>
+  <circle cx="120" cy="70" r="4.5" fill="#D7263D"/>
+</svg>

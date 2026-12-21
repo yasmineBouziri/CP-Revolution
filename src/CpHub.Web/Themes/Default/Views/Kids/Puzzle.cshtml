@@ -1,0 +1,91 @@
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.QuestPuzzleVm
+@{
+    ViewData["Title"] = Model.StoryTitle + " · Puzzle";
+    var hasMultiQuestions = Model.Questions.Count > 0;
+}
+
+<div class="kids-breadcrumb mb-3">
+  <a href="@Model.ManuscriptUrl">&larr; Reopen manuscript</a>
+  <span class="text-muted">Step 3 of 4 &middot; Think without code</span>
+</div>
+
+<section class="kids-card kids-puzzle-card"
+         data-puzzle-card
+         data-puzzle-check-url="@Model.CheckUrl"
+         data-puzzle-multi="@(hasMultiQuestions ? "true" : "false")"
+         data-puzzle-total="@Model.Questions.Count"
+         aria-label="Pre-code puzzle">
+  @Html.AntiForgeryToken()
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span class="kids-badge-info">Think before coding</span>
+    @if (hasMultiQuestions)
+    {
+      <span class="small fw-semibold text-muted" data-puzzle-progress>0 of @Model.Questions.Count solved</span>
+    }
+  </div>
+  <h1 class="h3 mt-2 mb-2">@Model.Title</h1>
+
+  @if (hasMultiQuestions)
+  {
+    <p class="small text-muted mb-4">Answer every question correctly to prove you are ready for the C++ spell.</p>
+
+    <div class="d-grid gap-4">
+      @for (var qi = 0; qi < Model.Questions.Count; qi++)
+      {
+        var q = Model.Questions[qi];
+        <div class="kids-puzzle-question" data-puzzle-question="@qi">
+          <div class="kids-puzzle-question__num">Question @(qi + 1) of @Model.Questions.Count</div>
+          <p class="mb-3 kids-pre-line fw-medium">@q.Prompt</p>
+
+          <div class="kids-puzzle-options" role="radiogroup" aria-label="Question @(qi + 1) choices">
+            @for (var oi = 0; oi < q.Options.Count; oi++)
+            {
+              <button type="button"
+                      class="kids-puzzle-option"
+                      data-puzzle-option="@oi"
+                      data-question-index="@qi">
+                @q.Options[oi]
+              </button>
+            }
+          </div>
+
+          <div class="kids-puzzle-feedback d-none mt-3" data-puzzle-feedback="@qi" role="status" aria-live="polite"></div>
+        </div>
+      }
+    </div>
+  }
+  else
+  {
+    <p class="mb-4 kids-pre-line">@Model.Prompt</p>
+
+    <div class="kids-puzzle-options" role="radiogroup" aria-label="Puzzle choices">
+      @for (var i = 0; i < Model.Options.Count; i++)
+      {
+        <button type="button" class="kids-puzzle-option" data-puzzle-option="@i">
+          @Model.Options[i]
+        </button>
+      }
+    </div>
+
+    <div class="kids-puzzle-feedback d-none mt-3" data-puzzle-feedback role="status" aria-live="polite"></div>
+  }
+
+  <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
+    <a href="@Model.ManuscriptUrl" class="btn btn-outline-secondary">Reopen manuscript</a>
+    @if (hasMultiQuestions)
+    {
+      <a href="@Model.SpellUrl"
+         class="btn--brand kids-puzzle-next--locked"
+         data-puzzle-next
+         aria-disabled="true">Solve all @Model.Questions.Count questions first</a>
+    }
+    else
+    {
+      <a href="@Model.SpellUrl" class="btn--brand" data-puzzle-next>Cast the C++ spell &rarr;</a>
+    }
+  </div>
+</section>
+
+@section Scripts {
+  <script src="~/theme/js/kids/kids.js"></script>
+}

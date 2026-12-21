@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" fill="none">
+  <rect width="640" height="245" rx="16" fill="#FFFFFF" stroke="#E3E7EC" stroke-width="2"/>
+
+  <!-- Header bar with 3 parts of for loop -->
+  <rect x="24" y="18" width="592" height="44" rx="10" fill="#1E2430"/>
+  <text x="68" y="45" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" fill="#FFFFFF">for (</text>
+  <rect x="116" y="25" width="120" height="30" rx="6" fill="#1A73C8"/>
+  <text x="176" y="45" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#FFFFFF">int i = 0;</text>
+  <rect x="248" y="25" width="112" height="30" rx="6" fill="#1E9E5A"/>
+  <text x="304" y="45" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#FFFFFF">i &lt; 4;</text>
+  <rect x="372" y="25" width="90" height="30" rx="6" fill="#F4B400"/>
+  <text x="417" y="45" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#1E2430">i++</text>
+  <text x="476" y="45" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" fill="#FFFFFF">) { ... }</text>
+
+  <!-- 3 explanations -->
+  <rect x="24" y="74" width="186" height="62" rx="10" fill="#E8F0FB" stroke="#1A73C8" stroke-width="1.5"/>
+  <text x="117" y="96" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1A73C8">1. Start (once)</text>
+  <text x="117" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1E2430">Sets counter i = 0</text>
+  <text x="117" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#5E6878">Runs only at the start</text>
+
+  <rect x="227" y="74" width="186" height="62" rx="10" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="1.5"/>
+  <text x="320" y="96" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#167A44">2. Keep going? (check)</text>
+  <text x="320" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1E2430">True for 0, 1, 2, 3</text>
+  <text x="320" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#5E6878">Stops when i reaches 4!</text>
+
+  <rect x="430" y="74" width="186" height="62" rx="10" fill="#FFF4CC" stroke="#F4B400" stroke-width="1.5"/>
+  <text x="523" y="96" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E2430">3. Step (after round)</text>
+  <text x="523" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1E2430">i++ means i = i + 1</text>
+  <text x="523" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#5E6878">Moves to next round</text>
+
+  <!-- Timeline -->
+  <rect x="24" y="152" width="592" height="72" rx="10" fill="#F6F8FA" stroke="#E3E7EC" stroke-width="1.5"/>
+  <text x="40" y="174" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1E2430">Rounds executed for (i = 0; i &lt; 4; i++):</text>
+  <rect x="40" y="184" width="96" height="28" rx="6" fill="#1E9E5A"/><text x="88" y="202" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">i = 0 ✓</text>
+  <rect x="148" y="184" width="96" height="28" rx="6" fill="#1E9E5A"/><text x="196" y="202" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">i = 1 ✓</text>
+  <rect x="256" y="184" width="96" height="28" rx="6" fill="#1E9E5A"/><text x="304" y="202" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">i = 2 ✓</text>
+  <rect x="364" y="184" width="96" height="28" rx="6" fill="#1E9E5A"/><text x="412" y="202" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">i = 3 ✓</text>
+  <rect x="478" y="184" width="122" height="28" rx="6" fill="#FCE6E9" stroke="#D7263D" stroke-width="1.5"/><text x="539" y="202" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#D7263D">i = 4 STOP ✕</text>
+</svg>

@@ -1,0 +1,205 @@
+@using CpHub.UiKit.ViewModels
+@model CpHub.Modules.KidsAdventure.Web.ViewModels.ManuscriptPageVm
+@{
+    ViewData["Title"] = Model.PedagogicalTitle;
+}
+
+<div class="kids-breadcrumb mb-3">
+  <a href="@Model.SceneUrl">&larr; Back to scene</a>
+  <span class="text-muted">Step 2 of 4 &middot; Manuscript</span>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.ReviewNotice))
+{
+  <div class="kids-review-alert mb-4" role="alert">
+    <div class="fw-bold mb-1">Let's review the manuscript!</div>
+    <p class="mb-0 small">@Model.ReviewNotice</p>
+  </div>
+}
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-3 col-xl-2 order-2 order-lg-1">
+    <aside class="kids-card" aria-label="@Model.CourseLabel lessons">
+      <h2 class="h6 mb-3">@Model.CourseLabel</h2>
+      <ul class="kids-lesson-nav">
+        @foreach (var item in Model.CourseLessons)
+        {
+          var itemClass = item.IsCurrent
+              ? "kids-lesson-nav__link--current"
+              : item.IsDone
+                  ? "kids-lesson-nav__link--done"
+                  : "kids-lesson-nav__link--locked";
+          <li>
+            @if (item.Url is not null)
+            {
+              <a href="@item.Url" class="kids-lesson-nav__link @itemClass">@item.PedagogicalTitle</a>
+            }
+            else
+            {
+              <span class="kids-lesson-nav__link @itemClass" aria-disabled="true">@item.PedagogicalTitle</span>
+            }
+          </li>
+        }
+      </ul>
+    </aside>
+  </div>
+
+  <div class="col-lg-6 col-xl-7 order-1 order-lg-2">
+    <article class="kids-manuscript" data-manuscript-page aria-label="@Model.PedagogicalTitle">
+      <div data-manuscript-body>
+        <div class="kids-manuscript__eyebrow">Manuscript, page @Model.PageNumber</div>
+        <h1 class="h2 mb-3">@Model.PedagogicalTitle</h1>
+
+        <p class="kids-manuscript__lead kids-pre-line">@Model.Summary</p>
+
+        <div class="kids-manuscript__analogy mb-4">
+          <div class="fw-bold small mb-1">@Model.AnalogyTitle</div>
+          <p class="mb-0 small kids-pre-line">@Model.AnalogyText</p>
+        </div>
+
+        @if (Model.Sections.Count > 0)
+        {
+          <div class="kids-manuscript-sections mb-4">
+            @foreach (var sec in Model.Sections)
+            {
+              <section class="kids-manuscript-section">
+                <h2 class="h5 mb-2">@sec.Heading</h2>
+                <p class="kids-manuscript__section-body kids-pre-line">@sec.Body</p>
+
+                @if (!string.IsNullOrWhiteSpace(sec.DiagramAsset))
+                {
+                  <figure class="kids-diagram">
+                    <img src="@Url.Content("~/theme/assets/kids/" + sec.DiagramAsset)"
+                         alt="@(sec.DiagramAlt ?? sec.Heading)"
+                         class="kids-diagram__img" />
+                    @if (!string.IsNullOrWhiteSpace(sec.DiagramCaption))
+                    {
+                      <figcaption class="kids-diagram__caption">@sec.DiagramCaption</figcaption>
+                    }
+                  </figure>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(sec.CodeSnippet))
+                {
+                  <div class="mb-2">
+                    @await Html.PartialAsync("_CodePanel", new CodePanelVm(sec.CodeLanguage ?? Model.CodeExample.Language, sec.CodeSnippet, false))
+                  </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(sec.ScreenOutput))
+                {
+                  <div class="kids-screen-preview mb-2" aria-label="Screen output">
+                    <div class="kids-screen-preview__label">What appears on screen</div>
+                    <pre class="kids-screen-preview__pre">@sec.ScreenOutput</pre>
+                  </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(sec.CalloutText))
+                {
+                  <div class="mt-2">
+                    @await Html.PartialAsync("_NoteCallout", new NoteVm(sec.CalloutTitle ?? "Tip", sec.CalloutText))
+                  </div>
+                }
+              </section>
+            }
+          </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.CodeExample.Code))
+        {
+          @if (Model.Sections.Count > 0)
+          {
+            <h2 class="h5 mb-2">Putting it all together</h2>
+          }
+          <div class="mb-3">
+            @await Html.PartialAsync("_CodePanel", Model.CodeExample)
+          </div>
+        }
+
+        @if (Model.LineByLine.Count > 0)
+        {
+          <div class="kids-line-guide mb-3">
+            <div class="fw-bold small mb-2">How each line works</div>
+            <ul class="list-unstyled mb-0 d-grid gap-2">
+              @foreach (var step in Model.LineByLine)
+              {
+                <li class="kids-line-guide__row">
+                  <code class="kids-line-guide__code">@step.Code</code>
+                  <span class="small">@step.Meaning</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        <div class="kids-think-box">
+          @await Html.PartialAsync("_NoteCallout", new NoteVm("Think", Model.ThinkPrompt))
+        </div>
+      </div>
+    </article>
+
+    <div class="kids-manuscript-actions mt-3">
+      <a href="/kids/backpack" class="btn btn-outline-secondary">Close manuscript</a>
+      <a href="@Model.PuzzleUrl" class="btn--brand">Solve the problem</a>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-xl-3 order-3">
+    <div class="mb-3" data-kids-note-form data-note-url="@Model.SaveNoteUrl">
+      <form method="post" action="@Model.SaveNoteUrl">
+        @Html.AntiForgeryToken()
+        <div class="sticky-note-pad">
+          <div class="sticky-note-pad__header">
+            <span class="fw-bold small">My notes</span>
+            <span class="sticky-note-pad__status" data-kids-note-status>@Model.NotePad.StatusText</span>
+          </div>
+          <textarea name="text" rows="4" class="sticky-note-pad__textarea" data-kids-note-input
+                    placeholder="Write what helps you remember this lesson...">@Model.NotePad.Text</textarea>
+          <div class="mt-2 text-end">
+            <button type="submit" class="btn btn-sm btn-outline-secondary" data-kids-note-save>Save note</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <section class="kids-card mb-3" aria-label="Resources">
+      <h2 class="h6 mb-1">Lesson Library &amp; Resources</h2>
+      <p class="small text-muted mb-3">Videos, books, guides, and practice links gathered in one place.</p>
+      <ul class="list-unstyled mb-0 d-grid gap-3">
+        @foreach (var res in Model.Resources)
+        {
+          var isExternal = res.Url.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+                           || res.Url.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+          <li class="kids-resource-item">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+              <span class="kids-badge-info text-uppercase">@res.Kind</span>
+              @if (!string.IsNullOrWhiteSpace(res.Source))
+              {
+                <span class="small text-muted">@res.Source</span>
+              }
+            </div>
+            <a href="@res.Url"
+               class="kids-resource-item__link small fw-semibold"
+               target="@(isExternal ? "_blank" : null)"
+               rel="@(isExternal ? "noopener noreferrer" : null)">
+              @res.Title@(isExternal ? " ↗" : "")
+            </a>
+            @if (!string.IsNullOrWhiteSpace(res.Description))
+            {
+              <p class="small text-muted mb-0 mt-1">@res.Description</p>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="kids-card" aria-label="Ask a mentor">
+      <h2 class="h6 mb-2">Stuck?</h2>
+      <a href="/kids/ask-mentor" class="btn btn-sm btn-outline-secondary w-100">Ask a mentor</a>
+    </section>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="~/theme/js/kids/kids.js"></script>
+}

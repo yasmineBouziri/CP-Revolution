@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="620" fill="#E3F4EA"/>
+  <rect x="0" y="455" width="1200" height="165" fill="#FFF4CC" stroke="#1E2430" stroke-width="3"/>
+
+  <!-- 5 Date Palms in a row -->
+  <g stroke="#5E6878" stroke-width="12" stroke-linecap="round">
+    <line x1="200" y1="455" x2="200" y2="175"/>
+    <line x1="400" y1="455" x2="400" y2="175"/>
+    <line x1="600" y1="455" x2="600" y2="175"/>
+    <line x1="800" y1="455" x2="800" y2="175"/>
+    <line x1="1000" y1="455" x2="1000" y2="175"/>
+  </g>
+  <g stroke="#1E9E5A" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M200 175 Q145 145 125 185 M200 175 Q255 145 275 185 M200 175 Q200 120 225 125"/>
+    <path d="M400 175 Q345 145 325 185 M400 175 Q455 145 475 185 M400 175 Q400 120 425 125"/>
+    <path d="M600 175 Q545 145 525 185 M600 175 Q655 145 675 185 M600 175 Q600 120 625 125"/>
+    <path d="M800 175 Q745 145 725 185 M800 175 Q855 145 875 185 M800 175 Q800 120 825 125"/>
+    <path d="M1000 175 Q945 145 925 185 M1000 175 Q1055 145 1075 185 M1000 175 Q1000 120 1025 125"/>
+  </g>
+
+  <!-- 5 Zero-Indexed Date Baskets -->
+  <g>
+    <rect x="155" y="385" width="90" height="72" rx="10" fill="#F4B400" stroke="#1E2430" stroke-width="3"/>
+    <text x="200" y="425" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="22" font-weight="bold">12</text>
+    <text x="200" y="485" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="18" font-weight="bold">[0]</text>
+
+    <rect x="355" y="385" width="90" height="72" rx="10" fill="#F4B400" stroke="#1E2430" stroke-width="3"/>
+    <text x="400" y="425" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="22" font-weight="bold">8</text>
+    <text x="400" y="485" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="18" font-weight="bold">[1]</text>
+
+    <rect x="555" y="375" width="90" height="82" rx="10" fill="#1E9E5A" stroke="#1E2430" stroke-width="4"/>
+    <text x="600" y="422" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="24" font-weight="bold">25</text>
+    <text x="600" y="485" text-anchor="middle" fill="#1E9E5A" font-family="monospace" font-size="18" font-weight="bold">[2]</text>
+
+    <rect x="755" y="385" width="90" height="72" rx="10" fill="#F4B400" stroke="#1E2430" stroke-width="3"/>
+    <text x="800" y="425" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="22" font-weight="bold">4</text>
+    <text x="800" y="485" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="18" font-weight="bold">[3]</text>
+
+    <rect x="955" y="385" width="90" height="72" rx="10" fill="#F4B400" stroke="#1E2430" stroke-width="3"/>
+    <text x="1000" y="425" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="22" font-weight="bold">15</text>
+    <text x="1000" y="485" text-anchor="middle" fill="#1E2430" font-family="monospace" font-size="18" font-weight="bold">[4]</text>
+  </g>
+</svg>
