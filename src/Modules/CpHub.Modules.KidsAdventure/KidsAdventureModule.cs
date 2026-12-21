@@ -21,12 +21,13 @@ public sealed class KidsAdventureModule : IModule
         services.TryAddScoped<IEventBus, NoOpEventBus>();
 
         services.AddSingleton<IAdventureCatalog, JsonAdventureCatalog>();
-        services.AddSingleton<IKidsRepository>(sp =>
+        services.AddSingleton(sp =>
         {
             var env = sp.GetService<IHostEnvironment>();
             var root = env?.ContentRootPath ?? AppContext.BaseDirectory;
             return new FileKidsRepository(Path.Combine(root, "App_Data", "kids-adventure.json"));
         });
+        services.AddScoped<IKidsRepository>(sp => sp.GetRequiredService<FileKidsRepository>());
         services.AddScoped<IKidsJudgeAdapter, KidsJudgeAdapter>();
         services.AddScoped<KidsAdventureService>();
         services.AddScoped<IKidsAdventurePages>(sp => sp.GetRequiredService<KidsAdventureService>());

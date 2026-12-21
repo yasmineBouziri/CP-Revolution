@@ -1,7 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Modules\CpHub.Modules.KidsAdventure\CpHub.Modules.KidsAdventure.csproj" />
+    <ProjectReference Include="..\..\src\Modules\CpHub.Modules.Judge\CpHub.Modules.Judge.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

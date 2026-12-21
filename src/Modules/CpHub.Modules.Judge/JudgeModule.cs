@@ -22,8 +22,10 @@ public sealed class JudgeModule : IModule
         services.TryAddScoped<IEventBus, NoOpEventBus>();
 
         var (problems, testSets) = SeedData.Create();
-        services.AddSingleton<IJudgeRepository>(_ => new InMemoryJudgeRepository(problems));
-        services.AddSingleton<IJudgeDocumentStore>(_ => new InMemoryJudgeDocumentStore(testSets));
+        services.AddSingleton(_ => new InMemoryJudgeRepository(problems));
+        services.AddScoped<IJudgeRepository>(sp => sp.GetRequiredService<InMemoryJudgeRepository>());
+        services.AddSingleton(_ => new InMemoryJudgeDocumentStore(testSets));
+        services.AddScoped<IJudgeDocumentStore>(sp => sp.GetRequiredService<InMemoryJudgeDocumentStore>());
 
         services.AddSingleton<ConfigurableJudgeRunner>();
         services.AddSingleton<IJudgeRunner>(sp => sp.GetRequiredService<ConfigurableJudgeRunner>());
