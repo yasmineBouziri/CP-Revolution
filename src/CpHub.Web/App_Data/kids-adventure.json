@@ -1,0 +1,185 @@
+{
+  "NextNoteId": 0,
+  "NextMentorQuestionId": 0,
+  "NextCommunityPostId": 0,
+  "Profiles": [
+    {
+      "UserId": 1,
+      "IntroSeen": true,
+      "Lives": 3,
+      "HopeLight": 70,
+      "TrainingSolvedSlugs": [
+        "kids-sum-one-to-n",
+        "kids-hello-medina"
+      ],
+      "SelectedPlaceSlug": "the-island"
+    }
+  ],
+  "Progress": [
+    {
+      "UserId": 1,
+      "QuestId": 1,
+      "Stars": 3,
+      "UsedHint": false,
+      "Mistakes": 0,
+      "RiddleSolved": true,
+      "CompletedAtUtc": "2026-12-20T15:33:47.3760735Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 2,
+      "Stars": 2,
+      "UsedHint": false,
+      "Mistakes": 0,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T15:38:13.7201307Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 3,
+      "Stars": 2,
+      "UsedHint": false,
+      "Mistakes": 0,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T15:43:40.6602721Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 4,
+      "Stars": 2,
+      "UsedHint": false,
+      "Mistakes": 0,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T15:46:55.2894969Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 5,
+      "Stars": 1,
+      "UsedHint": false,
+      "Mistakes": 2,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T15:50:32.0503392Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 6,
+      "Stars": 2,
+      "UsedHint": false,
+      "Mistakes": 0,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T15:53:58.8137255Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 7,
+      "Stars": 2,
+      "UsedHint": false,
+      "Mistakes": 1,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T15:55:39.1642257Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 8,
+      "Stars": 2,
+      "UsedHint": false,
+      "Mistakes": 0,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T15:58:28.1302972Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 9,
+      "Stars": 2,
+      "UsedHint": false,
+      "Mistakes": 1,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T16:00:17.3423089Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 10,
+      "Stars": 3,
+      "UsedHint": false,
+      "Mistakes": 1,
+      "RiddleSolved": true,
+      "CompletedAtUtc": "2026-12-20T16:03:24.3224487Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 11,
+      "Stars": 2,
+      "UsedHint": false,
+      "Mistakes": 0,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T16:06:28.6152361Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 12,
+      "Stars": 2,
+      "UsedHint": false,
+      "Mistakes": 0,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T16:08:25.8083773Z",
+      "ZeroLivesReviewed": false
+    },
+    {
+      "UserId": 1,
+      "QuestId": 13,
+      "Stars": 2,
+      "UsedHint": false,
+      "Mistakes": 1,
+      "RiddleSolved": false,
+      "CompletedAtUtc": "2026-12-20T16:11:07.0844831Z",
+      "ZeroLivesReviewed": false
+    }
+  ],
+  "CourseTrials": [
+    {
+      "UserId": 1,
+      "PlaceId": 1,
+      "CurrentVariantId": "medina-a",
+      "Attempts": 1,
+      "BestScore": 5,
+      "TotalPoints": 5,
+      "Passed": true,
+      "UpdatedAtUtc": "2026-12-20T22:16:56.0331191Z"
+    },
+    {
+      "UserId": 1,
+      "PlaceId": 3,
+      "CurrentVariantId": "oasis-a",
+      "Attempts": 2,
+      "BestScore": 5,
+      "TotalPoints": 5,
+      "Passed": true,
+      "UpdatedAtUtc": "2026-12-20T22:21:16.9488265Z"
+    },
+    {
+      "UserId": 1,
+      "PlaceId": 5,
+      "CurrentVariantId": "island-c",
+      "Attempts": 1,
+      "BestScore": 4,
+      "TotalPoints": 4,
+      "Passed": true,
+      "UpdatedAtUtc": "2026-12-21T20:45:26.6542777Z"
+    }
+  ],
+  "Notes": [],
+  "MentorQuestions": [],
+  "CommunityPosts": []
+}
