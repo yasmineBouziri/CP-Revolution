@@ -8,6 +8,12 @@
     </a>
 
     <div class="cphub-navbar__controls">
+      <button type="button" class="cphub-search-toggle" data-navbar-search-toggle
+              data-bs-toggle="collapse" data-bs-target="#cphubKidsNavbarSearch"
+              aria-expanded="false" aria-controls="cphubKidsNavbarSearch" aria-label="Search">
+        <img src="~/theme/assets/icons/search.svg" alt="" class="cphub-search__icon" />
+      </button>
+
       <div class="cphub-navbar__chips">
         <span class="xp-chip">@Model.Stars stars</span>
         <span class="streak-chip">@Model.Lives lives</span>
@@ -21,6 +27,17 @@
         <span class="cphub-navbar__toggle-bar" aria-hidden="true"></span>
         <span class="cphub-navbar__toggle-bar" aria-hidden="true"></span>
       </button>
+    </div>
+
+    <div class="collapse cphub-search-collapse" id="cphubKidsNavbarSearch" data-navbar-search-collapse>
+      <form method="get" action="/search" class="cphub-search" data-navbar-search-form role="search">
+        <button type="submit" class="cphub-search__submit" aria-label="Submit search">
+          <img src="~/theme/assets/icons/search.svg" alt="" class="cphub-search__icon" />
+        </button>
+        <input type="search" name="q" class="cphub-search__input"
+               data-navbar-search placeholder="Search quests, spells, lessons" aria-label="Search quests, spells, lessons" />
+        <kbd class="cphub-search__kbd" aria-hidden="true">/</kbd>
+      </form>
     </div>
 
     <div class="collapse cphub-navbar__collapse" id="cphubKidsNavbarMenu">

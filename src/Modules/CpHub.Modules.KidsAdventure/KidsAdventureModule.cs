@@ -31,5 +31,6 @@ public sealed class KidsAdventureModule : IModule
         services.AddScoped<IKidsJudgeAdapter, KidsJudgeAdapter>();
         services.AddScoped<KidsAdventureService>();
         services.AddScoped<IKidsAdventurePages>(sp => sp.GetRequiredService<KidsAdventureService>());
+        services.AddScoped<ISearchSource, KidsAdventureSearchSource>();
     }
 }

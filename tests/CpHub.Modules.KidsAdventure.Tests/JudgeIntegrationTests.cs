@@ -70,4 +70,33 @@ public sealed class JudgeIntegrationTests
             isSubmit: false);
         Assert.True(trainingOutcome.UsedLiveJudge);
     }
+
+    [Fact]
+    public async Task KidsAdventure_Registers_ISearchSource_With_Real_Kid_Results()
+    {
+        var services = new ServiceCollection();
+        var config = new ConfigurationBuilder().AddInMemoryCollection().Build();
+
+        services.AddSingleton<IConfiguration>(config);
+        services.AddLogging();
+        new KidsAdventureModule().Register(services, config);
+
+        using var provider = services.BuildServiceProvider(new ServiceProviderOptions
+        {
+            ValidateScopes = true,
+            ValidateOnBuild = true
+        });
+
+        using var scope = provider.CreateScope();
+        var searchSources = scope.ServiceProvider.GetServices<ISearchSource>().ToList();
+        var kidsSource = Assert.Single(searchSources, s => s.Kind == "kids");
+
+        var hits = await kidsSource.SearchAsync("lantern", 10);
+        Assert.NotEmpty(hits);
+        Assert.All(hits, h =>
+        {
+            Assert.Equal("kids", h.Kind);
+            Assert.StartsWith("/kids", h.Url, StringComparison.Ordinal);
+        });
+    }
 }
