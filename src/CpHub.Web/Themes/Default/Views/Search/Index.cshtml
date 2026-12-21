@@ -1,0 +1,70 @@
+@model CpHub.Modules.Search.Web.ViewModels.SearchResultsVm
+@{
+  ViewData["Title"] = string.IsNullOrWhiteSpace(Model.Query)
+    ? "Search"
+    : $"Search: {Model.Query}";
+}
+
+<section class="card-surface mb-4">
+  <h1 class="h3 mb-2">Search</h1>
+  <p class="text-muted mb-3">
+    @(Model.IsKidMode
+      ? "Search across kid-safe adventure content."
+      : "Search across topics, practice problems, community posts, and resources.")
+  </p>
+
+  <form method="get" action="/search" class="d-flex gap-2" role="search">
+    <input type="search"
+           name="q"
+           value="@Model.Query"
+           class="form-control"
+           placeholder="Search topics, problems, posts..."
+           aria-label="Search query" />
+    <button type="submit" class="btn--brand">Search</button>
+  </form>
+</section>
+
+@if (string.IsNullOrWhiteSpace(Model.Query))
+{
+  <section class="card-surface">
+    <p class="text-muted mb-0">Type a keyword above to search across CP Hub.</p>
+  </section>
+}
+else if (Model.TotalCount == 0)
+{
+  <section class="card-surface">
+    <h2 class="h5 mb-2">No results for "@Model.Query"</h2>
+    <p class="text-muted mb-0">Try another keyword or check back as more modules are connected.</p>
+  </section>
+}
+else
+{
+  <p class="small text-muted mb-3">
+    Found <strong>@Model.TotalCount</strong> result@(Model.TotalCount == 1 ? "" : "s") for "@Model.Query".
+  </p>
+
+  <div class="d-flex flex-column gap-3">
+    @foreach (var group in Model.Groups)
+    {
+      <section class="card-surface">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h2 class="h5 mb-0">@group.Label</h2>
+          <span class="badge bg-light text-dark">@group.Hits.Count</span>
+        </div>
+
+        <div class="d-flex flex-column gap-2">
+          @foreach (var hit in group.Hits)
+          {
+            <a href="@hit.Url" class="d-block p-3 border rounded text-decoration-none">
+              <div class="fw-semibold">@hit.Title</div>
+              @if (!string.IsNullOrWhiteSpace(hit.Snippet))
+              {
+                <div class="small text-muted mt-1">@hit.Snippet</div>
+              }
+            </a>
+          }
+        </div>
+      </section>
+    }
+  </div>
+}

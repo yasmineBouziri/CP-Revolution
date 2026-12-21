@@ -1,4 +1,6 @@
-﻿using CpHub.Infrastructure.Shared.Modules;
+using CpHub.Infrastructure.Shared.Modules;
+using CpHub.Modules.Search.Application;
+using CpHub.Modules.Search.Web;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -10,6 +12,7 @@ public sealed class SearchModule : IModule
 
     public void Register(IServiceCollection services, IConfiguration config)
     {
-        // TODO: register this module's handlers, DbContext, contract implementations, widget providers.
+        services.AddScoped<SearchHandler>();
+        services.AddScoped<ISearchPages>(sp => sp.GetRequiredService<SearchHandler>());
     }
 }
