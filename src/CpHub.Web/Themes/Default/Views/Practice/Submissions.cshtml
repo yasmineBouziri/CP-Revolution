@@ -1,0 +1,33 @@
+@using CpHub.UiKit.ViewModels
+@model CpHub.Modules.Judge.Web.ViewModels.SubmissionsPageVm
+@{
+    ViewData["Title"] = "My submissions";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">My submissions</h1>
+    <p class="text-muted mb-0">Your recent C++17 judge attempts.</p>
+  </div>
+  <a asp-controller="Practice" asp-action="Index" class="btn--outline">Back to Practice</a>
+</div>
+
+@if (Model.Submissions.Count == 0)
+{
+  <partial name="_EmptyState" model='new EmptyStateVm("No submissions yet", "Solve a problem and your attempts will show up here.", "Browse problems", Url.Action("Index", "Practice") ?? "/practice")' />
+}
+else
+{
+  <div class="d-flex flex-column gap-2">
+    @foreach (var s in Model.Submissions)
+    {
+      <div class="verdict-row">
+        <a asp-controller="Practice" asp-action="Details" asp-route-slug="@s.ProblemSlug" asp-route-submissionId="@s.Id" class="fw-semibold text-decoration-none">
+          #@s.Id &middot; @s.ProblemTitle
+        </a>
+        <partial name="_VerdictTag" model="new VerdictTagVm(s.Verdict)" />
+        <span class="text-muted">@s.TestsPassed/@s.TestsTotal &middot; @s.TimeMs ms &middot; @s.SubmittedAtUtc.ToString("yyyy-MM-dd HH:mm") UTC</span>
+      </div>
+    }
+  </div>
+}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Judge shop, explained like an exam hall</title>
+  <style>
+    :root {
+      --green: #1E9E5A;
+      --green-soft: #E3F4EA;
+      --blue: #1A73C8;
+      --blue-soft: #E8F0FB;
+      --red: #D7263D;
+      --red-soft: #FCE6E9;
+      --gold: #F4B400;
+      --gold-soft: #FFF4CC;
+      --ink: #1E2430;
+      --muted: #5E6878;
+      --paper: #F1F7FB;
+      --card: #fff;
+      --line: #D5E0EA
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.6 "Trebuchet MS", "Segoe UI", system-ui, sans-serif
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1rem 1.2rem 4rem
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      line-height: 1.15;
+      margin: 1.5rem 0 .4rem
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin: 0 0 .5rem
+    }
+
+    p {
+      margin: .4rem 0
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 62ch
+    }
+
+    section {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      padding: 1.2rem 1.3rem;
+      margin: 1.6rem 0;
+      box-shadow: 5px 5px 0 var(--ink)
+    }
+
+    section.a {
+      border-color: var(--green);
+      box-shadow: 5px 5px 0 var(--green)
+    }
+
+    section.b {
+      border-color: var(--blue);
+      box-shadow: 5px 5px 0 var(--blue)
+    }
+
+    section.c {
+      border-color: var(--gold);
+      box-shadow: 5px 5px 0 var(--gold)
+    }
+
+    section.d {
+      border-color: var(--red);
+      box-shadow: 5px 5px 0 var(--red)
+    }
+
+    .step {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      padding: .05rem .8rem;
+      font-size: .9rem;
+      margin-bottom: .4rem
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: .8rem;
+      margin-top: .8rem
+    }
+
+    .tile {
+      background: var(--paper);
+      border-radius: 16px;
+      padding: .7rem .9rem;
+      border: 2px dashed var(--line)
+    }
+
+    .tile b {
+      display: block
+    }
+
+    .tile .ico {
+      font-size: 2rem;
+      line-height: 1
+    }
+
+    .tile small {
+      color: var(--muted);
+      display: block
+    }
+
+    code {
+      background: var(--gold-soft);
+      padding: .05rem .35rem;
+      border-radius: 6px;
+      font-size: .86em;
+      word-break: break-word
+    }
+
+    ol.journey {
+      list-style: none;
+      counter-reset: s;
+      margin: .8rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: .55rem
+    }
+
+    ol.journey li {
+      counter-increment: s;
+      position: relative;
+      background: var(--paper);
+      border-radius: 16px;
+      padding: .6rem .9rem .6rem 3.2rem;
+      border: 2px solid var(--line)
+    }
+
+    ol.journey li::before {
+      content: counter(s);
+      position: absolute;
+      left: .8rem;
+      top: .55rem;
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.8rem
+    }
+
+    .twocol {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem
+    }
+
+    .twocol div {
+      border-radius: 16px;
+      padding: .8rem 1rem
+    }
+
+    .built {
+      background: var(--green-soft)
+    }
+
+    .empty {
+      background: var(--red-soft)
+    }
+
+    ul {
+      margin: .3rem 0;
+      padding-left: 1.2rem
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: .5rem auto
+    }
+
+    .legend {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: .9rem;
+      margin-top: .4rem
+    }
+
+    .dot {
+      display: inline-block;
+      width: .9rem;
+      height: .9rem;
+      border-radius: 50%;
+      vertical-align: -2px;
+      margin-right: .3rem
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 2rem
+    }
+
+    @media(max-width:620px) {
+      h1 {
+        font-size: 1.8rem
+      }
+
+      .twocol {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <h1>⚖️ The Judge shop, explained like an exam hall</h1>
+    <p class="lead">In the mall story, steps 1 to 9 built the empty building. This phase opened <b>the first real
+        shop</b>: the <b>Judge</b>. It is an exam hall where a robot examiner reads a student’s C++ code, runs it on
+      secret tests and announces a verdict.</p>
+
+    <section>
+      <h2>The shop floor plan: four rooms</h2>
+      <p>Every shop has the same four rooms (you met them in step 4). Here is what lives in each one for the Judge.</p>
+      <svg viewBox="0 0 640 300" role="img" aria-label="Floor plan of the Judge shop with four rooms">
+        <rect x="10" y="10" width="620" height="280" rx="14" fill="#fff" stroke="#1E2430" stroke-width="3" />
+        <g font-weight="bold" text-anchor="middle">
+          <rect x="25" y="25" width="285" height="120" rx="12" fill="#E8F0FB" stroke="#1A73C8" stroke-width="3" />
+          <text x="167" y="52" font-size="16" fill="#1E2430">🪟 Web: front desk and windows</text>
+          <text x="167" y="78" font-size="12" font-weight="normal" fill="#5E6878">PracticeController ·
+            IJudgePages</text>
+          <text x="167" y="98" font-size="12" font-weight="normal" fill="#5E6878">ViewModels · JudgePanel
+            mini-desk</text>
+          <text x="167" y="125" font-size="12" font-weight="normal" fill="#5E6878">(the pages live in the theme)</text>
+
+          <rect x="330" y="25" width="285" height="120" rx="12" fill="#E3F4EA" stroke="#1E9E5A" stroke-width="3" />
+          <text x="472" y="52" font-size="16" fill="#1E2430">⚙️ Application: staff offices</text>
+          <text x="472" y="78" font-size="12" font-weight="normal" fill="#5E6878">Handlers: list, page, run,
+            submit</text>
+          <text x="472" y="98" font-size="12" font-weight="normal" fill="#5E6878">Grading pipeline · job
+            descriptions</text>
+          <text x="472" y="125" font-size="12" font-weight="normal" fill="#5E6878">Public phone lines to other
+            shops</text>
+
+          <rect x="25" y="160" width="285" height="115" rx="12" fill="#FFF4CC" stroke="#F4B400" stroke-width="3" />
+          <text x="167" y="187" font-size="16" fill="#1E2430">🧠 Domain: the exam papers</text>
+          <text x="167" y="213" font-size="12" font-weight="normal" fill="#5E6878">Problem · Submission</text>
+          <text x="167" y="233" font-size="12" font-weight="normal" fill="#5E6878">Test sets · the C++ starter
+            template</text>
+
+          <rect x="330" y="160" width="285" height="115" rx="12" fill="#FCE6E9" stroke="#D7263D" stroke-width="3" />
+          <text x="472" y="187" font-size="16" fill="#1E2430">🗄️ Infrastructure: machine room</text>
+          <text x="472" y="213" font-size="12" font-weight="normal" fill="#5E6878">Robot examiner (g++) · security
+            guard</text>
+          <text x="472" y="233" font-size="12" font-weight="normal" fill="#5E6878">Ticket line · drawers · 20 sample
+            problems</text>
+        </g>
+      </svg>
+      <p>Plus one <b>power plug</b> (<code>JudgeModule.cs</code>) that connects the shop to the mall, and a <b>shop
+          manual</b> (<code>README.md</code>).</p>
+    </section>
+
+    <section class="b">
+      <span class="step">Follow one request</span>
+      <h2>🧾 What happens when a student clicks Submit</h2>
+      <ol class="journey">
+        <li><b>Reception.</b> The browser sends the code to <code>PracticeController</code>. It only reads the order and
+          checks the anti-forgery stamp. It never grades anything.</li>
+        <li><b>The counter window.</b> The receptionist passes the order through <code>IJudgePages</code>, the one open
+          window between the lobby and the back rooms.</li>
+        <li><b>The clerk.</b> <code>JudgePages</code> sits behind the window and hands the slip
+          (<code>SubmitCodeCommand</code>) to the right department.</li>
+        <li><b>The security guard.</b> <code>ForbiddenApiScanner</code> checks the code for dangerous calls such as
+          <code>system()</code>. If it finds one, the student gets a Compilation error and nothing runs.</li>
+        <li><b>The ticket line.</b> The submission is saved as “Pending” and joins a queue
+          (<code>ChannelSubmissionQueue</code>). One worker (<code>JudgeWorker</code>) calls them in order, so the robot
+          is never overloaded.</li>
+        <li><b>The conveyor belt.</b> <code>SubmissionEvaluationPipeline</code> runs the steps: compile, run test 1,
+          check, run test 2, check… It <b>stops at the first failure</b>, and the remaining tests stay “not run”.</li>
+        <li><b>The robot examiner.</b> <code>LocalProcessRunner</code> compiles with g++ inside a fresh temporary
+          folder, kills the program if it takes too long, caps its output and deletes the folder after.</li>
+        <li><b>The answer checker.</b> <code>TokenOutputChecker</code> compares the program’s output with the expected
+          one, ignoring extra spaces and line endings.</li>
+        <li><b>The notice.</b> The verdict is stored, a <code>ProblemSolved</code> announcement goes out on the
+          loudspeaker (other shops such as Progress will react later), and the browser is sent back to the problem page
+          showing the verdicts.</li>
+      </ol>
+    </section>
+
+    <section class="a">
+      <span class="step">Room 1</span>
+      <h2>🪟 Web: the front desk</h2>
+      <div class="grid">
+        <div class="tile"><span class="ico">🛎️</span><b><code>PracticeController</code></b><small>The receptionist.
+            Five jobs: list problems, show a problem, run code, submit code, show my history. About five lines
+            each.</small></div>
+        <div class="tile"><span class="ico">🪟</span><b><code>IJudgePages</code> and
+            <code>JudgePages</code></b><small>The counter window and the clerk behind it. The window is the <i>only</i>
+            open door; the rooms behind it are locked (see below).</small></div>
+        <div class="tile"><span class="ico">📄</span><b><code>JudgeViewModels.cs</code></b><small>The printed sheets
+            handed to the designer: the list, the problem page, the history. They hold data and no HTML.</small></div>
+        <div class="tile"><span class="ico">🪑</span><b><code>JudgePanelViewComponent</code></b><small>A mini exam desk
+            that other shops (like lessons) can place in their own window with one line.</small></div>
+      </div>
+    </section>
+
+    <section class="c">
+      <span class="step">Room 2</span>
+      <h2>⚙️ Application: the staff offices</h2>
+      <div class="grid">
+        <div class="tile"><span class="ico">📝</span><b>Queries and commands<br><small><code>JudgeQueries.cs</code>,
+              <code>JudgeCommands.cs</code></small></b><small>Request slips (“list problems about loops”) and the five
+            staff members who answer them. Each handler does <b>one</b> job.</small></div>
+        <div class="tile"><span class="ico">🏭</span><b><code>SubmissionEvaluationPipeline</code></b><small>The grading
+            conveyor belt with early exit.</small></div>
+        <div class="tile"><span class="ico">📋</span><b><code>Ports.cs</code></b><small>Job descriptions: “someone who
+            can run code”, “someone who stores problems”. They say <i>what</i> is needed, never <i>who</i> does
+            it.</small></div>
+        <div class="tile"><span class="ico">☎️</span><b><code>JudgeService</code>, <code>ProblemCatalogService</code>,
+            <code>JudgeSearchSource</code></b><small>The shop’s public phone lines. Other shops (Kids, Curriculum,
+            Search) call these through the mall’s phone book, <b>Contracts</b>.</small></div>
+        <div class="tile"><span class="ico">🏷️</span><b><code>VerdictSummary</code>,
+            <code>SubmissionMapper</code></b><small>Label makers. They write “Wrong answer on test 3” and turn stored
+            data into the shared form other shops understand.</small></div>
+      </div>
+    </section>
+
+    <section class="d">
+      <span class="step">Room 3</span>
+      <h2>🧠 Domain: the exam papers</h2>
+      <div class="grid">
+        <div class="tile"><span class="ico">📚</span><b><code>Problem</code></b><small>One exam question: statement,
+            time and memory limits, topics, difficulty.</small></div>
+        <div class="tile"><span class="ico">🗒️</span><b><code>Submission</code></b><small>One student’s attempt, with
+            its verdict and time. A submission is the answer sheet.</small></div>
+        <div class="tile"><span class="ico">🔒</span><b>Test sets (<code>JudgeTestSet</code>)</b><small>The secret test
+            cases and expected answers. Hidden tests only show pass or fail.</small></div>
+        <div class="tile"><span class="ico">🧾</span><b><code>CppTemplates</code>,
+            <code>ProblemKind</code></b><small>The blank C++ starter paper, and the type of problem (normal or
+            kids).</small></div>
+      </div>
+      <p>The Domain knows nothing about screens, databases or g++. It is just the exam papers.</p>
+    </section>
+
+    <section class="a">
+      <span class="step">Room 4</span>
+      <h2>🗄️ Infrastructure: the machine room</h2>
+      <div class="grid">
+        <div class="tile"><span class="ico">🤖</span><b><code>LocalProcessRunner</code></b><small>The robot examiner:
+            real g++, time limit, output cap, process killed on timeout, temp folder deleted.</small></div>
+        <div class="tile"><span class="ico">🎭</span><b><code>FakeJudgeRunner</code>,
+            <code>ConfigurableJudgeRunner</code></b><small>A mannequin examiner used only when g++ is missing. The
+            configurable one picks real or mannequin, and the page shows a “Simulated runner” badge when it is the
+            mannequin.</small></div>
+        <div class="tile"><span class="ico">💂</span><b><code>ForbiddenApiScanner</code></b><small>The guard at the
+            door. It stops accidents, but it is not a real sandbox, so the judge stays local-only.</small></div>
+        <div class="tile"><span class="ico">⚖️</span><b><code>TokenOutputChecker</code></b><small>Compares answers word
+            by word, ignoring spaces and line endings.</small></div>
+        <div class="tile"><span class="ico">🎟️</span><b><code>ChannelSubmissionQueue</code> and
+            <code>JudgeWorker</code></b><small>The ticket line and the one worker who serves it in the
+            background.</small></div>
+        <div class="tile"><span class="ico">🗃️</span><b><code>InMemoryJudgeStores</code></b><small>Temporary drawers:
+            problems and submissions are kept in memory and <b>disappear on restart</b>. MySQL and MongoDB will replace
+            them later behind the same job descriptions.</small></div>
+        <div class="tile"><span class="ico">🌱</span><b><code>SeedData</code></b><small>The 20 starter problems with
+            their tests.</small></div>
+        <div class="tile"><span class="ico">🔧</span><b><code>NoOpEventBus</code>,
+            <code>SystemClock</code></b><small>Spare parts used only if no other shop has installed the real loudspeaker
+            and clock yet.</small></div>
+      </div>
+    </section>
+
+    <section class="b">
+      <span class="step">The rules of the shop</span>
+      <h2>🔐 Locked back rooms, one open window</h2>
+      <p>The spec says almost everything inside a module is <code>internal</code>: only the controller, the ViewModels
+        and the plug are <code>public</code>. Think of it as <b>locked back rooms</b>. But a controller must be public,
+        and it needs to reach the staff.</p>
+      <p>The solution is a <b>single counter window</b> (<code>IJudgePages</code>). The receptionist passes slips
+        through it and never walks into the offices. That is why the controller feels like a normal MVC controller, with
+        one constructor and no tricks.</p>
+      <p>The other shops never see any of this. They only use the <b>phone lines</b> (Contracts):
+        <code>IJudgeService</code>, <code>IProblemCatalog</code> and <code>ISearchSource</code>.</p>
+    </section>
+
+    <section class="d">
+      <span class="step">The theme</span>
+      <h2>🎨 We reused the mall’s furniture</h2>
+      <p>We did <b>not</b> invent new styles for the Judge. The three pages (<code>Index</code>, <code>Details</code>,
+        <code>Submissions</code>) are built from pieces that already existed in the Default theme:</p>
+      <ul>
+        <li>The editor and console: <code>_IdeShell</code></li>
+        <li>The problem list: <code>_CardRow</code> and <code>_EmptyState</code></li>
+        <li>Tabs, verdicts and chips: <code>segmented-tabs</code>, <code>_VerdictTag</code>, <code>_TagChip</code></li>
+        <li>Examples and hints: <code>_CodePanel</code> and <code>_NoteCallout</code></li>
+      </ul>
+      <p>We touched only two shared things: <code>_IdeShell</code> no longer shows the <i>fake demo verdicts</i> on real
+        pages (the style guide still does), and a small new file, <code>practice.js</code>, is the telephone wire that
+        makes the Run button talk to the server and show the output.</p>
+    </section>
+
+    <section class="c">
+      <span class="step">Safety checks</span>
+      <h2>🕵️ The inspectors</h2>
+      <ul>
+        <li><code>JudgeServiceTests</code> and <code>OutputComparerTests</code>: 11 tests that grade code, block bad
+          calls, stop at the first failing test and compare answers.</li>
+        <li>The mall’s <b>architecture inspector</b> still passes: no shop has a door to another shop, and our views
+          have no hex colours or inline styles.</li>
+        <li><code>CpHub.Modules.Judge.csproj</code> holds a special pass (<code>InternalsVisibleTo</code>) so the test
+          inspector may peek inside the locked rooms.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>📍 Where we are now</h2>
+      <div class="twocol">
+        <div class="built"><b>✅ Built</b>
+          <ul>
+            <li>20 problems you can open and solve</li>
+            <li>Run on custom input and Submit</li>
+            <li>Per-test verdicts with real g++</li>
+            <li>History page and the mini desk for other shops</li>
+            <li>Tests and a module manual</li>
+          </ul>
+        </div>
+        <div class="empty"><b>🚧 Still to do</b>
+          <ul>
+            <li>Real database (data is lost on restart)</li>
+            <li>A true sandbox for a public server</li>
+            <li>Kids quests that reuse this judge</li>
+            <li>Real login instead of the mannequin user</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>CP Hub, Judge module phase</footer>
+  </main>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+@using CpHub.Contracts
+@model CpHub.Modules.Judge.Web.ViewModels.PracticeListVm
+@{
+    ViewData["Title"] = "Practice";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Practice</h1>
+    <p class="text-muted mb-0">Built-in C++17 problem bank with per-test verdicts.</p>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <a asp-controller="Practice" asp-action="Submissions" class="btn--outline">My submissions</a>
+    @if (Model.IsSimulatedRunner)
+    {
+      <span class="sticker sticker--weak small">Simulated C++17 runner</span>
+    }
+  </div>
+</div>
+
+<form method="get" asp-controller="Practice" asp-action="Index" class="card-surface mb-4">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-6">
+      <label class="form-label small text-muted mb-1" for="q">Search problems</label>
+      <input id="q" name="q" value="@Model.Query" class="form-control" placeholder="Search by title or topic..." />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small text-muted mb-1" for="difficulty">Level</label>
+      <select id="difficulty" name="difficulty" class="form-select">
+        <option value="">All levels</option>
+        @for (var d = 1; d <= 5; d++)
+        {
+          <option value="@d" selected="@(Model.Difficulty == d)">Level @d</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <button type="submit" class="btn--brand flex-grow-1">Filter</button>
+      @if (!string.IsNullOrWhiteSpace(Model.Query) || Model.Difficulty.HasValue)
+      {
+        <a asp-controller="Practice" asp-action="Index" class="btn--outline">Reset</a>
+      }
+    </div>
+  </div>
+</form>
+
+@if (Model.Problems.Count == 0)
+{
+  <partial name="_EmptyState" model='new EmptyStateVm("No problems match your filter", "Try another word or reset the level filter.", "Reset filters", Url.Action("Index", "Practice") ?? "/practice")' />
+}
+else
+{
+  <div class="card-list">
+    @foreach (var p in Model.Problems)
+    {
+      Verdict? solved = p.IsSolved ? Verdict.Accepted : null;
+      <partial name="_CardRow" model='new CardRowVm(p.Title, p.Slug, Url.Action("Details", "Practice", new { slug = p.Slug }) ?? "#", p.TopicName, p.Level, p.Stage, p.LimitsText, solved, p.IsSolved ? "Solved" : null, p.IsSolved ? "Review" : "Solve")' />
+    }
+  </div>
+}

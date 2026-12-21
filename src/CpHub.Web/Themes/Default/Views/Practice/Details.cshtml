@@ -1,0 +1,148 @@
+@using System.Globalization
+@using CpHub.Contracts
+@model CpHub.Modules.Judge.Web.ViewModels.ProblemPageVm
+@{
+    ViewData["Title"] = Model.Title;
+    var tabs = new[] { ("statement", "Statement"), ("hints", "Hints"), ("discussion", "Discussion"), ("submissions", "Submissions") };
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb small mb-0">
+    <li class="breadcrumb-item"><a asp-controller="Practice" asp-action="Index" class="text-decoration-none">Practice</a></li>
+    <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card-surface h-100">
+      <div class="segmented-tabs mb-3" role="tablist">
+        @foreach (var (key, label) in tabs)
+        {
+          <a asp-controller="Practice" asp-action="Details" asp-route-slug="@Model.Slug" asp-route-tab="@key"
+             class="segmented-tab text-decoration-none @(Model.ActiveTab == key ? "segmented-tab--active" : "")">@label</a>
+        }
+      </div>
+
+      @if (Model.ActiveTab == "hints")
+      {
+        <h2 class="h6 mb-3">Hints</h2>
+        @if (Model.Hints.Count == 0)
+        {
+          <p class="text-muted small mb-0">No hints for this problem.</p>
+        }
+        @for (var i = 0; i < Model.Hints.Count; i++)
+        {
+          <details class="mb-2">
+            <summary class="small fw-semibold">Hint @(i + 1)</summary>
+            <div class="mt-2"><partial name="_NoteCallout" model='new NoteVm("", Model.Hints[i])' /></div>
+          </details>
+        }
+      }
+      else if (Model.ActiveTab == "discussion")
+      {
+        <h2 class="h6 mb-2">Discussion</h2>
+        <p class="text-muted small mb-3">Need help with @Model.Title? Ask in the Community feed.</p>
+        <a href="/community" class="btn--outline btn-sm">Open Community</a>
+      }
+      else if (Model.ActiveTab == "submissions")
+      {
+        <h2 class="h6 mb-3">Your submissions</h2>
+        @if (Model.Submissions.Count == 0)
+        {
+          <p class="text-muted small mb-0">No submissions yet.</p>
+        }
+        <div class="d-flex flex-column gap-2">
+          @foreach (var s in Model.Submissions)
+          {
+            <div class="verdict-row">
+              <a asp-controller="Practice" asp-action="Details" asp-route-slug="@Model.Slug" asp-route-submissionId="@s.Id" class="fw-semibold text-decoration-none">#@s.Id</a>
+              <partial name="_VerdictTag" model="new VerdictTagVm(s.Verdict)" />
+              <span class="text-muted">@s.TestsPassed/@s.TestsTotal &middot; @s.TimeMs ms</span>
+            </div>
+          }
+        </div>
+      }
+      else
+      {
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          @await Component.InvokeAsync("LevelBadge", new LevelBadgeVm(Model.Level, Model.Stage))
+          <partial name="_TagChip" model="new TagChipVm(Model.LimitsText)" />
+          @if (Model.IsSolved)
+          {
+            <partial name="_VerdictTag" model='new VerdictTagVm(Verdict.Accepted, "Solved")' />
+          }
+        </div>
+
+        <p class="mb-4">@Model.Statement</p>
+
+        <div class="small fw-semibold mb-2">Example</div>
+        <div class="d-flex flex-column gap-2">
+          <partial name="_CodePanel" model='new CodePanelVm("Input", Model.ExampleInput, false)' />
+          <partial name="_CodePanel" model='new CodePanelVm("Output", Model.ExampleOutput, false)' />
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    @if (Model.IsSimulatedRunner)
+    {
+      <p class="mb-2"><span class="sticker sticker--weak small">Simulated runner: g++ was not found, so results are not real.</span></p>
+    }
+
+    <form method="post" asp-controller="Practice" asp-action="Submit" asp-route-slug="@Model.Slug" class="mb-3">
+      <partial name="_IdeShell" model='new IdeShellVm("C++17", Model.SourceCode, Model.CustomInput, Url.Action("Run", "Practice", new { slug = Model.Slug }))' />
+    </form>
+
+    @if (Model.LastRun is not null)
+    {
+      <div class="card-surface mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="fw-semibold small">Custom run</span>
+          <span class="d-flex align-items-center gap-2">
+            <partial name="_VerdictTag" model="new VerdictTagVm(Model.LastRun.Verdict)" />
+            <span class="small text-muted">@Model.LastRun.TimeMs ms</span>
+          </span>
+        </div>
+        <partial name="_CodePanel" model='new CodePanelVm("Output", Model.LastRun.Output, false)' />
+        @if (!string.IsNullOrWhiteSpace(Model.LastRun.CompileLog))
+        {
+          <div class="mt-2"><partial name="_CodePanel" model='new CodePanelVm("Compiler", Model.LastRun.CompileLog, false)' /></div>
+        }
+      </div>
+    }
+
+    @if (Model.ActiveSubmission is { } sub)
+    {
+      <div class="card-surface">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <partial name="_VerdictTag" model="new VerdictTagVm(sub.Verdict, Model.ActiveSummary)" />
+          <span class="small text-muted">@((sub.TimeMs / 1000.0).ToString("0.00", CultureInfo.InvariantCulture)) s</span>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.CompileLog))
+        {
+          <div class="mb-3"><partial name="_CodePanel" model='new CodePanelVm("Compiler", Model.CompileLog, false)' /></div>
+        }
+
+        <div class="d-flex flex-column gap-2 mb-3">
+          @foreach (var tc in sub.Tests)
+          {
+            <div class="verdict-row">
+              <span class="fw-semibold">@tc.Name</span>
+              <partial name="_VerdictTag" model="new VerdictTagVm(tc.Verdict)" />
+              <span class="text-muted">@(tc.Verdict == Verdict.Pending ? "" : $"{tc.TimeMs} ms")</span>
+            </div>
+          }
+        </div>
+
+        <p class="small text-muted mb-0">Hidden tests only show pass or fail.</p>
+      </div>
+    }
+  </div>
+</div>
+
+@section Scripts {
+  <script src="~/theme/js/practice/practice.js"></script>
+}
