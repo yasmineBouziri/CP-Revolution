@@ -1,0 +1,93 @@
+@using CpHub.Modules.Community.Web.ViewModels
+@model AnswerVm
+@{
+    var postId = (string)ViewData["PostId"]!;
+    var canComment = ViewData["CanComment"] is true;
+    var canReport = ViewData["CanReport"] is true;
+}
+
+<article class="@(Model.Accepted ? "pinned-answer" : "card-surface")" id="answer-@Model.Id">
+  <div class="d-flex align-items-center gap-2 mb-2">
+    @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm(Model.Author.Initials, Model.Author.Level, Model.Author.Stage, "sm"))
+    <span class="fw-bold small">@Model.Author.Name</span>
+    @if (Model.Author.IsMentor)
+    {
+      <partial name="_TagChip" model='new TagChipVm("Mentor", "kids")' />
+    }
+    else if (Model.Author.Level is not null)
+    {
+      <span class="post-card__level @LevelStyle.Modifier(Model.Author.Level)">@Model.Author.Level @Model.Author.Stage</span>
+    }
+    <span class="small text-muted">@Model.Age</span>
+    @if (Model.Accepted)
+    {
+      <span class="ms-auto"><partial name="_VerdictTag" model='new VerdictTagVm(CpHub.Contracts.Verdict.Accepted, "Accepted answer")' /></span>
+    }
+  </div>
+
+  <div class="small">@Html.Raw(Model.BodyHtml)</div>
+  @if (Model.Code is not null)
+  {
+    <div class="mb-2">
+      <partial name="_CodePanel" model="new CodePanelVm(Model.Code.Language, Model.Code.Text)" />
+    </div>
+  }
+
+  <div class="post-card__actions">
+    @if (Model.CanVote)
+    {
+      <form method="post" action="/community/post/@postId/helpful" class="d-inline">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="answerId" value="@Model.Id" />
+        <input type="hidden" name="returnUrl" value="/community/post/@postId#answer-@Model.Id" />
+        <button type="submit" class="post-action @(Model.HelpfulByMe ? "post-action--active" : "")" aria-pressed="@(Model.HelpfulByMe ? "true" : "false")">
+          Helpful <strong>@(Model.Helpful)</strong>
+        </button>
+      </form>
+    }
+    else
+    {
+      <span class="post-action">Helpful <strong>@(Model.Helpful)</strong></span>
+    }
+
+    @if (Model.CanAccept)
+    {
+      <form method="post" action="/community/post/@postId/accept/@Model.Id" class="d-inline">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="post-action">Accept and pin</button>
+      </form>
+    }
+
+    @if (canReport)
+    {
+      <details class="d-inline">
+        <summary class="post-action">Report</summary>
+        <form method="post" action="/community/post/@postId/report" class="d-flex gap-2 mt-2">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="answerId" value="@Model.Id" />
+          <input name="reason" class="form-control form-control-sm" placeholder="Why?" required minlength="3" maxlength="300" aria-label="Reason" />
+          <button type="submit" class="btn--outline btn-sm">Send</button>
+        </form>
+      </details>
+    }
+  </div>
+
+  @if (Model.Comments.Count > 0 || canComment)
+  {
+    <div class="post-comments">
+      @foreach (var c in Model.Comments)
+      {
+        <partial name="_CommunityComment" model="c" />
+      }
+      @if (canComment)
+      {
+        <form method="post" action="/community/post/@postId/comment" class="d-flex gap-2 mt-2">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="answerId" value="@Model.Id" />
+          <input name="text" class="form-control form-control-sm" placeholder="Add a comment" required maxlength="600" aria-label="Comment on this answer" />
+          <button type="submit" class="btn--outline btn-sm">Comment</button>
+        </form>
+      }
+    </div>
+  }
+</article>

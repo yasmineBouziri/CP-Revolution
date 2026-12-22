@@ -1,0 +1,77 @@
+@using CpHub.Modules.Community.Web.ViewModels
+@model MentorQueueVm
+@{
+    ViewData["Title"] = "Mentor queue";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Mentor queue</h1>
+    <p class="text-muted mb-0">Questions from kids and reported posts.</p>
+  </div>
+  <nav class="segmented-tabs" aria-label="Questions">
+    <a href="/mentor/queue" class="segmented-tab @(!Model.ShowAnswered ? "segmented-tab--active" : "")">Waiting</a>
+    <a href="/mentor/queue?answered=true" class="segmented-tab @(Model.ShowAnswered ? "segmented-tab--active" : "")">All</a>
+  </nav>
+</div>
+
+@if (TempData["CommunityError"] is string error)
+{
+  <div class="note-callout mb-3" role="alert">@error</div>
+}
+
+<div class="row g-4">
+  <section class="col-lg-7 d-flex flex-column gap-3" aria-labelledby="kid-questions">
+    <h2 class="h5 mb-0" id="kid-questions">Kid questions (@Model.Questions.Count)</h2>
+    @if (Model.Questions.Count == 0)
+    {
+      <partial name="_EmptyState" model='new EmptyStateVm("All answered", "No kid is waiting for a mentor.")' />
+    }
+    @foreach (var q in Model.Questions)
+    {
+      <article class="card-surface">
+        <div class="d-flex justify-content-between small text-muted mb-1">
+          <span>@q.KidName@(q.Context is null ? "" : $" · {q.Context}")</span>
+          <span>@q.Age</span>
+        </div>
+        <p class="fw-bold mb-2">@q.Text</p>
+        @foreach (var r in q.Replies)
+        {
+          <div class="pinned-answer mb-2">
+            <div class="pinned-answer__head"><span>@r.MentorName</span><span>@r.Age</span></div>
+            <p class="small mb-0">@r.Text</p>
+          </div>
+        }
+        <form method="post" action="/mentor/queue/@q.Id/reply" class="d-flex flex-column gap-2">
+          @Html.AntiForgeryToken()
+          <label for="reply-@q.Id" class="visually-hidden">Reply</label>
+          <textarea id="reply-@q.Id" name="text" rows="3" class="form-control" required minlength="2" maxlength="1500" placeholder="Answer simply and kindly."></textarea>
+          <button type="submit" class="btn--brand btn-sm align-self-start">Reply</button>
+        </form>
+      </article>
+    }
+  </section>
+
+  <section class="col-lg-5" aria-labelledby="reports-title">
+    <div class="card-surface">
+      <h2 class="h6 mb-2" id="reports-title">Open reports (@Model.Reports.Count)</h2>
+      <p class="small text-muted">Decide them in the admin moderation queue.</p>
+      @if (Model.Reports.Count == 0)
+      {
+        <p class="small mb-0">Nothing reported.</p>
+      }
+      <div class="card-list">
+        @foreach (var r in Model.Reports)
+        {
+          <a href="@r.Url" class="card-row text-reset text-decoration-none">
+            <div class="card-row__main">
+              <div class="card-row__title">@r.PostTitle</div>
+              <div class="card-row__sub">@r.Target · @r.Reason</div>
+            </div>
+            <div class="card-row__meta">@r.Age</div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+</div>

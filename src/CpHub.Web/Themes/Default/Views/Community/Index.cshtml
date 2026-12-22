@@ -1,0 +1,72 @@
+@using CpHub.Contracts
+@using CpHub.Modules.Community.Web.ViewModels
+@model FeedPageVm
+@{
+    ViewData["Title"] = "Community";
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<div class="row g-4">
+  <aside class="col-lg-3">
+    <nav class="card-surface" aria-label="Feed">
+      <h2 class="h6 mb-2">Feed</h2>
+      <ul class="list-unstyled mb-0 d-flex flex-column gap-1">
+        @foreach (var item in Model.Menu.Items)
+        {
+          <li>
+            <a href="@item.Url" class="segmented-tab @(item.Active ? "segmented-tab--active" : "") d-block" aria-current="@(item.Active ? "page" : null)">@item.Label</a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="col-lg-6 d-flex flex-column gap-3">
+    @if (Model.Message is not null)
+    {
+      <div class="note-callout" role="status">@Model.Message</div>
+    }
+
+    @if (Model.Composer.CanPost)
+    {
+      <div class="card-surface composer">
+        <div class="composer__row">
+          @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm(Model.Composer.Initials, Model.Composer.Level, Model.Composer.Stage, "sm"))
+          <a href="/community/compose?kind=Question" class="composer__input text-reset text-decoration-none">What are you stuck on, @Model.Composer.Name?</a>
+        </div>
+        <div class="composer__actions">
+          <a href="/community/compose?kind=Question" class="composer__kind composer__kind--active">Ask a question</a>
+          <a href="/community/compose?kind=Problem" class="composer__kind">Share a problem</a>
+          <a href="/community/compose?kind=Resource" class="composer__kind">Share a resource</a>
+          <a href="/community/compose?kind=Tip&category=learning" class="composer__kind">Post a tip</a>
+        </div>
+      </div>
+    }
+
+    <form method="get" action="/community" role="search" class="d-flex gap-2">
+      <input type="search" name="q" value="@Model.Query" class="form-control" placeholder="Search posts" aria-label="Search posts" />
+      <button type="submit" class="btn--outline">Search</button>
+    </form>
+
+    <h1 class="h5 mb-0">@Model.Heading</h1>
+
+    @if (Model.Posts.Count == 0)
+    {
+      <partial name="_EmptyState" model='new EmptyStateVm("No posts yet", "Be the first to ask or share something.")' />
+    }
+
+    @foreach (var post in Model.Posts)
+    {
+      <partial name="_CommunityPostCard" model="post" view-data='new ViewDataDictionary(ViewData) { ["Compact"] = true, ["ReturnUrl"] = returnUrl }' />
+    }
+
+    @if (Model.NextPageUrl is not null)
+    {
+      <a href="@Model.NextPageUrl" class="btn--outline align-self-center">Older posts</a>
+    }
+  </div>
+
+  <aside class="col-lg-3 d-flex flex-column gap-3">
+    @await Component.InvokeAsync("WidgetSlot", new { name = WidgetSlots.CommunitySide })
+  </aside>
+</div>

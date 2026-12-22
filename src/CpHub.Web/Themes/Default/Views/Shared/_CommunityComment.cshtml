@@ -1,0 +1,16 @@
+@model CpHub.Modules.Community.Web.ViewModels.CommentVm
+
+<div class="post-comment">
+  @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm(Model.Author.Initials, Model.Author.Level, Model.Author.Stage, "sm"))
+  <div class="post-comment__body">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+      <span class="fw-bold small">@Model.Author.Name</span>
+      @if (Model.Author.IsMentor)
+      {
+        <partial name="_TagChip" model='new TagChipVm("Mentor", "kids")' />
+      }
+      <span class="small text-muted">@Model.Age</span>
+    </div>
+    <p class="small mb-0">@Model.Text</p>
+  </div>
+</div>

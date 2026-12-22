@@ -1,0 +1,105 @@
+@using CpHub.Modules.Community.Web.ViewModels
+@model PostPageVm
+@{
+    ViewData["Title"] = Model.Post.Title;
+    var p = Model.Post;
+}
+
+<a href="/community" class="small">&larr; Back to the feed</a>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-8 d-flex flex-column gap-3">
+    @if (Model.Message is not null)
+    {
+      <div class="note-callout" role="@(Model.IsError ? "alert" : "status")">@Model.Message</div>
+    }
+
+    <partial name="_CommunityPostCard" model="p" />
+
+    @if (Model.Comments.Count > 0)
+    {
+      <div class="post-comments">
+        @foreach (var c in Model.Comments)
+        {
+          <partial name="_CommunityComment" model="c" />
+        }
+      </div>
+    }
+
+    <h2 class="h5 mb-0" id="answers">@Model.Answers.Count @(Model.Answers.Count == 1 ? "answer" : "answers")</h2>
+    @foreach (var a in Model.Answers)
+    {
+      <partial name="_CommunityAnswer" model="a"
+               view-data='new ViewDataDictionary(ViewData) { ["PostId"] = p.Id, ["CanComment"] = Model.CanAnswer, ["CanReport"] = Model.CanReport }' />
+    }
+
+    @if (Model.CanAnswer)
+    {
+      <form method="post" action="/community/post/@p.Id/answer" class="card-surface d-flex flex-column gap-2">
+        @Html.AntiForgeryToken()
+        <label for="answer-body" class="fw-bold small">Your answer</label>
+        <textarea id="answer-body" name="body" rows="5" class="form-control" required minlength="2" maxlength="8000"
+                  placeholder="Explain the idea. Use `code` for short code and **bold** for the key point."></textarea>
+        <details>
+          <summary class="small">Add a code block</summary>
+          <div class="d-flex flex-column gap-2 mt-2">
+            <select name="language" class="form-select form-select-sm" aria-label="Language">
+              <option value="cpp">C++</option>
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+            </select>
+            <textarea name="code" rows="6" class="form-control cphub-table__mono" aria-label="Code"></textarea>
+          </div>
+        </details>
+        <button type="submit" class="btn--brand align-self-start">Post answer</button>
+      </form>
+    }
+  </div>
+
+  <aside class="col-lg-4 d-flex flex-column gap-3">
+    @if (Model.CanToggleKids || Model.CanModerate || Model.CanReport || Model.CanAnswer)
+    {
+      <section class="card-surface d-flex flex-column gap-2" aria-labelledby="post-tools">
+        <h2 class="h6 mb-1" id="post-tools">This post</h2>
+
+        @if (Model.CanAnswer)
+        {
+          <form method="post" action="/community/post/@p.Id/comment" class="d-flex gap-2">
+            @Html.AntiForgeryToken()
+            <input name="text" class="form-control form-control-sm" placeholder="Comment on the post" required maxlength="600" aria-label="Comment on the post" />
+            <button type="submit" class="btn--outline btn-sm">Comment</button>
+          </form>
+        }
+
+        @if (Model.CanToggleKids)
+        {
+          <form method="post" action="/community/post/@p.Id/kids">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="visible" value="@(p.KidsVisible ? "false" : "true")" />
+            <button type="submit" class="btn--outline btn-sm">@(p.KidsVisible ? "Hide from kids" : "Make visible to kids")</button>
+          </form>
+        }
+
+        @if (Model.CanReport)
+        {
+          <details>
+            <summary class="small">Report this post</summary>
+            <form method="post" action="/community/post/@p.Id/report" class="d-flex gap-2 mt-2">
+              @Html.AntiForgeryToken()
+              <input name="reason" class="form-control form-control-sm" placeholder="Why?" required minlength="3" maxlength="300" aria-label="Reason" />
+              <button type="submit" class="btn--outline btn-sm">Send</button>
+            </form>
+          </details>
+        }
+
+        @if (Model.CanModerate || Model.CanToggleKids && !Model.CanReport)
+        {
+          <form method="post" action="/community/post/@p.Id/delete">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn--outline btn-sm">Remove post</button>
+          </form>
+        }
+      </section>
+    }
+  </aside>
+</div>

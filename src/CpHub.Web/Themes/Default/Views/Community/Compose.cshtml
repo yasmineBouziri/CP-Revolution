@@ -1,0 +1,102 @@
+@using CpHub.Contracts
+@using CpHub.Modules.Community.Web.ViewModels
+@model ComposeVm
+@{
+    var heading = Model.Kind switch { PostKind.Problem => "Share a problem", PostKind.Tip => "Post a tip", _ => "Ask a question" };
+    ViewData["Title"] = heading;
+}
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <a href="/community" class="small">&larr; Back to the feed</a>
+    <h1 class="h3 my-3">@heading</h1>
+
+    <nav class="segmented-tabs mb-3" aria-label="Post type">
+      <a href="/community/compose?kind=Question" class="segmented-tab @(Model.Kind == PostKind.Question ? "segmented-tab--active" : "")">Question</a>
+      <a href="/community/compose?kind=Problem" class="segmented-tab @(Model.Kind == PostKind.Problem ? "segmented-tab--active" : "")">Problem</a>
+      <a href="/community/compose?kind=Tip&category=learning" class="segmented-tab @(Model.Kind == PostKind.Tip ? "segmented-tab--active" : "")">Tip</a>
+      <a href="/resources/upload" class="segmented-tab">Resource</a>
+    </nav>
+
+    @if (Model.Errors.Count > 0)
+    {
+      <div class="note-callout mb-3" role="alert">
+        <div class="note-callout__title">Please fix</div>
+        <ul class="mb-0">
+          @foreach (var e in Model.Errors)
+          {
+            <li>@e</li>
+          }
+        </ul>
+        @if (Model.DuplicateUrl is not null)
+        {
+          <a href="@Model.DuplicateUrl" class="btn--outline btn-sm mt-2">Open the existing discussion</a>
+        }
+      </div>
+    }
+
+    <form method="post" action="/community/compose" class="card-surface d-flex flex-column gap-3">
+      @Html.AntiForgeryToken()
+      <input type="hidden" name="Kind" value="@Model.Kind" />
+      @if (Model.LessonId is int lessonId)
+      {
+        <input type="hidden" name="LessonId" value="@lessonId" />
+        <p class="small mb-0"><partial name="_TagChip" model='new TagChipVm($"Linked to lesson {lessonId}")' /></p>
+      }
+
+      @if (Model.Kind == PostKind.Problem)
+      {
+        <div>
+          <label for="ProblemUrl" class="form-label small">Problem link</label>
+          <input id="ProblemUrl" name="ProblemUrl" type="url" value="@Model.ProblemUrl" class="form-control" required placeholder="https://codeforces.com/problemset/problem/1900/A" />
+        </div>
+      }
+
+      <div>
+        <label for="Title" class="form-label small">Title</label>
+        <input id="Title" name="Title" value="@Model.Title" class="form-control" required minlength="5" maxlength="150" />
+      </div>
+
+      <div>
+        <label for="Body" class="form-label small">@(Model.Kind == PostKind.Problem ? "Why is it good practice?" : "Details")</label>
+        <textarea id="Body" name="Body" rows="6" class="form-control" maxlength="8000">@Model.Body</textarea>
+        <div class="form-text">Plain text. `code` and **bold** are supported.</div>
+      </div>
+
+      <details open="@(!string.IsNullOrEmpty(Model.Code))">
+        <summary class="small">Add code</summary>
+        <div class="d-flex flex-column gap-2 mt-2">
+          <select name="CodeLanguage" class="form-select form-select-sm" aria-label="Language">
+            <option value="cpp">C++</option>
+            <option value="python">Python</option>
+            <option value="java">Java</option>
+          </select>
+          <textarea name="Code" rows="8" class="form-control cphub-table__mono" aria-label="Code">@Model.Code</textarea>
+        </div>
+      </details>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="Category" class="form-label small">Category</label>
+          <select id="Category" name="Category" class="form-select" required>
+            @foreach (var c in Model.Categories)
+            {
+              <option value="@c" selected="@(c == Model.Category)">@c</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="Tags" class="form-label small">Tags (up to 5)</label>
+          <input id="Tags" name="Tags" value="@Model.Tags" class="form-control" placeholder="dp, graphs" />
+        </div>
+      </div>
+
+      <label class="form-check d-flex align-items-center gap-2 small">
+        <input type="checkbox" class="form-check-input mt-0" name="KidsVisible" value="true" checked="@Model.KidsVisible" />
+        Visible to kids (a mentor can change this)
+      </label>
+
+      <button type="submit" class="btn--brand align-self-start">Post</button>
+    </form>
+  </div>
+</div>

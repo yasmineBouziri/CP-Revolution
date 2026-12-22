@@ -1,0 +1,11 @@
+@model CpHub.Modules.Community.Web.ViewModels.TrendingVm
+
+<section class="card-surface" aria-labelledby="trending-title">
+  <h2 class="h6 mb-2" id="trending-title">Trending</h2>
+  <div class="d-flex flex-wrap gap-2">
+    @foreach (var t in Model.Tags)
+    {
+      <a href="@t.Url" class="tag-chip text-decoration-none">#@t.Tag <span class="text-muted">@t.Count</span></a>
+    }
+  </div>
+</section>

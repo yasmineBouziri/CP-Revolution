@@ -1,0 +1,72 @@
+@using CpHub.Modules.Community.Web.ViewModels
+@model KidsCornerVm
+@{
+    ViewData["Title"] = "Kids corner";
+}
+
+<div class="row g-4">
+  <div class="col-lg-7 d-flex flex-column gap-3">
+    <div>
+      <h1 class="h3 mb-1">Kids corner</h1>
+      <p class="text-muted mb-0">Posts chosen by mentors for young coders.</p>
+    </div>
+    @if (Model.Posts.Count == 0)
+    {
+      <partial name="_EmptyState" model='new EmptyStateVm("Nothing here yet", "Mentors will add posts for you soon.")' />
+    }
+    @foreach (var post in Model.Posts)
+    {
+      <partial name="_CommunityPostCard" model="post" view-data='new ViewDataDictionary(ViewData) { ["ReadOnly"] = true }' />
+    }
+  </div>
+
+  <aside class="col-lg-5 d-flex flex-column gap-3">
+    <section class="card-surface" aria-labelledby="ask-title">
+      <h2 class="h5 mb-1" id="ask-title">Ask a mentor</h2>
+      <p class="small text-muted">Only mentors read your question.</p>
+      @if (Model.JustAsked)
+      {
+        <div class="note-callout mb-2" role="status">Sent! A mentor will answer soon.</div>
+      }
+      @if (TempData["CommunityError"] is string error)
+      {
+        <div class="note-callout mb-2" role="alert">@error</div>
+      }
+      <form method="post" action="/community/kids-corner/ask" class="d-flex flex-column gap-2">
+        @Html.AntiForgeryToken()
+        <label for="kid-question" class="visually-hidden">Your question</label>
+        <textarea id="kid-question" name="text" rows="4" class="form-control" required minlength="3" maxlength="1000" placeholder="What do you want to know?"></textarea>
+        <input name="context" class="form-control form-control-sm" maxlength="100" placeholder="Which quest or lesson? (optional)" aria-label="Quest or lesson" />
+        <button type="submit" class="btn--brand align-self-start">Send to a mentor</button>
+      </form>
+    </section>
+
+    <section class="card-surface" aria-labelledby="my-questions">
+      <h2 class="h6 mb-2" id="my-questions">My questions</h2>
+      @if (Model.MyQuestions.Count == 0)
+      {
+        <p class="small text-muted mb-0">You have not asked anything yet.</p>
+      }
+      <div class="d-flex flex-column gap-3">
+        @foreach (var q in Model.MyQuestions)
+        {
+          <div>
+            <p class="small fw-bold mb-1">@q.Text</p>
+            <p class="small text-muted mb-1">@q.Age@(q.Context is null ? "" : $" · {q.Context}")</p>
+            @if (q.Replies.Count == 0)
+            {
+              <partial name="_TagChip" model='new TagChipVm("Waiting for a mentor")' />
+            }
+            @foreach (var r in q.Replies)
+            {
+              <div class="pinned-answer">
+                <div class="pinned-answer__head"><span>@r.MentorName</span><span>@r.Age</span></div>
+                <p class="small mb-0">@r.Text</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+  </aside>
+</div>

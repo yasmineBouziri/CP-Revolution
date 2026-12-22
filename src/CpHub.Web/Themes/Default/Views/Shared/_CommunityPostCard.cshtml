@@ -1,0 +1,125 @@
+@using CpHub.Contracts
+@using CpHub.Modules.Community.Web.ViewModels
+@model PostCardVm
+@{
+    var compact = ViewData["Compact"] is true;
+    var readOnly = ViewData["ReadOnly"] is true;
+    var returnUrl = ViewData["ReturnUrl"] as string ?? Model.Url;
+    var kindLabel = Model.Kind == PostKind.Question ? "Question" : Model.Kind.ToString();
+}
+
+<article class="card-surface post-card">
+  <header class="post-card__author">
+    @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm(Model.Author.Initials, Model.Author.Level, Model.Author.Stage, "sm"))
+    <div class="flex-grow-1">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="fw-bold small">@Model.Author.Name</span>
+        @if (Model.Author.IsMentor)
+        {
+          <partial name="_TagChip" model='new TagChipVm("Mentor", "kids")' />
+        }
+        else if (Model.Author.Level is not null)
+        {
+          <span class="post-card__level @LevelStyle.Modifier(Model.Author.Level)">@Model.Author.Level @Model.Author.Stage</span>
+        }
+      </div>
+      <div class="post-card__meta">
+        <span>@kindLabel</span>
+        <span>&middot;</span>
+        <span>@Model.Category</span>
+        <span>&middot;</span>
+        <span>@Model.Age</span>
+        @foreach (var tag in Model.Tags)
+        {
+          <a href="/community?tag=@Uri.EscapeDataString(tag)" class="text-reset">#@tag</a>
+        }
+      </div>
+    </div>
+  </header>
+
+  <h3 class="h5 mb-2">
+    @if (compact)
+    {
+      <a href="@Model.Url" class="text-reset text-decoration-none">@Model.Title</a>
+    }
+    else
+    {
+      <text>@Model.Title</text>
+    }
+  </h3>
+  <div class="small mb-3">@Html.Raw(Model.BodyHtml)</div>
+
+  @if (Model.Problem is not null)
+  {
+    <p class="small mb-3">
+      <a href="@Model.Problem.Url" rel="noopener nofollow" target="_blank" class="btn--outline btn-sm">Open on @Model.Problem.Platform</a>
+    </p>
+  }
+
+  @if (Model.Code is not null)
+  {
+    <div class="mb-3">
+      <partial name="_CodePanel" model="new CodePanelVm(Model.Code.Language, Model.Code.Text)" />
+    </div>
+  }
+
+  @if (Model.Pinned is not null && compact)
+  {
+    var ans = Model.Pinned;
+    <div class="pinned-answer mb-3">
+      <div class="pinned-answer__head">
+        <span>Accepted answer &middot; @(ans.Author.IsMentor ? "Mentor " : "")@ans.Author.Name</span>
+        @if (ans.Author.Level is not null)
+        {
+          <span class="post-card__level @LevelStyle.Modifier(ans.Author.Level)">@ans.Author.Level @ans.Author.Stage</span>
+        }
+      </div>
+      <div class="small mb-0">@Html.Raw(ans.BodyHtml)</div>
+    </div>
+  }
+
+  @if (Model.KidsVisible)
+  {
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <partial name="_TagChip" model='new TagChipVm("Visible to kids", "kids")' />
+    </div>
+  }
+
+  @if (!readOnly)
+  {
+    <div class="post-card__actions">
+      @if (Model.CanVote)
+      {
+        <form method="post" action="/community/post/@Model.Id/helpful" class="d-inline">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="returnUrl" value="@returnUrl" />
+          <button type="submit" class="post-action @(Model.HelpfulByMe ? "post-action--active" : "")" aria-pressed="@(Model.HelpfulByMe ? "true" : "false")">
+            Helpful <strong>@(Model.Helpful)</strong>
+          </button>
+        </form>
+      }
+      @if (!Model.CanVote)
+      {
+        <span class="post-action">Helpful <strong>@(Model.Helpful)</strong></span>
+      }
+
+      <a href="@(Model.Url + "#answers")" class="post-action post-action--link">@(Model.Answers) @(Model.Answers == 1 ? "answer" : "answers")</a>
+
+      @if (Model.CanVote || Model.SavedByMe)
+      {
+        <form method="post" action="/community/post/@Model.Id/save" class="d-inline">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="returnUrl" value="@returnUrl" />
+          <button type="submit" class="post-action @(Model.SavedByMe ? "post-action--active" : "")" aria-pressed="@(Model.SavedByMe ? "true" : "false")">
+            @(Model.SavedByMe ? "Saved" : "Save to my notebook")
+          </button>
+        </form>
+      }
+
+      @if (Model.Lesson is not null)
+      {
+        <a href="@Model.Lesson.Url" class="post-action post-action--link">Link to lesson: @Model.Lesson.Title</a>
+      }
+    </div>
+  }
+</article>
