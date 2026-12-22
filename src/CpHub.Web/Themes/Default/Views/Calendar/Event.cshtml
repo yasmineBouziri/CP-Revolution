@@ -1,0 +1,99 @@
+@using CpHub.Contracts
+@using CpHub.Modules.Calendar.Web.ViewModels
+@model EventDetailsVm
+@{
+    ViewData["Title"] = Model.Title;
+    var isOnline = Model.Mode == EventMode.Online;
+}
+
+<a href="@Model.BackUrl" class="small">&larr; Back to the calendar</a>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-8">
+    <article class="card-surface">
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <partial name="_TagChip" model='new TagChipVm(isOnline ? "Online" : "Onsite", isOnline ? "online" : "onsite")' />
+        <partial name="_TagChip" model='new TagChipVm(Model.Format)' />
+        @if (Model.Status != "Published")
+        {
+          <partial name="_TagChip" model='new TagChipVm(Model.Status, "xp")' />
+        }
+      </div>
+      <h1 class="h3 mb-1">@Model.Title</h1>
+      <p class="text-muted mb-3">@Model.Source</p>
+
+      <dl class="row small mb-3">
+        <dt class="col-sm-3">When</dt>
+        <dd class="col-sm-9">@Model.When</dd>
+        <dt class="col-sm-3">Duration</dt>
+        <dd class="col-sm-9">@Model.Duration</dd>
+        @if (!string.IsNullOrWhiteSpace(Model.Place))
+        {
+          <dt class="col-sm-3">Where</dt>
+          <dd class="col-sm-9">@Model.Place</dd>
+        }
+      </dl>
+
+      @if (!string.IsNullOrWhiteSpace(Model.Description))
+      {
+        <p class="mb-3">@Model.Description</p>
+      }
+      @if (!string.IsNullOrWhiteSpace(Model.RegistrationUrl))
+      {
+        <a href="@Model.RegistrationUrl" class="btn--outline" rel="noopener" target="_blank">Official page</a>
+      }
+    </article>
+  </div>
+
+  <div class="col-lg-4">
+    <section class="card-surface" aria-labelledby="going-title">
+      <h2 class="h6 mb-3" id="going-title">Going?</h2>
+      @if (TempData["Error"] is string error)
+      {
+        <div class="note-callout mb-3" role="status">@error</div>
+      }
+
+      @switch (Model.Registration)
+      {
+        case RegistrationState.Going:
+          <p class="small mb-2"><partial name="_VerdictTag" model='new VerdictTagVm(Verdict.Accepted, "You are going")' /></p>
+          @if (Model.ActiveReminders.Count > 0)
+          {
+            <p class="small text-muted mb-1">Reminders:</p>
+            <ul class="small mb-3">
+              @foreach (var r in Model.ActiveReminders)
+              {
+                <li>@r</li>
+              }
+            </ul>
+          }
+          <form method="post" action="/calendar/event/@Model.Id/unregister">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn--outline">I am not going any more</button>
+          </form>
+          break;
+
+        case RegistrationState.Closed:
+          <p class="small text-muted mb-0">This event is over.</p>
+          break;
+
+        default:
+          <form method="post" action="/calendar/event/@Model.Id/register" class="d-flex flex-column gap-2">
+            @Html.AntiForgeryToken()
+            <fieldset>
+              <legend class="small text-muted mb-1">Remind me</legend>
+              @foreach (var o in Model.ReminderOptions)
+              {
+                <label class="form-check small d-flex align-items-center gap-2">
+                  <input class="form-check-input mt-0" type="checkbox" name="reminders" value="@o.Key" checked="@o.Selected" />
+                  @o.Label
+                </label>
+              }
+            </fieldset>
+            <button type="submit" class="btn--brand">I am going</button>
+          </form>
+          break;
+      }
+    </section>
+  </div>
+</div>

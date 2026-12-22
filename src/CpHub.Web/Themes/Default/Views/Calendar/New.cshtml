@@ -1,0 +1,83 @@
+@using CpHub.Contracts
+@using CpHub.Modules.Calendar.Web.ViewModels
+@model EventFormVm
+@{
+    ViewData["Title"] = "New event";
+}
+
+<div class="mb-4">
+  <h1 class="h3 mb-1">New event</h1>
+  <p class="text-muted mb-0">@(Model.PublishesDirectly ? "As an admin, the event is published right away." : "Your event is reviewed by an admin before it appears.")</p>
+</div>
+
+@if (Model.Errors.Count > 0)
+{
+  <div class="note-callout mb-3" role="alert">
+    <div class="note-callout__title">Please fix</div>
+    <ul class="mb-0">
+      @foreach (var e in Model.Errors)
+      {
+        <li>@e</li>
+      }
+    </ul>
+  </div>
+}
+
+<form method="post" action="/calendar/events/new" class="card-surface">
+  @Html.AntiForgeryToken()
+  <div class="row g-3">
+    <div class="col-md-8">
+      <label class="form-label small" for="Title">Title</label>
+      <input id="Title" name="Title" value="@Model.Title" class="form-control" required maxlength="150" />
+    </div>
+    <div class="col-md-4">
+      <label class="form-label small" for="SourceId">Source</label>
+      <select id="SourceId" name="SourceId" class="form-select" required>
+        <option value="">Choose...</option>
+        @foreach (var s in Model.Sources)
+        {
+          <option value="@s.Id" selected="@(s.Id == Model.SourceId)">@s.Name</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label small" for="Mode">Mode</label>
+      <select id="Mode" name="Mode" class="form-select">
+        <option value="Onsite" selected="@(Model.Mode == EventMode.Onsite)">Onsite</option>
+        <option value="Online" selected="@(Model.Mode == EventMode.Online)">Online</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label small" for="Format">Format</label>
+      <input id="Format" name="Format" value="@Model.Format" class="form-control" placeholder="ICPC, IOI, Training..." maxlength="40" />
+    </div>
+    <div class="col-md-4">
+      <label class="form-label small" for="StartLocal">Starts (Tunis time)</label>
+      <input id="StartLocal" name="StartLocal" type="datetime-local" value="@Model.StartLocal" class="form-control" required />
+    </div>
+    <div class="col-md-4">
+      <label class="form-label small" for="DurationMinutes">Duration (minutes)</label>
+      <input id="DurationMinutes" name="DurationMinutes" type="number" min="15" value="@Model.DurationMinutes" class="form-control" required />
+    </div>
+    <div class="col-md-4">
+      <label class="form-label small" for="Location">Place (onsite)</label>
+      <input id="Location" name="Location" value="@Model.Location" class="form-control" maxlength="150" />
+    </div>
+    <div class="col-md-4">
+      <label class="form-label small" for="City">City (onsite)</label>
+      <input id="City" name="City" value="@Model.City" class="form-control" maxlength="60" />
+    </div>
+    <div class="col-12">
+      <label class="form-label small" for="RegistrationUrl">Official page or registration link</label>
+      <input id="RegistrationUrl" name="RegistrationUrl" type="url" value="@Model.RegistrationUrl" class="form-control" placeholder="https://" />
+    </div>
+    <div class="col-12">
+      <label class="form-label small" for="Description">Description</label>
+      <textarea id="Description" name="Description" rows="4" class="form-control" maxlength="2000">@Model.Description</textarea>
+    </div>
+  </div>
+  <div class="d-flex gap-2 mt-3">
+    <button type="submit" class="btn--brand">@(Model.PublishesDirectly ? "Publish" : "Submit for review")</button>
+    <a href="/calendar" class="btn--outline">Cancel</a>
+  </div>
+</form>

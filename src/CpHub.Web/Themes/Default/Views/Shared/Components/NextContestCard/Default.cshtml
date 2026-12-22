@@ -1,0 +1,22 @@
+@using CpHub.Contracts
+@model CpHub.Modules.Calendar.Web.ViewModels.NextContestVm
+@{
+    var isOnline = Model.Mode == EventMode.Online;
+}
+
+<section class="card-surface" aria-labelledby="next-contest-title">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h6 mb-0" id="next-contest-title">Next contest</h2>
+    <partial name="_TagChip" model='new TagChipVm(isOnline ? "Online" : "Onsite", isOnline ? "online" : "onsite")' />
+  </div>
+  <div class="fw-bold">@Model.Title</div>
+  <div class="small text-muted">@Model.Source · @Model.When</div>
+  <div class="small mt-1">
+    <strong>@Model.Countdown</strong>
+    @if (Model.Going)
+    {
+      <span> · </span><partial name="_VerdictTag" model='new VerdictTagVm(Verdict.Accepted, "Going")' />
+    }
+  </div>
+  <a href="@Model.Url" class="btn--outline btn-sm mt-3">@(Model.Going ? "Details" : "Details and reminder")</a>
+</section>

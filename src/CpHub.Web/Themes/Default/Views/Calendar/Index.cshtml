@@ -1,0 +1,159 @@
+@using CpHub.Contracts
+@using CpHub.Modules.Calendar.Web.ViewModels
+@model CalendarPageVm
+@{
+    ViewData["Title"] = "Calendar";
+    var f = Model.Filters;
+    var allSources = f.Websites.Concat(f.Clubs).ToList();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Calendar</h1>
+    <p class="text-muted mb-0">Contests and events, online and onsite. Times are Tunis time.</p>
+  </div>
+  @if (Model.CanCreateEvents)
+  {
+    <a href="/calendar/events/new" class="btn--brand">New event</a>
+  }
+</div>
+
+<div class="paper-calendar-wrap">
+  <div class="paper-calendar">
+    <div class="paper-calendar__binding" aria-hidden="true">
+      @for (var i = 0; i < 9; i++)
+      {
+        <span class="paper-calendar__coil"></span>
+      }
+    </div>
+
+    <div class="paper-calendar__head">
+      <div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="@Model.PrevMonthUrl" class="btn--outline btn-sm" aria-label="Previous month">&lsaquo;</a>
+          <h2 class="paper-calendar__month mb-0">@Model.MonthTitle</h2>
+          <a href="@Model.NextMonthUrl" class="btn--outline btn-sm" aria-label="Next month">&rsaquo;</a>
+          <a href="@Model.TodayUrl" class="btn--outline btn-sm">Today</a>
+        </div>
+        <div class="d-flex align-items-center gap-3 small text-muted mt-1">
+          <span class="d-inline-flex align-items-center gap-1"><span class="calendar-dot calendar-dot--online"></span> Online</span>
+          <span class="d-inline-flex align-items-center gap-1"><span class="calendar-dot calendar-dot--onsite"></span> Onsite</span>
+        </div>
+      </div>
+
+      <nav class="segmented-tabs" aria-label="Calendar view">
+        @foreach (var t in Model.Tabs)
+        {
+          <a href="@t.Url" class="segmented-tab @(t.Active ? "segmented-tab--active" : "")" aria-current="@(t.Active ? "page" : null)">@t.Label</a>
+        }
+      </nav>
+    </div>
+
+    <div class="paper-calendar__body">
+      <div class="calendar-grid">
+        @foreach (var dow in new[] { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" })
+        {
+          <div class="calendar-grid__dow">@dow</div>
+        }
+        @foreach (var d in Model.Days)
+        {
+          var classes = "calendar-day";
+          if (!d.InMonth) classes += " calendar-day--muted";
+          if (d.IsToday) classes += " calendar-day--today";
+          if (d.IsSelected) classes += " calendar-day--selected";
+          var label = d.Date.ToString("dddd d MMMM") + (d.HasOnline ? ", online events" : "") + (d.HasOnsite ? ", onsite events" : "") + (d.Going ? ", going" : "");
+          <a href="@d.Url" class="@classes" aria-label="@label" aria-current="@(d.IsSelected ? "date" : null)">
+            <span class="calendar-day__num">@d.Date.Day</span>
+            <span class="calendar-day__dots">
+              @if (d.HasOnline)
+              {
+                <span class="calendar-dot calendar-dot--online" title="Online"></span>
+              }
+              @if (d.HasOnsite)
+              {
+                <span class="calendar-dot calendar-dot--onsite" title="Onsite"></span>
+              }
+              @if (d.Going)
+              {
+                <span class="calendar-going-stamp">Going</span>
+              }
+            </span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column gap-3">
+    <div class="paper-agenda">
+      <div class="paper-agenda__head">
+        <span class="fw-bold small">@Model.Selected.ToString("dddd d MMMM")</span>
+        <span class="small text-muted">Tunis time (UTC+1)</span>
+      </div>
+
+      <div class="d-flex flex-column gap-2">
+        @if (Model.DayEvents.Count == 0)
+        {
+          <p class="small text-muted mb-0">No events this day with these filters.</p>
+        }
+        @foreach (var ev in Model.DayEvents)
+        {
+          var isOnline = ev.Mode == EventMode.Online;
+          <a href="@ev.Url" class="calendar-event @(isOnline ? "" : "calendar-event--onsite") text-reset text-decoration-none">
+            <div>
+              <div class="calendar-event__time">@ev.Time</div>
+              <div class="fw-bold small">@ev.Title</div>
+              <div class="small text-muted">@ev.Source@(string.IsNullOrWhiteSpace(ev.Place) ? "" : $" · {ev.Place}")</div>
+            </div>
+            <div class="d-flex flex-column align-items-end gap-1">
+              <partial name="_TagChip" model='new TagChipVm(isOnline ? "Online" : "Onsite", isOnline ? "online" : "onsite")' />
+              @if (ev.Registration == RegistrationState.Going)
+              {
+                <partial name="_VerdictTag" model='new VerdictTagVm(Verdict.Accepted, ev.ReminderText ?? "Going")' />
+              }
+              else if (ev.Registration == RegistrationState.Closed)
+              {
+                <partial name="_TagChip" model='new TagChipVm("Over")' />
+              }
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+
+    <section class="card-surface" aria-labelledby="sources-title">
+      <h2 class="h6 mb-1" id="sources-title">Sources</h2>
+      <p class="small text-muted mb-3">Tick to filter. Follow a source to see it in My calendar.</p>
+      <form method="get" action="@f.FormAction" id="source-filter">
+        <input type="hidden" name="year" value="@f.Year" />
+        <input type="hidden" name="month" value="@f.Month" />
+        <input type="hidden" name="tab" value="@f.Tab.ToString().ToLowerInvariant()" />
+        <input type="hidden" name="date" value="@f.Selected.ToString("yyyy-MM-dd")" />
+        @foreach (var group in new[] { ("Websites", f.Websites), ("Clubs and associations", f.Clubs) })
+        {
+          <div class="small fw-bold text-muted mt-2 mb-1">@group.Item1</div>
+          @foreach (var s in group.Item2)
+          {
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+              <label class="form-check-label small d-flex align-items-center gap-2">
+                <input class="form-check-input mt-0" type="checkbox" name="src" value="@s.Id" checked="@s.Selected" />
+                @s.Name
+              </label>
+              <button type="submit" form="follow-@s.Id" class="post-action @(s.Followed ? "post-action--active" : "")" aria-pressed="@(s.Followed ? "true" : "false")">
+                @(s.Followed ? "Following" : "Follow")
+              </button>
+            </div>
+          }
+        }
+        <button type="submit" class="btn--outline btn-sm mt-2">Apply filter</button>
+      </form>
+      @foreach (var s in allSources)
+      {
+        <form method="post" action="/calendar/sources/@s.Id/follow" id="follow-@s.Id" class="d-none">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="returnUrl" value="@f.ReturnUrl" />
+        </form>
+      }
+    </section>
+  </div>
+</div>
