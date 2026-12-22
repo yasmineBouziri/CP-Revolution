@@ -1,0 +1,46 @@
+@using CpHub.Contracts
+@model CpHub.Modules.Progress.Web.ViewModels.LinkedAccountsVm
+
+<section class="card-surface" aria-labelledby="linked-accounts-title">
+  <h2 class="h6 mb-3" id="linked-accounts-title">Linked accounts</h2>
+  <div class="d-flex flex-column gap-2">
+    @foreach (var row in Model.Rows)
+    {
+      <div class="d-flex justify-content-between align-items-center gap-2">
+        <div class="small">
+          <div class="fw-bold">@row.Platform</div>
+          @if (row.Handle is not null)
+          {
+            if (row.ProfileUrl is not null)
+            {
+              <a href="@row.ProfileUrl" rel="noopener" target="_blank">@row.Handle</a>
+            }
+            else
+            {
+              <span>@row.Handle</span>
+            }
+          }
+        </div>
+        @switch (row.State)
+        {
+          case "Verified":
+            <partial name="_VerdictTag" model='new VerdictTagVm(Verdict.Accepted, "Verified")' />
+            break;
+          case "Pending":
+            <partial name="_VerdictTag" model='new VerdictTagVm(Verdict.Pending, "Not verified")' />
+            break;
+          case "Later":
+            <partial name="_TagChip" model='new TagChipVm("not linked (later)")' />
+            break;
+          default:
+            <partial name="_TagChip" model='new TagChipVm("not linked")' />
+            break;
+        }
+      </div>
+    }
+  </div>
+  @if (Model.CanManage)
+  {
+    <a href="/progress/accounts" class="btn--outline btn-sm mt-3">Manage</a>
+  }
+</section>

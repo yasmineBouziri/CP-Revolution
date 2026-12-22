@@ -1,0 +1,16 @@
+@model CpHub.Modules.Progress.Web.ViewModels.HeatmapVm
+
+<section class="card-surface" aria-labelledby="heatmap-title">
+  <div class="d-flex justify-content-between align-items-baseline mb-3">
+    <h2 class="h6 mb-0" id="heatmap-title">Activity, last @Model.Weeks weeks</h2>
+    <span class="small text-muted">@Model.ActiveDays active days</span>
+  </div>
+  <div class="heatmap-grid" role="img" aria-label="Activity heatmap: @Model.ActiveDays active days in @Model.Weeks weeks">
+    @foreach (var cell in Model.Cells)
+    {
+      var cls = cell.Intensity > 0 ? $"heatmap-cell--{cell.Intensity}" : "";
+      <span class="heatmap-cell @cls" title="@cell.Date: @cell.Count"></span>
+    }
+  </div>
+  <p class="small text-muted mt-2 mb-0">Counts platform activity and accepted Codeforces submissions (Tunis days).</p>
+</section>

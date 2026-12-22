@@ -1,0 +1,13 @@
+@model CpHub.Modules.Progress.Web.ViewModels.BadgesVm
+
+<section class="card-surface" aria-labelledby="badges-title">
+  <h2 class="h6 mb-3" id="badges-title">Badges</h2>
+  <div class="d-flex flex-wrap gap-2">
+    @foreach (var b in Model.Badges)
+    {
+      <span title="@b.Description@(b.EarnedOn is null ? " (not earned yet)" : $" - earned {b.EarnedOn}")">
+        <partial name="_TagChip" model='new TagChipVm(b.Earned ? b.Name : $"{b.Name} (locked)", b.Earned ? "xp" : "default")' />
+      </span>
+    }
+  </div>
+</section>

@@ -1,0 +1,23 @@
+@model CpHub.Modules.Progress.Web.ViewModels.WeeklyRankingVm
+
+<section class="card-surface" aria-labelledby="ranking-title">
+  <h2 class="h6 mb-3" id="ranking-title">This week's ranking</h2>
+  @if (Model.Rows.Count == 0)
+  {
+    <p class="small text-muted mb-0">No activity yet this week. Solve a problem to open the list!</p>
+  }
+  else
+  {
+    <ol class="list-unstyled d-flex flex-column gap-2 mb-0">
+      @foreach (var r in Model.Rows)
+      {
+        <li class="d-flex align-items-center gap-2 small">
+          <span class="fw-bold">@r.Rank.</span>
+          @await Component.InvokeAsync("LevelAvatar", new LevelAvatarVm(r.Initials, null, 1, "sm"))
+          <span class="flex-grow-1 @(r.IsMe ? "fw-bold" : "")">@r.Name@(r.IsMe ? " (you)" : "")</span>
+          <partial name="_TagChip" model='new TagChipVm($"{r.Points} XP", "xp")' />
+        </li>
+      }
+    </ol>
+  }
+</section>

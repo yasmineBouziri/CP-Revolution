@@ -1,0 +1,84 @@
+@using CpHub.Modules.Progress.Web.ViewModels
+@model LinkedAccountsPageVm
+@{
+    ViewData["Title"] = "My progress";
+    var cf = Model.Accounts.Rows.First(r => r.Platform == "Codeforces");
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">My progress</h1>
+    <p class="text-muted mb-0">Streak, XP and badges from the platform and your Codeforces handle.</p>
+  </div>
+  @if (Model.OfflineDemo)
+  {
+    <span class="sticker sticker--weak small">Offline Codeforces demo</span>
+  }
+</div>
+
+@if (Model.Message is not null)
+{
+  <div class="note-callout mb-3" role="status">
+    <div class="note-callout__title">@(Model.IsError ? "Not done" : "Done")</div>
+    @Model.Message
+  </div>
+}
+
+<div class="row g-4">
+  <div class="col-lg-4 d-flex flex-column gap-3">
+    <section class="card-surface" aria-labelledby="cf-title">
+      <h2 class="h6 mb-3" id="cf-title">Codeforces handle</h2>
+      @if (cf.State == "NotLinked")
+      {
+        <form method="post" action="/progress/accounts/link" class="d-flex flex-column gap-2">
+          @Html.AntiForgeryToken()
+          <label class="form-label small text-muted mb-0" for="handle">Your handle</label>
+          <input id="handle" name="handle" class="form-control" required maxlength="24" placeholder="e.g. tourist" autocomplete="off" />
+          <button type="submit" class="btn--brand">Link handle</button>
+        </form>
+      }
+      else if (cf.State == "Pending")
+      {
+        <p class="small mb-2">Put this code in your Codeforces profile (first name, last name or organisation), save, then press Verify:</p>
+        <p class="mb-3"><code class="cphub-table__mono">@cf.VerificationCode</code></p>
+        @if (Model.OfflineDemo)
+        {
+          <p class="small text-muted">Offline demo: the code was placed in the fake profile for you.</p>
+        }
+        <div class="d-flex gap-2">
+          <form method="post" action="/progress/accounts/verify">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn--brand">Verify</button>
+          </form>
+          <form method="post" action="/progress/accounts/unlink">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn--outline">Cancel</button>
+          </form>
+        </div>
+      }
+      else
+      {
+        <p class="small mb-1"><a href="@cf.ProfileUrl" rel="noopener" target="_blank">@cf.Handle</a> is verified.</p>
+        <p class="small text-muted mb-3">Last sync: @(cf.LastSynced ?? "never")</p>
+        <div class="d-flex gap-2">
+          <form method="post" action="/progress/accounts/sync">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn--brand">Sync now</button>
+          </form>
+          <form method="post" action="/progress/accounts/unlink">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn--outline">Unlink</button>
+          </form>
+        </div>
+      }
+    </section>
+
+    <partial name="Components/LinkedAccounts/Default" model="Model.Accounts with { CanManage = false }" />
+    <partial name="Components/BadgeChips/Default" model="Model.Badges" />
+  </div>
+
+  <div class="col-lg-8 d-flex flex-column gap-3">
+    <partial name="Components/ProgressTiles/Default" model="Model.Tiles" />
+    <partial name="Components/Heatmap/Default" model="Model.Heatmap" />
+  </div>
+</div>

@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="CpHub.Modules.Progress.Tests" />
+  </ItemGroup>
+
 </Project>

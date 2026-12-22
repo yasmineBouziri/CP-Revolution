@@ -1,0 +1,8 @@
+@model CpHub.Modules.Progress.Web.ViewModels.ProgressTilesVm
+
+<div class="row g-2">
+  <div class="col-6 col-md-3"><partial name="_StatTile" model='new StatTileVm("Current streak", $"{Model.CurrentStreak} days", "streak")' /></div>
+  <div class="col-6 col-md-3"><partial name="_StatTile" model='new StatTileVm("Longest streak", $"{Model.LongestStreak} days")' /></div>
+  <div class="col-6 col-md-3"><partial name="_StatTile" model='new StatTileVm("XP", Model.Xp.ToString(), "xp")' /></div>
+  <div class="col-6 col-md-3"><partial name="_StatTile" model='new StatTileVm("Problems solved", Model.Solved.ToString(), "success")' /></div>
+</div>
