@@ -1,0 +1,71 @@
+@model CpHub.Modules.Notifications.Web.ViewModels.NotificationsPageVm
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Notifications</h1>
+    <p class="text-muted mb-0">@(Model.UnreadCount == 0 ? "You are all caught up." : $"{Model.UnreadCount} unread")</p>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <a href="/settings/notifications" class="btn--outline">Settings</a>
+    @if (Model.UnreadCount > 0)
+    {
+      <form method="post" action="/notifications/read-all">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn--brand">Mark all as read</button>
+      </form>
+    }
+  </div>
+</div>
+
+@if (Model.Items.Count == 0)
+{
+  <partial name="_EmptyState" model='new EmptyStateVm("No notifications yet", "Answers to your posts, event reminders and badges will show up here.")' />
+}
+else
+{
+  <div class="card-list">
+    @foreach (var n in Model.Items)
+    {
+      <div class="card-row">
+        <div class="card-row__main">
+          <div class="card-row__title">
+            @if (!n.IsRead)
+            {
+              <partial name="_TagChip" model='new TagChipVm("New", "xp")' />
+            }
+            @n.Title
+          </div>
+          <div class="card-row__sub">@n.Body</div>
+          <div class="card-row__meta">@n.Age</div>
+        </div>
+        <div class="card-row__actions">
+          @if (!string.IsNullOrEmpty(n.Link))
+          {
+            if (n.IsRead)
+            {
+              <a href="@n.Link" class="btn--outline btn-sm">Open</a>
+            }
+            else
+            {
+              <form method="post" action="/notifications/@n.Id/read">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="returnUrl" value="@n.Link" />
+                <button type="submit" class="btn--outline btn-sm">Open</button>
+              </form>
+            }
+          }
+          else if (!n.IsRead)
+          {
+            <form method="post" action="/notifications/@n.Id/read">
+              @Html.AntiForgeryToken()
+              <button type="submit" class="btn--outline btn-sm">Mark read</button>
+            </form>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}
