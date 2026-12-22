@@ -4,9 +4,13 @@ using CpHub.Contracts;
 using CpHub.Infrastructure.Shared.Fakes;
 using CpHub.Infrastructure.Shared.Modules;
 using CpHub.Web;
+using CpHub.Infrastructure.Shared;
 
 var builder = WebApplication.CreateBuilder(args);
 var theme = builder.Configuration["Ui:Theme"] ?? "Default";
+
+// Shared plumbing (event bus, clock, files, e-mail, jobs, Codeforces) before modules register.
+builder.Services.AddCpHubSharedInfrastructure(builder.Configuration);
 
 builder.Services.AddControllersWithViews()
     .AddRazorOptions(o => o.ViewLocationExpanders.Add(new ThemeViewLocationExpander(theme)))

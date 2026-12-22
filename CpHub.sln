@@ -73,6 +73,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CpHub.Modules.Admin.Tests",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CpHub.Architecture.Tests", "tests\CpHub.Architecture.Tests\CpHub.Architecture.Tests.csproj", "{4298852E-D022-49E9-9868-F31C52F63329}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CpHub.Infrastructure.Shared.Tests", "tests\CpHub.Infrastructure.Shared.Tests\CpHub.Infrastructure.Shared.Tests.csproj", "{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -467,6 +469,18 @@ Global
 		{4298852E-D022-49E9-9868-F31C52F63329}.Release|x64.Build.0 = Release|Any CPU
 		{4298852E-D022-49E9-9868-F31C52F63329}.Release|x86.ActiveCfg = Release|Any CPU
 		{4298852E-D022-49E9-9868-F31C52F63329}.Release|x86.Build.0 = Release|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Debug|x64.Build.0 = Debug|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Debug|x86.Build.0 = Debug|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Release|x64.ActiveCfg = Release|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Release|x64.Build.0 = Release|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Release|x86.ActiveCfg = Release|Any CPU
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -504,5 +518,6 @@ Global
 		{0B774AE1-99E1-48E3-A25A-FECF0FF53288} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{687166EE-3910-4180-8D02-7993EFCA603A} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{4298852E-D022-49E9-9868-F31C52F63329} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{6ED755F8-1E8F-4C17-A5DA-3A8E8F4BC210} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

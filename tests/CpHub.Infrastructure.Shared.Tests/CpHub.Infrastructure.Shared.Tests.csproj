@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CpHub.Infrastructure.Shared\CpHub.Infrastructure.Shared.csproj" />
+  </ItemGroup>
+
+</Project>
